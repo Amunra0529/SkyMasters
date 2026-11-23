@@ -11,65 +11,57 @@
   <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>
 
-  <!-- Capa de Fondo Fijo Animado al hacer Scroll -->
-  <div class="about-fixed-bg" id="about-bg-overlay"></div>
+  <!-- ========================================================
+     HERO PRINCIPAL A PANTALLA COMPLETA - IMAGEN COMPLETA DEL JEFE
+     (Abierta, Completa, Sin Contenedor, Integrada con el Header como en Imagen 1)
+     ======================================================== -->
+  <section class="about-hero-fullwidth" id="about-hero-section">
+    
+    <!-- Capa de Fondo: Foto Completa del Jefe (Ranier Garrido + Jet) con Parallax Suave -->
+    <div class="about-hero-bg-layer" id="boss-hero-parallax-layer">
+      <img src="/img/ranier_garrido_president.jpg" alt="Ranier Garrido - Presidente de Skymaster Group Inc" class="about-hero-full-img" id="president-boss-img">
+      <!-- Máscara de degradado elegante para contraste y legibilidad -->
+      <div class="about-hero-gradient-overlay"></div>
+    </div>
 
-  <!-- Módulo Cardona - Información Institucional & Sobre Nosotros -->
-  <main class="main-content" style="position: relative; z-index: 2;">
-
-    <!-- ========================================================
-       HERO PRINCIPAL CON FOTO PRESIDENTE RANIER GARRIDO
-       ======================================================== -->
-    <section class="card about-hero-card" id="about-hero-section" style="margin-bottom: 2.5rem; padding: 0; overflow: hidden; background: #0b162c; border-color: var(--card-border);">
-      <div class="about-hero-grid">
+    <!-- Contenido Superpuesto Integrado con Header (Ubicado en las Esquinas Inferiores) -->
+    <div class="about-hero-container">
+      
+      <!-- Fila Inferior en las dos esquinas: Ranier en esquina izquierda, Título en esquina derecha -->
+      <div class="about-hero-corners-row">
         
-        <!-- Columna Izquierda: Foto Presidente Ranier Garrido con nave -->
-        <div class="president-photo-wrapper" id="president-photo-card">
-          <img src="/img/ranier_garrido_president.jpg" alt="Ranier Garrido - President of SkyMaster Group" class="president-img">
-          
-          <div class="president-overlay-info">
-            <span class="president-role-tag" data-es="NUESTRO PRESIDENTE" data-en="OUR PRESIDENT">NUESTRO PRESIDENTE</span>
-            <h2 class="president-name">RANIER GARRIDO</h2>
-            <div class="president-exp-badge" data-es="MÁS DE 35 AÑOS DE EXPERIENCIA EN AVIACIÓN" data-en="35+ YEARS OF AVIATION EXPERIENCE">MÁS DE 35 AÑOS DE EXPERIENCIA EN AVIACIÓN</div>
-            <p class="president-title-sub" data-es="PILOTO COMERCIAL • PILOTO CORPORATIVO • ASESOR AERONÁUTICO" data-en="AIRLINE PILOT • CORPORATE PILOT • AVIATION ADVISOR">PILOTO COMERCIAL • PILOTO CORPORATIVO • ASESOR AERONÁUTICO</p>
-            <blockquote class="president-quote" data-es="“La experiencia no es solo parte de nuestra historia: es la base de cada recomendación que hacemos.”" data-en="“Experience isn't just part of our history—it's the foundation of every recommendation we make.”">
-              “La experiencia no es solo parte de nuestra historia: es la base de cada recomendación que hacemos.”
-            </blockquote>
+        <!-- Esquina Inferior Izquierda: Ficha flotante sobre Ranier (en el saco/tarmac, sin tapar rostro ni cuello) -->
+        <div class="about-hero-corner-left">
+          <div class="president-tag-floating">
+            <span class="president-tag-gold" data-es="NUESTRO PRESIDENTE" data-en="OUR PRESIDENT">NUESTRO PRESIDENTE</span>
+            <h2 class="president-tag-name">Ranier Garrido</h2>
+            <div class="president-tag-sub" data-es="MÁS DE 35 AÑOS DE EXPERIENCIA EN AVIACIÓN" data-en="35+ YEARS OF AVIATION EXPERIENCE">MÁS DE 35 AÑOS DE EXPERIENCIA EN AVIACIÓN</div>
+            <div class="president-tag-creds" data-es="PILOTO DE AEROLÍNEA • PILOTO CORPORATIVO • ASESOR AERONÁUTICO" data-en="AIRLINE PILOT • CORPORATE PILOT • AVIATION ADVISOR">PILOTO DE AEROLÍNEA • PILOTO CORPORATIVO • ASESOR AERONÁUTICO</div>
           </div>
         </div>
 
-        <!-- Columna Derecha: Texto Principal SOBRE NOSOTROS -->
-        <div class="about-hero-text-content">
-          <div style="margin-bottom: 1.25rem;">
-            <h1 class="about-main-title" data-es="SOBRE NOSOTROS" data-en="ABOUT US">SOBRE NOSOTROS</h1>
-          </div>
-
-          <div class="about-tagline-bar">
-            <span data-es="EXPERIENCIA. INTEGRIDAD. RESULTADOS." data-en="EXPERIENCE. INTEGRITY. RESULTS.">EXPERIENCIA. INTEGRIDAD. RESULTADOS.</span>
-          </div>
-
-          <div class="about-mission-box">
-            <p data-es="En SkyMaster Group, no solo hablamos de aviación, la vivimos cada día. Nuestra misión es clara: <strong>Ofrecer soluciones aeronáuticas excepcionales con honestidad, experiencia y un servicio personalizado.</strong>"
-               data-en="At SkyMaster Group, we don't just talk about aviation, we live it every day. Our mission is simple: <strong>Deliver exceptional aviation solutions with honesty, expertise and personalized service.</strong>">
-              En SkyMaster Group, no solo hablamos de aviación, la vivimos cada día. Nuestra misión es clara: 
-              <strong>Ofrecer soluciones aeronáuticas excepcionales con honestidad, experiencia y un servicio personalizado.</strong>
+        <!-- Esquina Inferior Derecha: Título limpio Acerca de Nosotros en la esquina -->
+        <div class="about-hero-corner-right">
+          <div class="about-hero-headline-clean">
+            <span class="catalog-card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;" data-es="TRAYECTORIA DESDE 2003" data-en="TRACK RECORD SINCE 2003">TRAYECTORIA DESDE 2003</span>
+            <h1 class="about-main-title" data-es="ACERCA DE NOSOTROS" data-en="ABOUT US">ACERCA DE NOSOTROS</h1>
+            <div class="about-tagline-bar" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0.4rem;">
+              <span data-es="MÁS DE VEINTE AÑOS DE TRAYECTORIA EN AVIACIÓN" data-en="MORE THAN TWENTY YEARS OF AVIATION TRACK RECORD">MÁS DE VEINTE AÑOS DE TRAYECTORIA EN AVIACIÓN</span>
+            </div>
+            <p style="font-size: 0.92rem; color: #f8fafc; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.85); letter-spacing: 0.05em; margin: 0;"
+               data-es="EXPERIENCIA • INTEGRIDAD • RESULTADOS" data-en="EXPERIENCE • INTEGRITY • RESULTS">
+              EXPERIENCIA • INTEGRIDAD • RESULTADOS
             </p>
-          </div>
-
-          <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="/contact" class="btn btn-gold" data-es="CONTACTAR DIRECTIVA ✩" data-en="CONTACT MANAGEMENT ✩">CONTACTAR DIRECTIVA ✩</a>
-            <a href="#nuestra-historia" class="btn btn-outline" style="border-radius: var(--radius-pill);" data-es="CONOCER NUESTRA HISTORIA" data-en="READ OUR STORY">CONOCER NUESTRA HISTORIA</a>
           </div>
         </div>
 
       </div>
-    </section>
 
-    <!-- ========================================================
-       BARRA DE MÉTRICAS OFICIALES SKYMASTER (4 ICONOS)
-       ======================================================== -->
-    <section class="about-metrics-bar" style="margin-bottom: 3.5rem;">
-      <div class="metrics-official-grid">
+    </div>
+
+    <!-- Barra de Métricas Oficiales en la base del Hero (como en Imagen 1) -->
+    <div class="about-hero-metrics-bar">
+      <div class="metrics-official-grid hero-metrics-embedded">
         
         <!-- Métrica 1 -->
         <div class="metric-official-item">
@@ -77,7 +69,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
           </div>
           <div class="metric-official-val" data-es="MÁS DE 20 AÑOS" data-en="20+ YEARS">MÁS DE 20 AÑOS</div>
-          <div class="metric-official-sub" data-es="COMO COMPAÑÍA DE AVIACIÓN" data-en="AS AN AVIATION COMPANY">COMO COMPAÑÍA DE AVIACIÓN</div>
+          <div class="metric-official-sub" data-es="TRAYECTORIA (DESDE 2003)" data-en="TRACK RECORD (SINCE 2003)">TRAYECTORIA (DESDE 2003)</div>
         </div>
 
         <!-- Métrica 2 -->
@@ -86,7 +78,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           </div>
           <div class="metric-official-val" data-es="MÁS DE 35 AÑOS" data-en="35+ YEARS">MÁS DE 35 AÑOS</div>
-          <div class="metric-official-sub" data-es="DE EXPERIENCIA EN AVIACIÓN" data-en="OF AVIATION EXPERIENCE">DE EXPERIENCIA EN AVIACIÓN</div>
+          <div class="metric-official-sub" data-es="DE EXPERIENCIA DE NUESTRO PRESIDENTE" data-en="PRESIDENT AVIATION EXPERIENCE">DE EXPERIENCIA DE NUESTRO PRESIDENTE</div>
         </div>
 
         <!-- Métrica 3 -->
@@ -95,7 +87,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
           </div>
           <div class="metric-official-val" data-es="ALCANCE GLOBAL" data-en="GLOBAL REACH">ALCANCE GLOBAL</div>
-          <div class="metric-official-sub" data-es="ATENDEMOS CLIENTES EN TODO EL MUNDO" data-en="SERVING CLIENTS WORLDWIDE">ATENDEMOS CLIENTES EN TODO EL MUNDO</div>
+          <div class="metric-official-sub" data-es="AVIACIÓN PRIVADA & CORPORATIVA" data-en="PRIVATE & CORPORATE AVIATION">AVIACIÓN PRIVADA & CORPORATIVA</div>
         </div>
 
         <!-- Métrica 4 -->
@@ -103,37 +95,145 @@
           <div class="metric-official-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
           </div>
-          <div class="metric-official-val" data-es="ALIADO DE CONFIANZA" data-en="TRUSTED PARTNER">ALIADO DE CONFIANZA</div>
-          <div class="metric-official-sub" data-es="ENFOCADOS EN SU ÉXITO" data-en="FOCUSED ON YOUR SUCCESS">ENFOCADOS EN SU ÉXITO</div>
+          <div class="metric-official-val" data-es="INTEGRIDAD" data-en="INTEGRITY">INTEGRIDAD</div>
+          <div class="metric-official-sub" data-es="ATENCIÓN Y ASESORÍA PERSONALIZADA" data-en="PERSONALIZED GUIDANCE & CARE">ATENCIÓN Y ASESORÍA PERSONALIZADA</div>
         </div>
 
       </div>
-    </section>
+    </div>
+
+  </section>
+
+  <!-- Módulo Cardona - Información Institucional & Sobre Nosotros -->
+  <main class="main-content" style="position: relative; z-index: 2;">
 
     <!-- ========================================================
-       SECCIÓN NUESTRA HISTORIA
+       MODAL / PANEL INSTITUCIONAL PRINCIPAL (BAJADO PARA NO TAPAR LA FOTO)
        ======================================================== -->
-    <section id="nuestra-historia" style="margin-bottom: 3.5rem;">
-      <div class="card" style="padding: 2.75rem; background: rgba(12, 22, 44, 0.85); border-color: var(--card-border);">
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
-          <div class="story-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          </div>
-          <div>
-            <h3 style="font-size: 1.6rem; color: #ffffff; font-weight: 800;" data-es="NUESTRA HISTORIA" data-en="OUR STORY">NUESTRA HISTORIA</h3>
-            <span style="font-size: 0.82rem; color: var(--accent-gold); font-weight: 700;" data-es="Trayectoria e Integridad Aeronáutica" data-en="Aviation History & Integrity">Trayectoria e Integridad Aeronáutica</span>
-          </div>
+    <section class="about-intro-executive-card" id="about-intro-section">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--card-border); padding-bottom: 1.25rem;">
+        <div>
+          <span class="catalog-card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;" data-es="TRAYECTORIA DESDE 2003" data-en="TRACK RECORD SINCE 2003">TRAYECTORIA DESDE 2003</span>
+          <h2 style="font-size: 2.2rem; color: #ffffff; font-weight: 900; margin: 0.2rem 0; line-height: 1.15;" data-es="Más de veinte años de trayectoria en aviación" data-en="More than twenty years of aviation track record">Más de veinte años de trayectoria en aviación</h2>
+          <span style="font-size: 0.92rem; color: #38bdf8; font-weight: 700; letter-spacing: 0.05em;" data-es="SOLUCIONES GLOBALES PARA LA AVIACIÓN PRIVADA Y CORPORATIVA" data-en="GLOBAL SOLUTIONS FOR PRIVATE AND CORPORATE AVIATION">SOLUCIONES GLOBALES PARA LA AVIACIÓN PRIVADA Y CORPORATIVA</span>
         </div>
-        <p style="font-size: 1.05rem; color: var(--text-muted); line-height: 1.8;"
-           data-es="Fundada en la pasión por la aviación y el compromiso con la excelencia, SkyMaster Group ha ayudado a personas, empresas y operadores en todo el mundo a comprar, vender, chárter y operar aeronaves con total confianza. Nuestro profundo conocimiento de la industria, la atención al detalle y nuestro enfoque en el cliente nos han convertido en un aliado confiable en cada misión que apoyamos."
-           data-en="Founded on a passion for aviation and a commitment to excellence, SkyMaster Group has helped individuals, corporations and operators around the world buy, sell, charter and operate aircraft with confidence. Our industry knowledge, attention to detail and client-first approach have made us a trusted partner in every mission we support.">
-          Fundada en la pasión por la aviación y el compromiso con la excelencia, SkyMaster Group ha ayudado a personas, empresas y operadores en todo el mundo a comprar, vender, chárter y operar aeronaves con total confianza. Nuestro profundo conocimiento de la industria, la atención al detalle y nuestro enfoque en el cliente nos han convertido en un aliado confiable en cada misión que apoyamos.
+        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+          <a href="/contact" class="btn btn-gold" data-es="CONTACTAR ASESORÍA ✩" data-en="CONTACT ADVISORY ✩">CONTACTAR ASESORÍA ✩</a>
+          <a href="#nuestro-presidente" class="btn btn-outline" style="border-radius: var(--radius-pill);" data-es="NUESTRO PRESIDENTE" data-en="OUR PRESIDENT">NUESTRO PRESIDENTE</a>
+        </div>
+      </div>
+
+      <div class="about-two-col-text">
+        <p data-es="Fundada en 2003, Skymaster Group Inc ofrece soluciones para la aviación privada y corporativa. Nuestra trayectoria abarca la compra y venta de aeronaves, intermediación, coordinación de vuelos chárter, suministro de partes y asesoría aeronáutica."
+           data-en="Founded in 2003, Skymaster Group Inc provides solutions for private and corporate aviation. Our track record spans aircraft sales and acquisitions, brokerage, charter flight coordination, parts supply, and aviation consulting.">
+          Fundada en 2003, Skymaster Group Inc ofrece soluciones para la aviación privada y corporativa. Nuestra trayectoria abarca la compra y venta de aeronaves, intermediación, coordinación de vuelos chárter, suministro de partes y asesoría aeronáutica.
+        </p>
+        <p data-es="Combinamos experiencia operacional y conocimiento comercial para acompañar a nuestros clientes en cada etapa de sus proyectos. Nuestro compromiso es brindar una atención personalizada, con integridad, profesionalismo y una comprensión clara de sus necesidades."
+           data-en="We combine operational experience and commercial knowledge to assist our clients through every stage of their projects. Our commitment is to deliver personalized service, with integrity, professionalism, and a clear understanding of their needs.">
+          Combinamos experiencia operacional y conocimiento comercial para acompañar a nuestros clientes en cada etapa de sus proyectos. Nuestro compromiso es brindar una atención personalizada, con integridad, profesionalismo y una comprensión clara de sus necesidades.
         </p>
       </div>
     </section>
 
     <!-- ========================================================
-       CERTIFICACIONES Y BASES OPERATIVAS
+       SECCIÓN NUESTRO PRESIDENTE: RANIER GARRIDO
+       ======================================================== -->
+    <section id="nuestro-presidente" style="margin-bottom: 3.5rem;">
+      <div class="card president-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 1.25rem;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="story-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <div>
+              <span style="font-size: 0.78rem; color: var(--accent-gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;" data-es="LIDERAZGO EJECUTIVO" data-en="EXECUTIVE LEADERSHIP">LIDERAZGO EJECUTIVO</span>
+              <h2 style="font-size: 1.85rem; color: #ffffff; font-weight: 900; margin: 0.15rem 0;" data-es="Nuestro presidente" data-en="Our President">Nuestro presidente</h2>
+              <span style="font-size: 0.95rem; color: var(--accent-cyan); font-weight: 700;" data-es="Ranier Garrido | Presidente" data-en="Ranier Garrido | President">Ranier Garrido | Presidente</span>
+            </div>
+          </div>
+          <span class="catalog-card-badge" style="position: static;" data-es="CABINA & ÁMBITO EMPRESARIAL" data-en="COCKPIT & BUSINESS ARENA">CABINA & ÁMBITO EMPRESARIAL</span>
+        </div>
+
+        <div class="president-bio-cols">
+          <div>
+            <p style="font-size: 1.05rem; color: var(--text-muted); line-height: 1.85;"
+               data-es="Ranier Garrido cuenta con más de 35 años de experiencia en aviación, con una trayectoria como piloto de aerolínea y piloto corporativo, complementada por su labor en compra y venta de aeronaves y consultoría aeronáutica internacional."
+               data-en="Ranier Garrido brings over 35 years of aviation experience, with a career as an airline pilot and corporate pilot, complemented by his work in aircraft transactions and international aviation consulting.">
+              Ranier Garrido cuenta con más de 35 años de experiencia en aviación, con una trayectoria como piloto de aerolínea y piloto corporativo, complementada por su labor en compra y venta de aeronaves y consultoría aeronáutica internacional.
+            </p>
+          </div>
+          <div>
+            <p style="font-size: 1.05rem; color: var(--text-muted); line-height: 1.85;"
+               data-es="Al frente de Skymaster Group, aporta la perspectiva de quien conoce la aviación desde la cabina y desde el ámbito empresarial. Esta combinación permite orientar a nuestros clientes con criterio práctico, considerando sus necesidades operacionales y sus objetivos de inversión."
+               data-en="At the helm of Skymaster Group, he brings the perspective of someone who understands aviation from the cockpit and from the business arena. This combination allows us to guide our clients with practical judgment, balancing their operational needs with their investment goals.">
+              Al frente de Skymaster Group, aporta la perspectiva de quien conoce la aviación desde la cabina y desde el ámbito empresarial. Esta combinación permite orientar a nuestros clientes con criterio práctico, considerando sus necesidades operacionales y sus objetivos de inversión.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cita Destacada del Presidente -->
+        <div style="background: rgba(7, 18, 38, 0.85); border-left: 4px solid var(--accent-gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1.35rem 1.85rem;">
+          <blockquote style="font-size: 1.18rem; font-style: italic; color: #ffffff; font-weight: 700; line-height: 1.6; margin: 0;"
+                      data-es="“La aviación no es simplemente nuestro negocio. Es nuestra pasión y nuestra profesión de toda la vida.”"
+                      data-en="“Aviation is not simply our business. It is our passion and our lifelong profession.”">
+            “La aviación no es simplemente nuestro negocio. Es nuestra pasión y nuestra profesión de toda la vida.”
+          </blockquote>
+          <span style="display: block; margin-top: 0.6rem; font-size: 0.82rem; color: var(--accent-gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;" data-es="— Ranier Garrido | Presidente de Skymaster Group Inc" data-en="— Ranier Garrido | President of Skymaster Group Inc">— Ranier Garrido | Presidente de Skymaster Group Inc</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+       SOLUCIONES Y SERVICIOS INTEGRALES SKYMASTER
+       ======================================================== -->
+    <section style="margin-bottom: 3.5rem;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span class="catalog-card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;" data-es="SERVICIOS ESPECIALIZADOS" data-en="SPECIALIZED SERVICES">SERVICIOS ESPECIALIZADOS</span>
+        <h2 style="font-size: 2.1rem; color: #ffffff; font-weight: 800;" data-es="Nuestras Soluciones Aeronáuticas" data-en="Our Aviation Solutions">Nuestras Soluciones Aeronáuticas</h2>
+        <p style="color: var(--text-muted); max-width: 650px; margin: 0.5rem auto 0; font-size: 0.95rem;" data-es="Soluciones integrales para la aviación privada y corporativa con atención personalizada." data-en="Comprehensive solutions for private and corporate aviation with personalized care.">Soluciones integrales para la aviación privada y corporativa con atención personalizada.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="padding: 1.75rem; background: rgba(12, 22, 44, 0.85);">
+          <div style="font-size: 1.6rem; margin-bottom: 0.75rem;">✈️</div>
+          <h3 style="font-size: 1.2rem; color: #ffffff; font-weight: 800; margin-bottom: 0.5rem;" data-es="Compra y Venta de Aeronaves" data-en="Aircraft Acquisitions & Sales">Compra y Venta de Aeronaves</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;" data-es="Transacciones seguras de jets corporativos, turbohélices y helicópteros con estricto análisis técnico y comercial." data-en="Secure transactions of business jets, turboprops, and helicopters with rigorous technical and commercial analysis.">Transacciones seguras de jets corporativos, turbohélices y helicópteros con estricto análisis técnico y comercial.</p>
+        </div>
+
+        <div class="card" style="padding: 1.75rem; background: rgba(12, 22, 44, 0.85);">
+          <div style="font-size: 1.6rem; margin-bottom: 0.75rem;">🤝</div>
+          <h3 style="font-size: 1.2rem; color: #ffffff; font-weight: 800; margin-bottom: 0.5rem;" data-es="Intermediación Aeronáutica" data-en="Aviation Brokerage">Intermediación Aeronáutica</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;" data-es="Representación profesional y confidencial en operaciones complejas de adquisición e intermediación aeronáutica internacional." data-en="Professional, confidential representation in complex acquisitions and international aviation brokerage.">Representación profesional y confidencial en operaciones complejas de adquisición e intermediación aeronáutica internacional.</p>
+        </div>
+
+        <div class="card" style="padding: 1.75rem; background: rgba(12, 22, 44, 0.85);">
+          <div style="font-size: 1.6rem; margin-bottom: 0.75rem;">🌐</div>
+          <h3 style="font-size: 1.2rem; color: #ffffff; font-weight: 800; margin-bottom: 0.5rem;" data-es="Coordinación de Vuelos Chárter" data-en="Charter Flight Coordination">Coordinación de Vuelos Chárter</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;" data-es="Logística de vuelos privados ejecutivos con despacho eficiente, atención VIP y aeronaves certificadas a nivel mundial." data-en="Executive private flight logistics with efficient dispatch, VIP service, and globally certified aircraft.">Logística de vuelos privados ejecutivos con despacho eficiente, atención VIP y aeronaves certificadas a nivel mundial.</p>
+        </div>
+
+        <div class="card" style="padding: 1.75rem; background: rgba(12, 22, 44, 0.85);">
+          <div style="font-size: 1.6rem; margin-bottom: 0.75rem;">⚙️</div>
+          <h3 style="font-size: 1.2rem; color: #ffffff; font-weight: 800; margin-bottom: 0.5rem;" data-es="Suministro de Partes" data-en="Parts Supply">Suministro de Partes</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;" data-es="Provisión de repuestos certificados, componentes y partes con trazabilidad FAA/EASA y soporte técnico AOG." data-en="Provision of certified spare parts and components with FAA/EASA traceability and technical AOG support.">Provisión de repuestos certificados, componentes y partes con trazabilidad FAA/EASA y soporte técnico AOG.</p>
+        </div>
+
+        <div class="card" style="padding: 1.75rem; background: rgba(12, 22, 44, 0.85);">
+          <div style="font-size: 1.6rem; margin-bottom: 0.75rem;">🧭</div>
+          <h3 style="font-size: 1.2rem; color: #ffffff; font-weight: 800; margin-bottom: 0.5rem;" data-es="Asesoría Aeronáutica" data-en="Aviation Consulting">Asesoría Aeronáutica</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;" data-es="Orientación estratégica y práctica que combina criterio operacional y objetivos de inversión para cada cliente." data-en="Strategic and practical guidance combining operational judgment and investment objectives for each client.">Orientación estratégica y práctica que combina criterio operacional y objetivos de inversión para cada cliente.</p>
+        </div>
+
+        <div class="card" style="padding: 1.75rem; background: rgba(12, 22, 44, 0.85);">
+          <div style="font-size: 1.6rem; margin-bottom: 0.75rem;">🎯</div>
+          <h3 style="font-size: 1.2rem; color: #ffffff; font-weight: 800; margin-bottom: 0.5rem;" data-es="Atención Personalizada" data-en="Personalized Attention">Atención Personalizada</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;" data-es="Compromiso total con integridad, profesionalismo y una comprensión clara de las necesidades de cada proyecto." data-en="Complete commitment to integrity, professionalism, and a clear understanding of every project's needs.">Compromiso total con integridad, profesionalismo y una comprensión clara de las necesidades de cada proyecto.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+       ESTÁNDARES Y HOMOLOGACIONES INTERNACIONALES
        ======================================================== -->
     <section style="margin-bottom: 3.5rem;">
       <div style="text-align: center; margin-bottom: 2.5rem;">
@@ -170,7 +270,7 @@
     <section class="about-quote-footer">
       <div class="quote-footer-content">
         <span class="quote-mark">“</span>
-        <span data-es="CONECTAMOS PERSONAS, AERONAVES Y OPORTUNIDADES." data-en="WE CONNECT PEOPLE, AIRCRAFT AND OPPORTUNITIES.">CONECTAMOS PERSONAS, AERONAVES Y OPORTUNIDADES.</span>
+        <span data-es="LA AVIACIÓN NO ES SIMPLEMENTE NUESTRO NEGOCIO. ES NUESTRA PASIÓN Y NUESTRA PROFESIÓN DE TODA LA VIDA." data-en="AVIATION IS NOT SIMPLY OUR BUSINESS. IT IS OUR PASSION AND OUR LIFELONG PROFESSION.">LA AVIACIÓN NO ES SIMPLEMENTE NUESTRO NEGOCIO. ES NUESTRA PASIÓN Y NUESTRA PROFESIÓN DE TODA LA VIDA.</span>
         <span class="quote-mark">”</span>
       </div>
     </section>

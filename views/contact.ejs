@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : 'Contacto & Hangares | SkyMaster Aviation' %></title>
+  <title>Contacto | SkyMaster Aviation</title>
   <link rel="stylesheet" href="/css/styles.css?v=2.0">
 </head>
-<body>
+<body class="contact-page-body">
 
   <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>
 
-  <!-- Módulo Cardona - Contacto & Hangares Operativos -->
+  <!-- Módulo Cardona - Atención Ejecutiva & Contacto Directo -->
   <main class="main-content">
 
     <!-- Hero Banner de Contacto (Estilo Tarmac SkyMaster) -->
@@ -166,72 +166,6 @@
       </div>
 
     </div>
-
-    <!-- Bases Operativas & Hangares Principales con Filtro Interactivo -->
-    <section style="margin-bottom: 3.5rem;">
-      <div style="text-align: center; margin-bottom: 2rem;">
-        <span class="catalog-card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;" data-es="INFRAESTRUCTURA GLOBAL" data-en="GLOBAL INFRASTRUCTURE">INFRAESTRUCTURA GLOBAL</span>
-        <h2 style="font-size: 2.1rem; color: #ffffff; font-weight: 800;" data-es="Bases Operativas & Hangares Estratégicos" data-en="Operational Bases & Strategic Hangars">Bases Operativas & Hangares Estratégicos</h2>
-        <p style="color: var(--text-muted); max-width: 650px; margin: 0.5rem auto 0; font-size: 0.95rem;" data-es="Presencia permanente en hubs clave para rápida atención y despacho aéreo." data-en="Permanent presence in key hubs for fast service and air dispatch.">Presencia permanente en hubs clave para rápida atención y despacho aéreo.</p>
-      </div>
-
-      <!-- Píldoras de Selección de Base -->
-      <div class="category-pills-row" style="justify-content: center; margin-bottom: 1.75rem;" id="hangar-base-pills">
-        <button class="cat-pill active" data-base="all" data-es="Todas las Bases" data-en="All Bases">Todas las Bases</button>
-        <button class="cat-pill" data-base="svmi" data-es="Maiquetía (SVMI)" data-en="Maiquetía (SVMI)">Maiquetía (SVMI)</button>
-        <button class="cat-pill" data-base="ktmb" data-es="Miami (KTMB)" data-en="Miami (KTMB)">Miami (KTMB)</button>
-        <button class="cat-pill" data-base="lemd" data-es="Madrid (LEMD)" data-en="Madrid (LEMD)">Madrid (LEMD)</button>
-      </div>
-
-      <div class="grid-3" id="hangar-cards-grid">
-
-        <!-- Base 1: Maiquetía -->
-        <div class="card hangar-card" data-base="svmi" style="padding: 1.75rem; background: #0c1730;">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-            <span class="catalog-card-badge" style="position: static; background: #38bdf8; color: #000;">SVMI / CCS</span>
-            <span style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 800;" data-es="Base Principal" data-en="Main Hub">Base Principal</span>
-          </div>
-          <h3 class="card-title" style="font-size: 1.25rem;">Hangar SkyMaster Caracas</h3>
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5;" data-es="Aeropuerto Internacional Simón Bolívar (SVMI), Zona de Aviación General, Hangar N-14, Maiquetía, Venezuela." data-en="Simón Bolívar International Airport (SVMI), General Aviation Area, Hangar N-14, Maiquetía, Venezuela.">
-            Aeropuerto Internacional Simón Bolívar (SVMI), Zona de Aviación General, Hangar N-14, Maiquetía, Venezuela.
-          </p>
-          <div style="font-size: 0.82rem; color: var(--text-dim); border-top: 1px solid var(--card-border); padding-top: 0.75rem;">
-            <strong data-es="Servicios en base:" data-en="Base services:">Servicios en base:</strong> <span data-es="Despacho 24/7, Salón VIP FBO, Mantenimiento preventivo." data-en="24/7 Dispatch, VIP FBO Lounge, Preventive maintenance.">Despacho 24/7, Salón VIP FBO, Mantenimiento preventivo.</span>
-          </div>
-        </div>
-
-        <!-- Base 2: Miami -->
-        <div class="card hangar-card" data-base="ktmb" style="padding: 1.75rem; background: #0c1730;">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-            <span class="catalog-card-badge" style="position: static; background: #38bdf8; color: #000;">KTMB / TMB</span>
-            <span style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 800;" data-es="Hub Norteamérica" data-en="North America Hub">Hub Norteamérica</span>
-          </div>
-          <h3 class="card-title" style="font-size: 1.25rem;">Hangar SkyMaster Miami</h3>
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5;" data-es="Miami Executive Airport (KTMB), 14300 SW 129th St, Hangar 4B, Kendall-Tamiami, Florida, EE.UU." data-en="Miami Executive Airport (KTMB), 14300 SW 129th St, Hangar 4B, Kendall-Tamiami, Florida, USA.">
-            Miami Executive Airport (KTMB), 14300 SW 129th St, Hangar 4B, Kendall-Tamiami, Florida, EE.UU.
-          </p>
-          <div style="font-size: 0.82rem; color: var(--text-dim); border-top: 1px solid var(--card-border); padding-top: 0.75rem;">
-            <strong data-es="Servicios en base:" data-en="Base services:">Servicios en base:</strong> <span data-es="Transacciones de Venta, Inspecciones FAA, Repuestos AOG." data-en="Sales Transactions, FAA Inspections, AOG Parts.">Transacciones de Venta, Inspecciones FAA, Repuestos AOG.</span>
-          </div>
-        </div>
-
-        <!-- Base 3: Madrid -->
-        <div class="card hangar-card" data-base="lemd" style="padding: 1.75rem; background: #0c1730;">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-            <span class="catalog-card-badge" style="position: static; background: #38bdf8; color: #000;">LEMD / MAD</span>
-            <span style="font-size: 0.8rem; color: var(--status-success); font-weight: 800;" data-es="Hub Europa" data-en="Europe Hub">Hub Europa</span>
-          </div>
-          <h3 class="card-title" style="font-size: 1.25rem;">Base SkyMaster Madrid</h3>
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5;" data-es="Aeropuerto Adolfo Suárez Madrid-Barajas (LEMD), Terminal de Aviación Ejecutiva y General, Madrid, España." data-en="Adolfo Suárez Madrid-Barajas Airport (LEMD), Executive & General Aviation Terminal, Madrid, Spain.">
-            Aeropuerto Adolfo Suárez Madrid-Barajas (LEMD), Terminal de Aviación Ejecutiva y General, Madrid, España.
-          </p>
-          <div style="font-size: 0.82rem; color: var(--text-dim); border-top: 1px solid var(--card-border); padding-top: 0.75rem;">
-            <strong data-es="Servicios en base:" data-en="Base services:">Servicios en base:</strong> <span data-es="Charters Transatlánticos, Tramitación EASA, Asesoría Corporativa." data-en="Transatlantic Charters, EASA Clearance, Corporate Advisory.">Charters Transatlánticos, Tramitación EASA, Asesoría Corporativa.</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
 
   </main>
 

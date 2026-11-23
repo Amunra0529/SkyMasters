@@ -208,22 +208,27 @@ nav {
   border-color: rgba(245, 158, 11, 0.5);
 }
 
-/* Modo Transparente en Index */
+/* Modo Transparente en Index, About y Contact (como en Imagen 1) */
 body.is-index-page .skymaster-navbar,
-body.index-white-bg .skymaster-navbar {
+body.index-white-bg .skymaster-navbar,
+body.about-page-body .skymaster-navbar,
+body.contact-page-body .skymaster-navbar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
   background-color: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
   backdrop-filter: blur(0px);
+  transition: all 0.3s ease;
 }
 
 body.is-index-page .skymaster-navbar.navbar-scrolled,
-body.index-white-bg .skymaster-navbar.navbar-scrolled {
-  background-color: var(--primary-navy) !important;
+body.index-white-bg .skymaster-navbar.navbar-scrolled,
+body.about-page-body .skymaster-navbar.navbar-scrolled,
+body.contact-page-body .skymaster-navbar.navbar-scrolled {
+  background-color: rgba(7, 13, 30, 0.95) !important;
   border-bottom: 1px solid var(--card-border) !important;
   backdrop-filter: blur(12px);
 }
@@ -496,48 +501,264 @@ body.index-white-bg .skymaster-navbar.navbar-scrolled {
   line-height: 1.6;
 }
 
-/* ABOUT HERO Y FOTO DEL PRESIDENTE */
-.about-hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  min-height: 520px;
-  align-items: stretch;
+/* ========================================================
+   FONDO GLOBAL CON IMAGEN DEL JET EN EL CIELO (G700 CLOUDS)
+   Aplica a nuestros dos módulos: About y Contact (Imagen 2 & 3)
+   ======================================================== */
+body.about-page-body,
+body.contact-page-body {
+  position: relative;
+  min-height: 100vh;
+  background-color: #070d1e;
+  background-image: 
+    linear-gradient(180deg, rgba(7, 13, 30, 0.68) 0%, rgba(7, 13, 30, 0.85) 45%, rgba(7, 13, 30, 0.95) 100%),
+    url('/img/skymaster_g700_clouds.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--text-main);
+  overflow-x: hidden;
 }
 
-.president-photo-wrapper {
+body.contact-page-body .main-content {
+  padding-top: 105px;
+}
+
+body.about-page-body .main-content {
+  padding-top: 3.5rem;
+}
+
+/* ========================================================
+   HERO ABOUT DE ANCHO COMPLETO (COMO EN IMAGEN 1)
+   Foto Completa del Jefe Ranier Garrido + Jet sin contenedor cerrado
+   Integrada directamente con el Header Transparente
+   ======================================================== */
+.about-hero-fullwidth {
   position: relative;
-  overflow: hidden;
-  min-height: 480px;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 880px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  background: #070d1e;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+  justify-content: space-between;
+  overflow: hidden;
+  background-color: #081124;
 }
 
-.president-img {
+.about-hero-bg-layer {
   position: absolute;
-  inset: 0;
+  top: -4%;
+  left: 0;
+  width: 100%;
+  height: 116%;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.about-hero-full-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
-  transition: transform 0.6s ease, filter 0.6s ease;
+  object-position: 10% 12%; /* Ranier nítido a la izquierda con más amplitud hacia abajo */
+  display: block;
 }
 
-.president-photo-wrapper::before {
-  content: '';
+/* Gradiente para armonizar cielo, asegurar legibilidad y conectar con el fondo */
+.about-hero-gradient-overlay {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(7, 13, 30, 0.95) 0%, rgba(7, 13, 30, 0.4) 55%, rgba(7, 13, 30, 0.1) 100%);
-  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(
+      90deg,
+      rgba(7, 13, 30, 0.10) 0%,
+      rgba(7, 13, 30, 0.05) 30%,
+      rgba(7, 13, 30, 0.35) 65%,
+      rgba(7, 13, 30, 0.70) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(7, 13, 30, 0.40) 0%,
+      rgba(7, 13, 30, 0.0) 25%,
+      rgba(7, 13, 30, 0.0) 70%,
+      rgba(7, 13, 30, 0.85) 100%
+    );
 }
 
-.president-overlay-info {
+.about-hero-container {
   position: relative;
   z-index: 2;
-  padding: 2.25rem 2rem;
+  max-width: 1650px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 120px 2.5rem 1.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Baja todo a las esquinas inferiores */
+}
+
+.about-hero-corners-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  gap: 2.5rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Esquina Inferior Izquierda: Ficha de Ranier en su saco/tarmac */
+.about-hero-corner-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  max-width: 440px;
+  flex-shrink: 0;
+}
+
+.president-tag-floating {
+  background: rgba(7, 15, 33, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-left: 4px solid var(--accent-gold);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.15rem 1.45rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  max-width: 430px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+}
+
+.president-tag-gold {
+  display: inline-block;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.president-tag-name {
+  font-size: 1.85rem;
+  font-weight: 900;
   color: #ffffff;
+  margin-bottom: 0.25rem;
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.president-tag-sub {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.president-tag-creds {
+  font-size: 0.70rem;
+  color: #cbd5e1;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+/* Esquina Inferior Derecha: Título limpio en la esquina opuesta */
+.about-hero-corner-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  text-align: right;
+  max-width: 560px;
+  margin-left: auto;
+}
+
+.about-hero-headline-clean {
+  text-align: right;
+  max-width: 560px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.about-hero-headline-clean .about-main-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  line-height: 1.05;
+  margin: 0.2rem 0;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9);
+}
+
+.about-hero-headline-clean .about-tagline-bar {
+  display: inline-flex;
+  justify-content: flex-end;
+  font-size: 0.82rem;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Panel Institucional bajado a la sección de contenido principal */
+.about-intro-executive-card {
+  background: rgba(10, 20, 42, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 3rem;
+  margin-bottom: 3.5rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+}
+
+.about-two-col-text,
+.president-bio-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.25rem;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+  width: 100%;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.president-card {
+  padding: 2.75rem;
+  background: rgba(12, 22, 44, 0.9);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Barra de Métricas integrada en la base del hero (como en Imagen 1) */
+.about-hero-metrics-bar {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: rgba(6, 14, 30, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-metrics-embedded {
+  max-width: 1380px;
+  margin: 0 auto;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 1.5rem 1.5rem !important;
 }
 
 .president-role-tag {
@@ -586,11 +807,11 @@ body.index-white-bg .skymaster-navbar.navbar-scrolled {
 }
 
 .about-hero-text-content {
-  padding: 3.5rem 2.5rem;
+  padding: 3.5rem 3rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #0b162c;
+  background: transparent !important;
 }
 
 .about-main-title {
@@ -1001,14 +1222,45 @@ body.index-white-bg .skymaster-navbar.navbar-scrolled {
     grid-template-columns: 1fr;
     gap: 1.75rem;
   }
-  .about-hero-grid {
+  .about-hero-corners-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .about-hero-corner-left,
+  .about-hero-corner-right {
+    max-width: 100%;
+    margin-left: 0;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .about-hero-fullwidth {
+    min-height: auto;
+  }
+  .about-hero-container {
+    padding-top: 105px;
+    padding-bottom: 1.5rem;
+  }
+  .about-hero-headline-clean {
+    text-align: left;
+    max-width: 100%;
+  }
+  .about-hero-headline-clean .about-tagline-bar {
+    justify-content: flex-start;
+  }
+  .about-two-col-text,
+  .president-bio-cols {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
-  .president-photo-wrapper {
-    min-height: 420px;
+  .president-card {
+    padding: 2.2rem 1.6rem;
   }
-  .about-hero-text-content {
-    padding: 2.5rem 1.75rem;
+  .about-intro-executive-card {
+    padding: 2.2rem 1.5rem;
+  }
+  .president-tag-floating {
+    max-width: 100%;
   }
   .metrics-official-grid {
     grid-template-columns: 1fr 1fr;
@@ -1028,12 +1280,139 @@ body.index-white-bg .skymaster-navbar.navbar-scrolled {
 }
 
 @media (max-width: 640px) {
+  /* Evitar Desbordamiento y Letras Cortadas en Móviles */
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .about-two-col-text,
+  .president-bio-cols {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+    width: 100% !important;
+  }
+
+  .card,
+  .president-card,
+  .about-intro-executive-card {
+    padding: 1.35rem 1.1rem !important;
+    border-radius: var(--radius-sm) !important;
+  }
+
+  .main-content {
+    padding: 1.5rem 0.85rem !important;
+  }
+
+  p {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Encuadre Móvil del Hero y Foto de Ranier Garrido */
+  .about-hero-fullwidth {
+    min-height: 560px !important;
+    height: auto !important;
+  }
+
+  .about-hero-full-img {
+    object-position: 38% 10% !important; /* Centra el rostro y presencia de Ranier en teléfonos */
+  }
+
+  .about-hero-gradient-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 13, 30, 0.50) 0%,
+      rgba(7, 13, 30, 0.05) 25%,
+      rgba(7, 13, 30, 0.20) 50%,
+      rgba(7, 13, 30, 0.88) 85%,
+      rgba(7, 13, 30, 0.98) 100%
+    ) !important;
+  }
+
+  .about-hero-container {
+    padding: 85px 1rem 1.25rem !important;
+    justify-content: flex-end !important;
+  }
+
+  .about-hero-corners-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .about-hero-corner-left,
+  .about-hero-corner-right {
+    max-width: 100% !important;
+    width: 100% !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+  }
+
+  .president-tag-floating {
+    padding: 0.75rem 0.95rem !important;
+    max-width: 100% !important;
+    border-radius: var(--radius-sm) !important;
+  }
+
+  .president-tag-gold {
+    font-size: 0.62rem !important;
+  }
+
+  .president-tag-name {
+    font-size: 1.35rem !important;
+    margin: 0.15rem 0 !important;
+  }
+
+  .president-tag-sub {
+    font-size: 0.70rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  .president-tag-creds {
+    display: none !important; /* Oculta en móviles pequeños para no congestionar la foto */
+  }
+
+  .about-hero-headline-clean {
+    text-align: left !important;
+    max-width: 100% !important;
+  }
+
+  .about-hero-headline-clean .about-main-title {
+    font-size: 1.45rem !important;
+    margin: 0.15rem 0 !important;
+  }
+
+  .about-hero-headline-clean .about-tagline-bar {
+    justify-content: flex-start !important;
+    font-size: 0.72rem !important;
+    margin-bottom: 0.2rem !important;
+  }
+
+  .about-hero-headline-clean p {
+    font-size: 0.76rem !important;
+  }
+
+  .metrics-official-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.75rem !important;
+    padding: 1rem 0.75rem !important;
+  }
+
+  .metric-official-val {
+    font-size: 1.1rem !important;
+  }
+
+  .metric-official-sub {
+    font-size: 0.62rem !important;
+  }
+
   .form-row-2col {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
   .contact-form-card {
-    padding: 1.5rem 1.15rem !important;
+    padding: 1.35rem 1.1rem !important;
   }
   .contact-submit-row {
     flex-direction: column;
@@ -1076,14 +1455,10 @@ body.index-white-bg .skymaster-navbar.navbar-scrolled {
     font-size: 1.65rem;
   }
   .about-main-title {
-    font-size: 2rem;
+    font-size: 1.6rem;
   }
   .about-sub-title {
-    font-size: 1.2rem;
-  }
-  .metrics-official-grid {
-    grid-template-columns: 1fr;
-    padding: 1.5rem 1rem;
+    font-size: 1.1rem;
   }
   .footer-grid {
     grid-template-columns: 1fr;

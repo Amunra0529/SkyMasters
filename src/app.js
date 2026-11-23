@@ -86,7 +86,7 @@ app.get('/about', (req, res) => {
 app.get('/contact', (req, res) => {
   const success = req.query.success === '1';
   res.render('contact', {
-    title: 'Contacto & Hangares | SkyMaster Aviation',
+    title: 'Contacto | SkyMaster Aviation',
     successMessage: success ? '¡Gracias por contactarnos! Tu mensaje ha sido enviado exitosamente. Un asesor ejecutivo de SkyMaster se pondrá en contacto a la brevedad.' : null
   });
 });

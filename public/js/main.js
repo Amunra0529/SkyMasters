@@ -112,12 +112,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================
-  // 3. Navbar Transparente exclusivo del Index
+  // 3. Navbar Transparente para Index, About y Contact (como en Imagen 1)
   // ========================================================
-  const isIndex = document.body.classList.contains('index-white-bg') || document.body.classList.contains('is-index-page');
+  const needsTransparentNavbar = document.body.classList.contains('index-white-bg') || 
+                                 document.body.classList.contains('is-index-page') ||
+                                 document.body.classList.contains('about-page-body') ||
+                                 document.body.classList.contains('contact-page-body');
   const publicNavbar = document.querySelector('.skymaster-navbar');
 
-  if (isIndex && publicNavbar) {
+  if (needsTransparentNavbar && publicNavbar) {
     const onScrollNavbar = () => {
       if (window.scrollY > 35) {
         publicNavbar.classList.add('navbar-scrolled');
@@ -130,55 +133,23 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================
-  // 4. ANIMACIÓN FLUIDA DE SCROLL PARA LA IMAGEN DEL PRESIDENTE (ABOUT US)
+  // 4. ANIMACIÓN SUAVE DE DESPLAZAMIENTO / PARALAJE PARA LA FOTO DEL JEFE
   // ========================================================
-  const aboutBgOverlay = document.getElementById('about-bg-overlay');
-  const presidentPhotoCard = document.getElementById('president-photo-card');
-
-  if (aboutBgOverlay) {
-    const onAboutScroll = () => {
-      if (window.scrollY > 160) {
-        document.body.classList.add('bg-active');
-        if (presidentPhotoCard) {
-          presidentPhotoCard.style.transform = 'scale(0.98)';
-          presidentPhotoCard.style.opacity = '0.85';
-        }
-      } else {
-        document.body.classList.remove('bg-active');
-        if (presidentPhotoCard) {
-          presidentPhotoCard.style.transform = 'scale(1)';
-          presidentPhotoCard.style.opacity = '1';
-        }
-      }
-    };
-
-    window.addEventListener('scroll', onAboutScroll, { passive: true });
-    onAboutScroll();
-  }
-
-  // ========================================================
-  // 5. FILTRO INTERACTIVO DE HANGARES / BASES (CONTACTO)
-  // ========================================================
-  const hangarPills = document.querySelectorAll('#hangar-base-pills .cat-pill');
-  const hangarCards = document.querySelectorAll('.hangar-card');
-
-  if (hangarPills.length > 0 && hangarCards.length > 0) {
-    hangarPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        hangarPills.forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-
-        const targetBase = pill.getAttribute('data-base');
-
-        hangarCards.forEach(card => {
-          const cardBase = card.getAttribute('data-base');
-          if (targetBase === 'all' || cardBase === targetBase) {
-            card.style.display = 'block';
-          } else {
-            card.style.display = 'none';
+  const bossBgLayer = document.getElementById('boss-hero-parallax-layer') || document.getElementById('president-boss-img');
+  if (bossBgLayer) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          if (scrollY < 1400) {
+            // Desplazamiento suave con factor de paralaje 0.22 al bajar
+            bossBgLayer.style.transform = `translate3d(0, ${scrollY * 0.22}px, 0)`;
           }
+          ticking = false;
         });
-      });
-    });
+        ticking = true;
+      }
+    }, { passive: true });
   }
 });
