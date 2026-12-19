@@ -10,7 +10,12 @@
  */
 
 const fs = require('fs');
+const path = require('path');
 const Aircraft = require('../models/Aircraft');
+const { createSkyMasterPDF, SKYMASTER_COLORS } = require('../utils/pdfHeader');
+
+const PUBLIC_DIR = path.resolve(__dirname, '../../public');
+const VALID_PDF_IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png']);
 
 const VALID_ESTADOS = new Set(['En Espera', 'En Venta', 'Vendido']);
 const CURRENT_YEAR = new Date().getFullYear() + 1;
@@ -407,6 +412,588 @@ const deleteAircraft = async (req, res, next) => {
   }
 };
 
+function pipePDF(res, doc, filename, disposition = 'attachment', next) {
+  let settled = false;
+  doc.on('error', (err) => {
+    if (settled) return;
+    settled = true;
+    if (!res.headersSent && typeof next === 'function') {
+      return next(err);
+    }
+    res.destroy(err);
+  });
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', `${disposition}; filename="${filename}"`);
+  doc.pipe(res);
+}
+
+function resolveLocalPublicImage(imgUrl) {
+  if (!imgUrl || typeof imgUrl !== 'string') return null;
+  const cleanRel = imgUrl.split('?')[0].trim().replace(/^\/+/, '');
+  if (!cleanRel) return null;
+  const absPath = path.resolve(PUBLIC_DIR, cleanRel);
+  if (!absPath.startsWith(PUBLIC_DIR + path.sep)) return null;
+  const ext = path.extname(absPath).toLowerCase();
+  if (!VALID_PDF_IMAGE_EXTS.has(ext)) return null;
+  return fs.existsSync(absPath) ? absPath : null;
+}
+
+function formatUSD(val) {
+  if (val === null || val === undefined || val === '') return 'Por asignar';
+  const num = Number(val);
+  if (!Number.isFinite(num)) return 'Por asignar';
+  return `$${num.toLocaleString('en-US')} USD`;
+}
+
+function drawSectionHeading(doc, margin, contentWidth, title, subtitle) {
+  doc.save();
+  doc.rect(margin, doc.y, 4, 22).fill(SKYMASTER_COLORS.secondaryNavy);
+  doc
+    .font('Helvetica-Bold')
+    .fontSize(11)
+    .fillColor(SKYMASTER_COLORS.textDark)
+    .text(title, margin + 10, doc.y + 1, { width: contentWidth - 10, lineBreak: false });
+  if (subtitle) {
+    doc
+      .font('Helvetica')
+      .fontSize(8)
+      .fillColor(SKYMASTER_COLORS.textMuted)
+      .text(subtitle, margin + 10, doc.y + 13, { width: contentWidth - 10, lineBreak: false });
+  }
+  doc.restore();
+  doc.y += 28;
+}
+
+// [Morao] Exportar reporte completo de inventario en PDF (Aeronaves + Piezas)
+const exportInventoryPDF = async (req, res, next) => {
+  try {
+    const inventory = (await Aircraft.getAllForAdmin()) || [];
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const codigo = `SM-INV-${currentYear}-${mm}${dd}`;
+
+    const { doc, contentStartY, margin, contentWidth } = createSkyMasterPDF({
+      titulo: 'REPORTE DE VENTAS E INVENTARIO DE AERONAVES',
+      subtitulo: 'Control de flota disponible, aeronaves en venta y stock de repuestos',
+      modulo: 'Ventas e Inventario',
+      codigo,
+      generadoPor: req.session?.user?.name || 'Administrador',
+      clasificacion: 'Uso Interno'
+    });
+
+    pipePDF(res, doc, `skymaster_inventario_${currentYear}.pdf`, 'attachment', next);
+
+    doc.y = contentStartY;
+    const pageBottom = doc.page.height - doc.page.margins.bottom;
+
+    if (inventory.length === 0) {
+      doc
+        .font('Helvetica')
+        .fontSize(10)
+        .fillColor(SKYMASTER_COLORS.textMuted)
+        .text('No hay registros disponibles en el inventario.', margin, doc.y, {
+          width: contentWidth,
+          align: 'center'
+        });
+      doc.end();
+      return;
+    }
+
+    const aircraftItems = inventory.filter(i => !['part', 'pieza'].includes(String(i.tipo || i.item_type || '').toLowerCase()));
+    const partItems = inventory.filter(i => ['part', 'pieza'].includes(String(i.tipo || i.item_type || '').toLowerCase()));
+
+    const cols = [
+      { label: 'CÓDIGO / P.N.', width: contentWidth * 0.16, align: 'left' },
+      { label: 'MODELO / DESCRIPCIÓN', width: contentWidth * 0.28, align: 'left' },
+      { label: 'SOLICITANTE / CONTACTO', width: contentWidth * 0.24, align: 'left' },
+      { label: 'INTERNO', width: contentWidth * 0.11, align: 'right' },
+      { label: 'PÚBLICO', width: contentWidth * 0.11, align: 'right' },
+      { label: 'ESTADO', width: contentWidth * 0.10, align: 'center' }
+    ];
+
+    const drawTableHeader = () => {
+      const headerY = doc.y;
+      doc.rect(margin, headerY, contentWidth, 20).fill(SKYMASTER_COLORS.primaryNavy);
+      let cx = margin + 4;
+      cols.forEach((col) => {
+        doc
+          .font('Helvetica-Bold')
+          .fontSize(7)
+          .fillColor(SKYMASTER_COLORS.textWhite)
+          .text(col.label, cx, headerY + 6, {
+            width: col.width - 8,
+            align: col.align,
+            lineBreak: false
+          });
+        cx += col.width;
+      });
+      doc.y = headerY + 22;
+    };
+
+    const drawSection = (items, sectionTitle, sectionSub, isPartSection) => {
+      if (items.length === 0) return;
+      if (doc.y + 65 > pageBottom) {
+        doc.addPage();
+        doc.y = doc.page.margins.top;
+      }
+      drawSectionHeading(doc, margin, contentWidth, sectionTitle, sectionSub);
+      drawTableHeader();
+
+      items.forEach((item, idx) => {
+        const rawCode = isPartSection
+          ? (item.part_number || item.codigo_publico || `SM-PAR-${item.id}`)
+          : (item.codigo_publico || `SM-AER-${item.id}`);
+        const cleanCode = String(rawCode).replace(/^SKY-(PAR|AIR)-/i, '');
+        const specs = isPartSection
+          ? (item.descripcion || 'Pieza / Repuesto aeronáutico')
+          : `${item.modelo || 'Aeronave'} (${item.anio || 'N/A'}) • ${item.horas_vuelo || 0} hrs • ${item.ubicacion || 'Internacional'}`;
+        const contactLines = [
+          item.solicitante || 'N/A',
+          item.vendedor_telefono || item.contacto || '',
+          item.vendedor_correo || item.correo || ''
+        ].filter(Boolean).join('\n');
+
+        const rowHeight = Math.max(
+          32,
+          doc.heightOfString(specs, { width: cols[1].width - 8 }) + 10,
+          doc.heightOfString(contactLines, { width: cols[2].width - 8 }) + 10
+        );
+
+        if (doc.y + rowHeight > pageBottom) {
+          doc.addPage();
+          doc.y = doc.page.margins.top;
+          drawTableHeader();
+        }
+
+        const rowY = doc.y;
+        const bg = idx % 2 === 0 ? SKYMASTER_COLORS.surfaceLight : '#ffffff';
+        doc.rect(margin, rowY, contentWidth, rowHeight).fillAndStroke(bg, SKYMASTER_COLORS.borderLight);
+
+        let cx = margin + 4;
+        doc
+          .font('Helvetica-Bold')
+          .fontSize(7.5)
+          .fillColor(SKYMASTER_COLORS.textDark)
+          .text(cleanCode, cx, rowY + 6, { width: cols[0].width - 8 });
+        cx += cols[0].width;
+
+        doc
+          .font('Helvetica')
+          .fontSize(7.5)
+          .fillColor(SKYMASTER_COLORS.textBody)
+          .text(specs, cx, rowY + 6, { width: cols[1].width - 8 });
+        cx += cols[1].width;
+
+        doc
+          .font('Helvetica')
+          .fontSize(7)
+          .fillColor(SKYMASTER_COLORS.textMuted)
+          .text(contactLines, cx, rowY + 6, { width: cols[2].width - 8 });
+        cx += cols[2].width;
+
+        doc
+          .font('Helvetica')
+          .fontSize(7.5)
+          .fillColor(SKYMASTER_COLORS.textBody)
+          .text(formatUSD(item.precio_interno), cx, rowY + 6, { width: cols[3].width - 8, align: 'right' });
+        cx += cols[3].width;
+
+        doc
+          .font('Helvetica-Bold')
+          .fontSize(7.5)
+          .fillColor(SKYMASTER_COLORS.secondaryNavy)
+          .text(formatUSD(item.precio_publico), cx, rowY + 6, { width: cols[4].width - 8, align: 'right' });
+        cx += cols[4].width;
+
+        doc
+          .font('Helvetica-Bold')
+          .fontSize(7)
+          .fillColor(SKYMASTER_COLORS.textDark)
+          .text(item.estado || 'En Espera', cx, rowY + 6, { width: cols[5].width - 8, align: 'center' });
+
+        doc.y = rowY + rowHeight;
+      });
+
+      doc.y += 14;
+    };
+
+    drawSection(
+      aircraftItems,
+      'Sección I — Aeronaves',
+      `${aircraftItems.length} registro${aircraftItems.length !== 1 ? 's' : ''} de aeronave`,
+      false
+    );
+    drawSection(
+      partItems,
+      'Sección II — Piezas & Repuestos',
+      `${partItems.length} componente${partItems.length !== 1 ? 's' : ''} registrado${partItems.length !== 1 ? 's' : ''}`,
+      true
+    );
+
+    doc.end();
+  } catch (error) {
+    if (!res.headersSent) return next(error);
+    res.destroy(error);
+  }
+};
+
+// [Morao] Exportar catálogo técnico de piezas y repuestos en PDF
+const exportPartsCatalogPDF = async (req, res, next) => {
+  try {
+    const inventory = (await Aircraft.getAllForAdmin()) || [];
+    const partsOnly = inventory.filter(i => ['part', 'pieza'].includes(String(i.tipo || i.item_type || '').toLowerCase()));
+
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const codigoCatalogo = `SM-CAT-${currentYear}-${mm}${dd}`;
+
+    const { doc, contentStartY, margin, contentWidth } = createSkyMasterPDF({
+      titulo: 'CATÁLOGO TÉCNICO DE PIEZAS Y REPUESTOS',
+      subtitulo: 'Guía técnica de referencia, trazabilidad y disponibilidad de componentes',
+      modulo: 'Ventas e Inventario',
+      codigo: codigoCatalogo,
+      generadoPor: req.session?.user?.name || 'Administrador',
+      clasificacion: 'Uso Interno'
+    });
+
+    pipePDF(res, doc, `skymaster_catalogo_piezas_${currentYear}.pdf`, 'attachment', next);
+
+    doc.y = contentStartY;
+    const pageBottom = doc.page.height - doc.page.margins.bottom;
+
+    if (partsOnly.length === 0) {
+      doc
+        .font('Helvetica')
+        .fontSize(10)
+        .fillColor(SKYMASTER_COLORS.textMuted)
+        .text('No hay piezas o repuestos registrados en el inventario.', margin, doc.y, {
+          width: contentWidth,
+          align: 'center'
+        });
+      doc.end();
+      return;
+    }
+
+    drawSectionHeading(
+      doc,
+      margin,
+      contentWidth,
+      'Listado Técnico de Componentes',
+      `${partsOnly.length} componente${partsOnly.length !== 1 ? 's' : ''} certificado${partsOnly.length !== 1 ? 's' : ''}`
+    );
+
+    partsOnly.forEach((item, idx) => {
+      const cardHeight = 76;
+      if (doc.y + cardHeight > pageBottom) {
+        doc.addPage();
+        doc.y = doc.page.margins.top;
+      }
+
+      const cardY = doc.y;
+      const bg = idx % 2 === 0 ? SKYMASTER_COLORS.surfaceLight : '#ffffff';
+      doc.roundedRect(margin, cardY, contentWidth, cardHeight, 4).fillAndStroke(bg, SKYMASTER_COLORS.borderLight);
+
+      const imgBoxX = margin + 8;
+      const imgBoxY = cardY + 8;
+      const imgBoxW = 72;
+      const imgBoxH = 60;
+      const localImg = item.has_custom_images ? resolveLocalPublicImage(item.imagen_url) : null;
+
+      if (localImg) {
+        try {
+          doc.image(localImg, imgBoxX, imgBoxY, { fit: [imgBoxW, imgBoxH], align: 'center', valign: 'center' });
+        } catch (_) {
+          doc.rect(imgBoxX, imgBoxY, imgBoxW, imgBoxH).fillAndStroke('#ffffff', SKYMASTER_COLORS.borderLight);
+        }
+      } else {
+        doc.rect(imgBoxX, imgBoxY, imgBoxW, imgBoxH).fillAndStroke('#ffffff', SKYMASTER_COLORS.borderLight);
+        doc
+          .font('Helvetica')
+          .fontSize(7)
+          .fillColor(SKYMASTER_COLORS.textMuted)
+          .text('Sin imagen', imgBoxX + 4, imgBoxY + 25, { width: imgBoxW - 8, align: 'center' });
+      }
+
+      const rawPN = item.part_number || item.codigo_publico || `SM-PAR-${item.id}`;
+      const cleanPN = String(rawPN).replace(/^SKY-(PAR|AIR)-/i, '');
+      const infoX = imgBoxX + imgBoxW + 12;
+      const infoW = contentWidth - imgBoxW - 135;
+
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(9.5)
+        .fillColor(SKYMASTER_COLORS.secondaryNavy)
+        .text(`P/N: ${cleanPN || 'N/A'}`, infoX, cardY + 9, { width: infoW, lineBreak: false });
+
+      doc
+        .font('Helvetica')
+        .fontSize(8)
+        .fillColor(SKYMASTER_COLORS.textBody)
+        .text(item.descripcion || 'Pieza de repuesto aeronáutico certificado.', infoX, cardY + 23, {
+          width: infoW,
+          height: 24,
+          ellipsis: true
+        });
+
+      const contactStr = [
+        `Solicitante: ${item.solicitante || 'N/A'}`,
+        item.vendedor_telefono || item.contacto || '',
+        item.vendedor_correo || item.correo || ''
+      ].filter(Boolean).join('  •  ');
+
+      doc
+        .font('Helvetica')
+        .fontSize(7)
+        .fillColor(SKYMASTER_COLORS.textMuted)
+        .text(contactStr, infoX, cardY + 52, { width: infoW, ellipsis: true, lineBreak: false });
+
+      const rightX = margin + contentWidth - 110;
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(7)
+        .fillColor(SKYMASTER_COLORS.textMuted)
+        .text('PRECIO PÚBLICO', rightX, cardY + 14, { width: 100, align: 'right', lineBreak: false });
+
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(10)
+        .fillColor(SKYMASTER_COLORS.textDark)
+        .text(formatUSD(item.precio_publico), rightX, cardY + 26, { width: 100, align: 'right', lineBreak: false });
+
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(7.5)
+        .fillColor(SKYMASTER_COLORS.secondaryNavy)
+        .text(item.estado || 'En Espera', rightX, cardY + 46, { width: 100, align: 'right', lineBreak: false });
+
+      doc.y = cardY + cardHeight + 8;
+    });
+
+    doc.end();
+  } catch (error) {
+    if (!res.headersSent) return next(error);
+    res.destroy(error);
+  }
+};
+
+// [Morao] Exportar ficha técnica individual en PDF (aeronave o pieza)
+const exportFichaTecnicaPDF = async (req, res, next) => {
+  try {
+    const id = parseStrictNumber(req.params.id, { min: 1, integer: true });
+    const rawTipo = String(req.params.tipo || '').toLowerCase().trim();
+    if (!id || !['aircraft', 'aeronave', 'part', 'pieza'].includes(rawTipo)) {
+      return res.status(400).send('Parámetros inválidos para generar la ficha técnica.');
+    }
+
+    const wantPart = rawTipo === 'part' || rawTipo === 'pieza';
+    const inventory = (await Aircraft.getAllForAdmin()) || [];
+    const item = inventory.find((row) => {
+      const rowIsPart = ['part', 'pieza'].includes(String(row.tipo || row.item_type || '').toLowerCase());
+      return Number(row.id) === id && rowIsPart === wantPart;
+    });
+
+    if (!item) {
+      return res.status(404).send('Registro no encontrado para generar la ficha técnica.');
+    }
+
+    const isPart = ['part', 'pieza'].includes(String(item.tipo || item.item_type || '').toLowerCase());
+    const docCode = (item.codigo_publico && String(item.codigo_publico).trim())
+      || `SM-${isPart ? 'PAR' : 'AER'}-${item.id}`;
+    const safeFileCode = docCode.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+    const { doc, contentStartY, margin, contentWidth } = createSkyMasterPDF({
+      titulo: isPart ? 'FICHA TÉCNICA DE COMPONENTE AERONÁUTICO' : 'FICHA TÉCNICA OFICIAL DE AERONAVE',
+      subtitulo: isPart
+        ? `Part Number: ${item.part_number || docCode}`
+        : `${item.modelo || 'Aeronave Ejecutiva'} • Año ${item.anio || 'N/A'}`,
+      modulo: 'Ventas e Inventario',
+      codigo: docCode,
+      generadoPor: req.session?.user?.name || 'Administrador',
+      clasificacion: 'Cotización Comercial'
+    });
+
+    pipePDF(res, doc, `Ficha_Tecnica_${safeFileCode}.pdf`, 'attachment', next);
+
+    doc.y = contentStartY;
+    const pageBottom = doc.page.height - doc.page.margins.bottom;
+
+    // 1. Bloque superior: Especificaciones vs Finanzas & Contacto
+    const colGap = 14;
+    const leftW = contentWidth * 0.54;
+    const rightW = contentWidth - leftW - colGap;
+    const blockStartY = doc.y;
+
+    const specsRows = isPart
+      ? [
+          ['Código / Registro', docCode],
+          ['Part Number (P/N)', item.part_number || docCode],
+          ['Categoría', 'Repuesto Certificado'],
+          ['Estado Comercial', item.estado || 'En Espera']
+        ]
+      : [
+          ['Código / Registro', docCode],
+          ['Modelo', item.modelo || 'N/A'],
+          ['Año de Fabricación', item.anio || 'N/A'],
+          ['Horas Totales (TTAF)', item.horas_vuelo ? `${item.horas_vuelo} hrs` : 'N/A'],
+          ['Horas Motores', item.horas_motores || 'N/A'],
+          ['Horas Turbinas / APU', item.horas_turbinas || 'N/A'],
+          ['Ubicación', item.ubicacion || 'Internacional'],
+          ['Libro de Mantenimiento', item.log_books_url ? 'Disponible (Digital)' : 'No adjunto'],
+          ['Historial de Daños', item.damage_history_url ? 'Disponible (Digital)' : 'No adjunto']
+        ];
+
+    const specsBoxH = 26 + specsRows.length * 18;
+    doc.roundedRect(margin, blockStartY, leftW, specsBoxH, 4).fillAndStroke(SKYMASTER_COLORS.surfaceLight, SKYMASTER_COLORS.borderLight);
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(8.5)
+      .fillColor(SKYMASTER_COLORS.primaryNavy)
+      .text('1. ESPECIFICACIONES TÉCNICAS', margin + 10, blockStartY + 8, { width: leftW - 20 });
+
+    let sy = blockStartY + 24;
+    specsRows.forEach(([label, val]) => {
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(7.5)
+        .fillColor(SKYMASTER_COLORS.textMuted)
+        .text(`${label}:`, margin + 10, sy, { width: leftW * 0.45, lineBreak: false });
+      doc
+        .font('Helvetica')
+        .fontSize(7.5)
+        .fillColor(SKYMASTER_COLORS.textDark)
+        .text(String(val), margin + 10 + leftW * 0.45, sy, { width: leftW * 0.50, ellipsis: true, lineBreak: false });
+      sy += 18;
+    });
+
+    // Columna derecha: Finanzas + Contacto
+    const rightX = margin + leftW + colGap;
+    const finBoxH = 92;
+    doc.roundedRect(rightX, blockStartY, rightW, finBoxH, 4).fillAndStroke('#ffffff', SKYMASTER_COLORS.borderLight);
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(8.5)
+      .fillColor(SKYMASTER_COLORS.primaryNavy)
+      .text('2. LIQUIDACIÓN COMERCIAL', rightX + 10, blockStartY + 8, { width: rightW - 20 });
+
+    const pInt = Number(item.precio_interno || 0);
+    const hasPub = item.precio_publico !== null && item.precio_publico !== undefined && item.precio_publico !== '';
+    const pPub = hasPub ? Number(item.precio_publico) : null;
+    const gananciaStr = pPub !== null ? formatUSD(pPub - pInt) : 'En revisión';
+
+    const finRows = [
+      ['Precio Interno', formatUSD(pInt)],
+      ['Precio Público', formatUSD(pPub)],
+      ['Ganancia Estimada', gananciaStr],
+      ['Estado', item.estado || 'En Espera']
+    ];
+    let fy = blockStartY + 24;
+    finRows.forEach(([label, val]) => {
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(7.5)
+        .fillColor(SKYMASTER_COLORS.textMuted)
+        .text(`${label}:`, rightX + 10, fy, { width: rightW * 0.46, lineBreak: false });
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(7.5)
+        .fillColor(SKYMASTER_COLORS.textDark)
+        .text(String(val), rightX + 10 + rightW * 0.46, fy, { width: rightW * 0.48, align: 'right', lineBreak: false });
+      fy += 16;
+    });
+
+    const contactBoxY = blockStartY + finBoxH + 10;
+    const contactBoxH = 74;
+    doc.roundedRect(rightX, contactBoxY, rightW, contactBoxH, 4).fillAndStroke(SKYMASTER_COLORS.surfaceLight, SKYMASTER_COLORS.borderLight);
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(8.5)
+      .fillColor(SKYMASTER_COLORS.primaryNavy)
+      .text('3. CONTACTO DEL SOLICITANTE', rightX + 10, contactBoxY + 8, { width: rightW - 20 });
+
+    doc
+      .font('Helvetica')
+      .fontSize(7.5)
+      .fillColor(SKYMASTER_COLORS.textBody)
+      .text(
+        `Nombre: ${item.solicitante || 'Cliente Registrado'}\nTeléfono: ${item.vendedor_telefono || item.contacto || 'N/A'}\nCorreo: ${item.vendedor_correo || item.correo || 'N/A'}`,
+        rightX + 10,
+        contactBoxY + 24,
+        { width: rightW - 20, lineGap: 3 }
+      );
+
+    doc.y = Math.max(blockStartY + specsBoxH, contactBoxY + contactBoxH) + 14;
+
+    // 2. Observaciones / Descripción
+    const obsText = item.descripcion || (isPart
+      ? 'Componente aeronáutico certificado conforme a regulaciones técnicas de aviación.'
+      : 'Aeronave ejecutiva verificada conforme a estándares de mantenimiento aeronáutico SkyMaster.');
+    const obsHeight = Math.max(46, doc.heightOfString(obsText, { width: contentWidth - 20 }) + 26);
+
+    if (doc.y + obsHeight > pageBottom) {
+      doc.addPage();
+      doc.y = doc.page.margins.top;
+    }
+
+    const obsY = doc.y;
+    doc.roundedRect(margin, obsY, contentWidth, obsHeight, 4).fillAndStroke(SKYMASTER_COLORS.surfaceLight, SKYMASTER_COLORS.borderLight);
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(8.5)
+      .fillColor(SKYMASTER_COLORS.primaryNavy)
+      .text('4. OBSERVACIONES TÉCNICAS', margin + 10, obsY + 8, { width: contentWidth - 20 });
+    doc
+      .font('Helvetica')
+      .fontSize(8)
+      .fillColor(SKYMASTER_COLORS.textBody)
+      .text(obsText, margin + 10, obsY + 22, { width: contentWidth - 20 });
+
+    doc.y = obsY + obsHeight + 14;
+
+    // 3. Miniaturas locales seguras (hasta 4 imágenes)
+    const rawImages = Array.isArray(item.imagenes) && item.imagenes.length > 0
+      ? item.imagenes
+      : (item.imagen_url ? [item.imagen_url] : []);
+    const localImages = rawImages.map(resolveLocalPublicImage).filter(Boolean).slice(0, 4);
+
+    if (localImages.length > 0) {
+      const galleryH = 110;
+      if (doc.y + galleryH > pageBottom) {
+        doc.addPage();
+        doc.y = doc.page.margins.top;
+      }
+
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(8.5)
+        .fillColor(SKYMASTER_COLORS.primaryNavy)
+        .text('5. REGISTRO FOTOGRÁFICO', margin, doc.y, { width: contentWidth });
+      doc.y += 14;
+
+      const thumbGap = 10;
+      const thumbW = (contentWidth - thumbGap * 3) / 4;
+      const thumbH = 82;
+      const thumbY = doc.y;
+
+      localImages.forEach((imgPath, i) => {
+        const tx = margin + i * (thumbW + thumbGap);
+        doc.roundedRect(tx, thumbY, thumbW, thumbH, 4).fillAndStroke('#ffffff', SKYMASTER_COLORS.borderLight);
+        try {
+          doc.image(imgPath, tx + 2, thumbY + 2, { fit: [thumbW - 4, thumbH - 4], align: 'center', valign: 'center' });
+        } catch (_) {}
+      });
+    }
+
+    doc.end();
+  } catch (error) {
+    if (!res.headersSent) return next(error);
+    res.destroy(error);
+  }
+};
+
 module.exports = {
   showPublicCatalog,
   getAircraftDetail,
@@ -417,7 +1004,10 @@ module.exports = {
   updateAircraft,
   updatePrecioPublico,
   updateStatus,
-  deleteAircraft
+  deleteAircraft,
+  exportInventoryPDF,
+  exportPartsCatalogPDF,
+  exportFichaTecnicaPDF
 };
 
 

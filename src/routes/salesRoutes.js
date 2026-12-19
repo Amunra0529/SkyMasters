@@ -179,6 +179,9 @@ router.post('/vender-pieza', handleUpload('part', '/sales'), salesController.cre
 
 // Rutas Administrativas (Gestión de Inventario)
 router.get('/admin/inventario', salesController.showAdminInventory);
+router.get('/admin/inventario/export/pdf', salesController.exportInventoryPDF);
+router.get('/admin/inventario/export/piezas-pdf', salesController.exportPartsCatalogPDF);
+router.get('/admin/inventario/:tipo/:id/ficha-pdf', salesController.exportFichaTecnicaPDF);
 router.post('/admin/inventario', handleUpload('admin', '/admin/inventario'), salesController.createAdminItem);
 router.post('/admin/inventario/guardar', handleUpload('admin', '/admin/inventario'), salesController.createAdminItem);
 router.post('/admin/inventario/:id/edit', handleUpload('admin', '/admin/inventario'), salesController.updateAircraft);
