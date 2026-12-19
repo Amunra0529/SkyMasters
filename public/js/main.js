@@ -18,25 +18,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 5000);
   });
 
-  // Selector interactivo de idioma (Alternar Bandera USA <-> Venezuela)
+  // Selector interactivo de idioma (Alternar Español VE <-> English US con persistencia)
   const langButtons = document.querySelectorAll('.lang-toggle');
-  langButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
+
+  const syncLangButtons = (lang) => {
+    const isEn = lang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'es';
+    langButtons.forEach(btn => {
       const flagUs = btn.querySelector('.flag-us');
       const flagVe = btn.querySelector('.flag-ve');
-      const currentLang = btn.getAttribute('data-lang') || 'en';
+      if (flagUs) flagUs.style.display = isEn ? 'block' : 'none';
+      if (flagVe) flagVe.style.display = isEn ? 'none' : 'block';
+      btn.setAttribute('data-lang', isEn ? 'en' : 'es');
+      btn.setAttribute(
+        'title',
+        isEn
+          ? 'Current language: English (US) - Click to switch to Español (VE)'
+          : 'Idioma actual: Español (VE) - Clic para cambiar a English (US)'
+      );
+    });
+  };
 
-      if (currentLang === 'en') {
-        if (flagUs) flagUs.style.display = 'none';
-        if (flagVe) flagVe.style.display = 'block';
-        btn.setAttribute('data-lang', 'es');
-        btn.setAttribute('title', 'Idioma actual: Español (VE) - Clic para cambiar a English (US)');
-      } else {
-        if (flagUs) flagUs.style.display = 'block';
-        if (flagVe) flagVe.style.display = 'none';
-        btn.setAttribute('data-lang', 'en');
-        btn.setAttribute('title', 'Idioma actual: English (US) - Clic para cambiar a Español (VE)');
-      }
+  const initialLang = localStorage.getItem('skymaster_lang') || 'es';
+  syncLangButtons(initialLang);
+  window.dispatchEvent(new CustomEvent('skymaster:langchange', { detail: { lang: initialLang } }));
+
+  langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const currentLang = btn.getAttribute('data-lang') || 'es';
+      const nextLang = currentLang === 'en' ? 'es' : 'en';
+      localStorage.setItem('skymaster_lang', nextLang);
+      syncLangButtons(nextLang);
+      window.dispatchEvent(new CustomEvent('skymaster:langchange', { detail: { lang: nextLang } }));
     });
   });
 

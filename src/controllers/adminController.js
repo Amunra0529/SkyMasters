@@ -4,28 +4,26 @@
  * Responsable Asignado: Dionkel
  * Tareas:
  *  - Portal Admin: Dashboard principal de métricas y analíticas (admin/dashboard.ejs)
- *  - Consolidación y agregación de KPIs del ecosistema SkyMaster
- *  - Generación y exportación de reportes ejecutivos (PDF/Print)
- *  - Endpoint de métricas en tiempo real para gráficas (API JSON)
+ *  - Consolidación de KPIs (BD MySQL con respaldo ficticio automático sin errores)
+ *  - Generación de reportes oficiales PDF usando src/utils/pdfHeader.js
+ *  - Endpoint JSON de métricas para gráficas (/admin/api/metrics)
  * ===================================================
  */
 
-const PDFDocument = require('pdfkit');
-const path = require('path');
-const fs = require('fs');
 const crypto = require('crypto');
+const { pool } = require('../config/db');
 const Aircraft = require('../models/Aircraft');
 const Charter = require('../models/Charter');
 const Candidate = require('../models/Candidate');
-const { pool } = require('../config/db');
+const { createSkyMasterPDF, SKYMASTER_COLORS } = require('../utils/pdfHeader');
 
-// Datos simulados de respaldo con estricta coherencia aeronáutica ejecutiva
+// Datos ficticios de respaldo para operación autónoma sin depender de otros módulos
 const MOCK_AIRCRAFTS = [
-  { id: 1, model: 'Gulfstream G650ER', category: 'Heavy Jet', manufacturer: 'Gulfstream', year: 2022, price: 68500000, hours: 420, status: 'available', image_url: '/img/placeholder-jet.jpg' },
-  { id: 2, model: 'Bombardier Global 7500', category: 'Ultra Long Range', manufacturer: 'Bombardier', year: 2023, price: 74000000, hours: 210, status: 'available', image_url: '/img/placeholder-jet.jpg' },
-  { id: 3, model: 'Cessna Citation Latitude', category: 'Mid-Size Jet', manufacturer: 'Textron Aviation', year: 2021, price: 17200000, hours: 860, status: 'reserved', image_url: '/img/placeholder-jet.jpg' },
-  { id: 4, model: 'Embraer Praetor 600', category: 'Super Mid-Size', manufacturer: 'Embraer', year: 2022, price: 21500000, hours: 530, status: 'available', image_url: '/img/placeholder-jet.jpg' },
-  { id: 5, model: 'Pilatus PC-24', category: 'Light Jet / STOL', manufacturer: 'Pilatus', year: 2020, price: 10800000, hours: 1150, status: 'maintenance', image_url: '/img/placeholder-jet.jpg' }
+  { id: 1, model: 'Gulfstream G650ER', category: 'Heavy Jet', manufacturer: 'Gulfstream', year: 2022, price: 68500000, hours: 420, status: 'available', image_url: '/img/card_sales.jpg' },
+  { id: 2, model: 'Bombardier Global 7500', category: 'Ultra Long Range', manufacturer: 'Bombardier', year: 2023, price: 74000000, hours: 210, status: 'available', image_url: '/img/jet_dusk_backdrop.jpg' },
+  { id: 3, model: 'Cessna Citation Latitude', category: 'Mid-Size Jet', manufacturer: 'Textron Aviation', year: 2021, price: 17200000, hours: 860, status: 'reserved', image_url: '/img/card_brokerage.jpg' },
+  { id: 4, model: 'Embraer Praetor 600', category: 'Super Mid-Size', manufacturer: 'Embraer', year: 2022, price: 21500000, hours: 530, status: 'available', image_url: '/img/card_consulting.jpg' },
+  { id: 5, model: 'Pilatus PC-24', category: 'Light Jet / STOL', manufacturer: 'Pilatus', year: 2020, price: 10800000, hours: 1150, status: 'maintenance', image_url: '/img/hero_runway.jpg' }
 ];
 
 const MOCK_CHARTERS = [
@@ -44,54 +42,110 @@ const MOCK_CANDIDATES = [
 ];
 
 const MOCK_ALERTS = [
-  { id: 1, type: 'critical', badge: 'Mantenimiento AOG', title: 'Inspección de 500 Horas Programada', desc: 'Pilatus PC-24 (YV-3490) entra a revisión mayor en Hangar 4 el 05/10/2026.', time: 'Hace 2 horas' },
-  { id: 2, type: 'warning', badge: 'Cotización VIP Pendiente', title: 'Vuelo Charter Intercontinental Transatlántico', desc: 'SVMI &rarr; LEMD (Madrid) requiere confirmación de slots y permisos EASA.', time: 'Hace 4 horas' },
-  { id: 3, type: 'info', badge: 'Tripulaciones', title: 'Renovación de Habilitación de Tipo', desc: '2 Capitanes asignados a simulador en FlightSafety Orlando la próxima semana.', time: 'Ayer' }
+  { id: 1, type: 'critical', badge: 'Mantenimiento AOG', title: 'Inspección de 500 Horas Programada', desc: 'Pilatus PC-24 (YV-3490) entra a revisión en Hangar 4.', time: 'Hace 2 h' },
+  { id: 2, type: 'warning', badge: 'Cotización VIP', title: 'Vuelo Charter Transatlántico', desc: 'SVMI → LEMD (Madrid) pendiente de slots y permisos.', time: 'Hace 4 h' },
+  { id: 3, type: 'info', badge: 'Tripulaciones', title: 'Renovación de Habilitación', desc: '2 Capitanes asignados a simulador en Orlando.', time: 'Ayer' }
 ];
 
+function normalizeAircraftStatus(raw) {
+  const s = String(raw || '').toLowerCase();
+  if (s === 'en venta' || s === 'available') return 'available';
+  if (s === 'en espera' || s === 'reserved') return 'reserved';
+  if (s === 'vendido' || s === 'sold') return 'sold';
+  if (s === 'maintenance' || s === 'mantenimiento') return 'maintenance';
+  return 'available';
+}
+
+function normalizeAircraftRow(row) {
+  return {
+    id: row.id,
+    model: row.model || row.codigo_publico || `Aeronave #${row.id}`,
+    category: row.category || 'Aeronave Ejecutiva',
+    manufacturer: row.manufacturer || row.ubicacion_residencia || 'SkyMaster',
+    year: row.year || row.anio_fabricacion || 'N/A',
+    price: Number(row.price ?? row.precio_publico ?? row.precio_interno ?? 0),
+    hours: Number(row.hours ?? row.horas_totales ?? 0),
+    status: normalizeAircraftStatus(row.status || row.estado),
+    image_url: row.image_url || '/img/card_sales.jpg'
+  };
+}
+
 /**
- * [Dionkel] Renderizar el Dashboard principal de métricas y analíticas
+ * Obtiene datasets desde las tablas de los demás módulos (Morao: aeronaves/aircrafts,
+ * Jesus: charters, Osuna: candidates); si no existen o están vacías, usa respaldo ficticio.
+ */
+async function loadDashboardDatasets() {
+  const loadAircrafts = async () => {
+    try {
+      if (typeof Aircraft.getAll === 'function') {
+        const rows = await Aircraft.getAll();
+        if (Array.isArray(rows) && rows.length > 0) return rows.map(normalizeAircraftRow);
+      }
+    } catch (_) {}
+    try {
+      const [rows] = await pool.query('SELECT * FROM aeronaves ORDER BY creado_el DESC');
+      if (Array.isArray(rows) && rows.length > 0) return rows.map(normalizeAircraftRow);
+    } catch (_) {}
+    return MOCK_AIRCRAFTS;
+  };
+
+  const safeFetch = async (fn, fallback) => {
+    try {
+      const rows = await fn();
+      return Array.isArray(rows) && rows.length > 0 ? rows : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  };
+
+  const [aircraftsList, chartersList, candidatesList] = await Promise.all([
+    loadAircrafts(),
+    safeFetch(() => Charter.getAll(), MOCK_CHARTERS),
+    safeFetch(() => Candidate.getAll(), MOCK_CANDIDATES)
+  ]);
+
+  return { aircraftsList, chartersList, candidatesList };
+}
+
+/**
+ * Normaliza fechas tipo Date o 'YYYY-MM-DD' a string 'YYYY-MM-DD'.
+ */
+function normalizeDateStr(val) {
+  if (!val) return '';
+  if (val instanceof Date && !Number.isNaN(val.getTime())) {
+    return val.toISOString().slice(0, 10);
+  }
+  return String(val).slice(0, 10);
+}
+
+/**
+ * Escapa texto para HTML imprimible.
+ */
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * [Dionkel] Renderizar el Dashboard principal simplificado y claro
  */
 const showDashboard = async (req, res, next) => {
   try {
-    let dbAircrafts = [];
-    let dbCharters = [];
-    let dbCandidates = [];
+    const { aircraftsList, chartersList, candidatesList } = await loadDashboardDatasets();
 
-    // Intento de lectura desde base de datos con salvaguarda si las tablas están vacías
-    try {
-      dbAircrafts = await Aircraft.getAll();
-    } catch (e) {
-      console.warn('ℹ️ [Dionkel Admin] Utilizando dataset referencial para aeronaves.');
-    }
-
-    try {
-      dbCharters = await Charter.getAll();
-    } catch (e) {
-      console.warn('ℹ️ [Dionkel Admin] Utilizando dataset referencial para charters.');
-    }
-
-    try {
-      dbCandidates = await Candidate.getAll();
-    } catch (e) {
-      console.warn('ℹ️ [Dionkel Admin] Utilizando dataset referencial para candidatos.');
-    }
-
-    // Selección de datos (reales o simulados enriquecidos)
-    const aircraftsList = (dbAircrafts && dbAircrafts.length > 0) ? dbAircrafts : MOCK_AIRCRAFTS;
-    const chartersList = (dbCharters && dbCharters.length > 0) ? dbCharters : MOCK_CHARTERS;
-    const candidatesList = (dbCandidates && dbCandidates.length > 0) ? dbCandidates : MOCK_CANDIDATES;
-
-    // Cálculo dinámico de KPIs consolidados
     const totalAircrafts = aircraftsList.length;
     const fleetValue = aircraftsList.reduce((acc, curr) => acc + (Number(curr.price) || 0), 0) || 192000000;
-    
-    const activeCharters = chartersList.filter(c => c.status === 'in_flight' || c.status === 'confirmed').length || 6;
-    const pendingQuotes = chartersList.filter(c => c.status === 'pending').length || 3;
+
+    const activeCharters = chartersList.filter(c => c.status === 'in_flight' || c.status === 'confirmed').length;
+    const pendingQuotes = chartersList.filter(c => c.status === 'pending').length;
     const completedFlights = chartersList.filter(c => c.status === 'completed').length || 89;
-    
-    const pendingCandidates = candidatesList.filter(c => c.status === 'in_review').length || 18;
-    const totalCandidates = candidatesList.length || 34;
+
+    const pendingCandidates = candidatesList.filter(c => c.status === 'in_review').length;
+    const totalCandidates = candidatesList.length;
 
     const metrics = {
       totalAircrafts,
@@ -108,18 +162,17 @@ const showDashboard = async (req, res, next) => {
       totalCandidates
     };
 
-    // Datos estructurados para gráficas de Chart.js
     const chartData = {
-      flightMonths: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct (Est)'],
+      flightMonths: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct'],
       flightHoursData: [340, 390, 420, 480, 510, 560, 610, 640, 670, 710],
-      charterRevenueData: [1.1, 1.3, 1.4, 1.7, 1.6, 2.0, 2.3, 2.6, 2.8, 3.1], // En millones USD
+      charterRevenueData: [1.1, 1.3, 1.4, 1.7, 1.6, 2.0, 2.3, 2.6, 2.8, 3.1],
       categoriesLabels: ['Heavy Jets', 'Ultra Long Range', 'Super Mid-Size', 'Light Jets', 'Turboprop'],
       categoriesData: [40, 25, 18, 12, 5]
     };
 
     res.render('admin/dashboard', {
-      title: 'Centro de Mando & Analíticas | SkyMaster Executive',
-      user: req.session ? req.session.user : { name: 'Dionkel (Admin)' },
+      title: 'Panel de Control | SkyMaster Admin',
+      user: req.session && req.session.user ? req.session.user : { name: 'Dionkel (Admin)' },
       metrics,
       recentCharters: chartersList.slice(0, 5),
       recentAircrafts: aircraftsList.slice(0, 5),
@@ -133,12 +186,12 @@ const showDashboard = async (req, res, next) => {
 };
 
 /**
- * [Dionkel] Generar y renderizar reporte oficial imprimible o en formato PDF binario (PDFKit)
- * Soporta filtros de fecha, estatus, membrete oficial para clientes y exportación directa
+ * [Dionkel] Generar reporte oficial PDF usando la cabecera corporativa (pdfHeader.js)
+ * o vista HTML imprimible.
  */
 const generateReportPDF = async (req, res, next) => {
   try {
-    const { reportType } = req.params; // 'operaciones', 'inventario', 'candidatos', 'financiero'
+    const { reportType = 'operaciones' } = req.params;
     const {
       startDate = '',
       endDate = '',
@@ -147,118 +200,107 @@ const generateReportPDF = async (req, res, next) => {
       entity = '',
       taxId = '',
       notes = '',
-      format = 'download' // 'download', 'inline', 'html'
+      format = 'download'
     } = req.query;
 
-    const reportDate = new Date().toLocaleDateString('es-ES', { 
-      year: 'numeric', 
-      month: 'long', 
-      day: 'numeric' 
+    const reportDate = new Date().toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
     });
-
     const reportTime = new Date().toLocaleTimeString('es-ES', {
       hour: '2-digit',
       minute: '2-digit'
     });
 
-    // Hash criptográfico de verificación oficial
     const docToken = crypto.randomBytes(4).toString('hex').toUpperCase();
-    const docReference = `DOC-SKM-2026-${docToken}`;
+    const docReference = `SM-${String(reportType).slice(0, 3).toUpperCase()}-2026-${docToken}`;
 
-    // 1. Obtener y filtrar datasets
-    let reportTitle = 'Reporte Ejecutivo General';
+    const { aircraftsList, chartersList, candidatesList } = await loadDashboardDatasets();
+
+    let reportTitle = 'REPORTE EJECUTIVO GENERAL';
     let reportSubtitle = 'Consolidado Corporativo SkyMaster Aviation';
+    let reportModule = 'Dashboard Ejecutivo';
+    let reportClassification = 'Uso Interno';
     let reportHeaders = [];
-    let reportColWidths = [];
+    let reportColRatios = [];
     let reportRows = [];
     let summaryKpis = [];
 
-    // Intento de datos desde BD o fallback enriquecido
-    let rawCharters = MOCK_CHARTERS;
-    try {
-      const dbCharters = await Charter.getAll();
-      if (dbCharters && dbCharters.length > 0) rawCharters = dbCharters;
-    } catch (_) {}
-
-    let rawAircrafts = MOCK_AIRCRAFTS;
-    try {
-      const dbAircrafts = await Aircraft.getAll();
-      if (dbAircrafts && dbAircrafts.length > 0) rawAircrafts = dbAircrafts;
-    } catch (_) {}
-
-    let rawCandidates = MOCK_CANDIDATES;
-    try {
-      const dbCandidates = await Candidate.getAll();
-      if (dbCandidates && dbCandidates.length > 0) rawCandidates = dbCandidates;
-    } catch (_) {}
-
     switch (reportType) {
-      case 'inventario':
-        reportTitle = 'Auditoría Oficial de Flota & Valuación de Aeronaves';
-        reportSubtitle = 'Inventario de Naves en Venta, Estado Técnico y Avalúo de Mercado';
+      case 'inventario': {
+        reportTitle = 'AUDITORÍA DE FLOTA Y VALUACIÓN';
+        reportSubtitle = 'Inventario de aeronaves, repuestos, estado técnico y avalúo comercial';
+        reportModule = 'Ventas e Inventario';
         reportHeaders = ['ID', 'Modelo', 'Fabricante', 'Categoría', 'Año', 'Horas', 'Precio (USD)', 'Estatus'];
-        reportColWidths = [50, 95, 80, 80, 40, 50, 75, 55];
+        reportColRatios = [0.09, 0.19, 0.15, 0.15, 0.07, 0.09, 0.14, 0.12];
 
-        let filteredAircrafts = [...rawAircrafts];
+        let filtered = [...aircraftsList];
         if (status && status !== 'all') {
-          filteredAircrafts = filteredAircrafts.filter(a => a.status.toLowerCase() === status.toLowerCase());
+          filtered = filtered.filter(a => String(a.status || '').toLowerCase() === status.toLowerCase());
         }
         if (category && category !== 'all') {
-          filteredAircrafts = filteredAircrafts.filter(a => a.category.toLowerCase().includes(category.toLowerCase()));
+          filtered = filtered.filter(a => String(a.category || '').toLowerCase().includes(category.toLowerCase()));
         }
 
-        reportRows = filteredAircrafts.map(a => [
+        reportRows = filtered.map(a => [
           `#AC-${a.id}`,
-          a.model,
-          a.manufacturer,
-          a.category,
-          String(a.year),
-          `${a.hours} hrs`,
-          `$${(Number(a.price) / 1000000).toFixed(1)}M`,
-          a.status.toUpperCase()
+          a.model || 'N/A',
+          a.manufacturer || 'N/A',
+          a.category || 'N/A',
+          String(a.year || 'N/A'),
+          `${Number(a.hours || 0)} hrs`,
+          `$${(Number(a.price || 0) / 1000000).toFixed(1)}M`,
+          String(a.status || 'available').toUpperCase()
         ]);
 
-        const totalVal = filteredAircrafts.reduce((acc, curr) => acc + (Number(curr.price) || 0), 0);
+        const totalVal = filtered.reduce((acc, curr) => acc + (Number(curr.price) || 0), 0);
         summaryKpis = [
-          { label: 'Unidades Auditadas', value: String(filteredAircrafts.length) },
+          { label: 'Unidades Auditadas', value: String(filtered.length) },
           { label: 'Avalúo Total de Flota', value: `$${(totalVal / 1000000).toFixed(1)}M USD` },
-          { label: 'Disponibilidad de Venta', value: `${filteredAircrafts.filter(a => a.status === 'available').length} Naves` }
+          { label: 'Disponibles para Venta', value: `${filtered.filter(a => a.status === 'available').length} Naves` }
         ];
         break;
+      }
 
-      case 'candidatos':
-        reportTitle = 'Informe de Selección y Bolsa de Talento Aeronáutico';
-        reportSubtitle = 'Postulantes Evaluados para Tripulaciones de Vuelo e Ingeniería';
-        reportHeaders = ['ID', 'Candidato', 'Correo', 'Cargo Solicitado', 'Experiencia', 'Horas Vuelo', 'Estado'];
-        reportColWidths = [50, 100, 110, 105, 55, 50, 55];
+      case 'candidatos': {
+        reportTitle = 'INFORME DE TALENTO AERONÁUTICO';
+        reportSubtitle = 'Postulantes evaluados para tripulaciones de vuelo e ingeniería';
+        reportModule = 'Bolsa de Trabajo';
+        reportClassification = 'Confidencial';
+        reportHeaders = ['ID', 'Candidato', 'Correo', 'Cargo Solicitado', 'Exp.', 'Horas', 'Estado'];
+        reportColRatios = [0.09, 0.18, 0.21, 0.21, 0.09, 0.10, 0.12];
 
-        let filteredCandidates = [...rawCandidates];
+        let filtered = [...candidatesList];
         if (status && status !== 'all') {
-          filteredCandidates = filteredCandidates.filter(c => c.status.toLowerCase() === status.toLowerCase());
+          filtered = filtered.filter(c => String(c.status || '').toLowerCase() === status.toLowerCase());
         }
 
-        reportRows = filteredCandidates.map(c => [
+        reportRows = filtered.map(c => [
           `#CD-${c.id}`,
-          c.full_name,
-          c.email,
-          c.position,
-          `${c.experience_years} Años`,
-          `${c.flight_hours} hrs`,
-          c.status.toUpperCase()
+          c.full_name || [c.first_name, c.last_name].filter(Boolean).join(' ') || 'N/A',
+          c.email || 'N/A',
+          c.position || 'N/A',
+          c.experience_years != null ? `${Number(c.experience_years)} años` : (c.has_license ? `Lic: ${c.has_license}` : 'N/A'),
+          c.flight_hours != null ? `${Number(c.flight_hours)} hrs` : (c.country || 'N/A'),
+          String(c.status || 'in_review').toUpperCase()
         ]);
 
         summaryKpis = [
-          { label: 'Postulantes Evaluados', value: String(filteredCandidates.length) },
-          { label: 'En Fase de Entrevista', value: String(filteredCandidates.filter(c => c.status === 'interview').length) },
-          { label: 'Aprobados / Contratables', value: String(filteredCandidates.filter(c => c.status === 'accepted').length) }
+          { label: 'Postulantes Evaluados', value: String(filtered.length) },
+          { label: 'En Entrevista', value: String(filtered.filter(c => c.status === 'interview').length) },
+          { label: 'Aprobados', value: String(filtered.filter(c => c.status === 'accepted').length) }
         ];
         break;
+      }
 
-      case 'financiero':
-        reportTitle = 'Consolidado Financiero & Rendimiento Operacional Q3 2026';
-        reportSubtitle = 'Ingresos por Fletes Charter, Comisiones de Venta y Margen Bruto';
+      case 'financiero': {
+        reportTitle = 'CONSOLIDADO FINANCIERO Q3 2026';
+        reportSubtitle = 'Ingresos por fletes charter, comisiones de venta y margen operativo';
+        reportModule = 'Dirección Financiera';
+        reportClassification = 'Dirección General';
         reportHeaders = ['Periodo', 'Vuelos Charter', 'Ingresos Charter', 'Comisiones Venta', 'Costos Op.', 'Margen Neto'];
-        reportColWidths = [85, 80, 90, 90, 85, 95];
+        reportColRatios = [0.16, 0.16, 0.18, 0.18, 0.16, 0.16];
 
         reportRows = [
           ['Julio 2026', '28 vuelos', '$2,300,000', '$1,850,000', '$820,000', '+38.4%'],
@@ -267,335 +309,307 @@ const generateReportPDF = async (req, res, next) => {
         ];
 
         summaryKpis = [
-          { label: 'Ingresos Brutos Trimestre', value: '$14.25M USD' },
+          { label: 'Ingresos Brutos Q3', value: '$14.25M USD' },
           { label: 'Misiones Ejecutadas', value: '100 Vuelos' },
-          { label: 'Margen Operativo Promedio', value: '41.2%' }
+          { label: 'Margen Promedio', value: '41.2%' }
         ];
         break;
+      }
 
       case 'operaciones':
-      default:
-        reportTitle = 'Bitácora y Manifiesto de Operaciones Charter';
-        reportSubtitle = 'Registro Oficial de Vuelos Ejecutivos, Pasajeros y Tiempos de Bloque';
-        reportHeaders = ['Código', 'Cliente / Empresa', 'Ruta', 'Fecha', 'Pasajeros', 'Aeronave', 'Estatus'];
-        reportColWidths = [60, 110, 115, 65, 45, 80, 50];
+      default: {
+        reportTitle = 'BITÁCORA DE OPERACIONES CHARTER';
+        reportSubtitle = 'Registro oficial de vuelos ejecutivos, pasajeros y rutas';
+        reportModule = 'Operaciones Chárter';
+        reportClassification = 'Confidencial';
+        reportHeaders = ['Código', 'Cliente / Empresa', 'Ruta', 'Fecha', 'Pax', 'Aeronave', 'Estatus'];
+        reportColRatios = [0.11, 0.21, 0.22, 0.12, 0.08, 0.15, 0.11];
 
-        let filteredCharters = [...rawCharters];
+        let filtered = [...chartersList];
         if (status && status !== 'all') {
-          filteredCharters = filteredCharters.filter(c => c.status.toLowerCase() === status.toLowerCase());
+          filtered = filtered.filter(c => String(c.status || '').toLowerCase() === status.toLowerCase());
         }
         if (startDate) {
-          filteredCharters = filteredCharters.filter(c => c.flight_date >= startDate);
+          filtered = filtered.filter(c => normalizeDateStr(c.flight_date) >= startDate);
         }
         if (endDate) {
-          filteredCharters = filteredCharters.filter(c => c.flight_date <= endDate);
+          filtered = filtered.filter(c => normalizeDateStr(c.flight_date) <= endDate);
         }
 
-        reportRows = filteredCharters.map(c => [
+        reportRows = filtered.map(c => [
           c.flight_code || `SKM-${c.id}`,
-          c.client_name,
-          `${c.origin} -> ${c.destination}`,
-          c.flight_date,
-          `${c.passengers} Pax`,
-          c.aircraft_type,
-          c.status.toUpperCase()
+          c.client_name || 'N/A',
+          `${c.origin || ''} -> ${c.destination || ''}`,
+          normalizeDateStr(c.flight_date) || 'N/A',
+          `${Number(c.passengers || 0)} Pax`,
+          c.aircraft_type || 'N/A',
+          String(c.status || 'pending').toUpperCase()
         ]);
 
-        const totalPax = filteredCharters.reduce((acc, curr) => acc + (Number(curr.passengers) || 0), 0);
+        const totalPax = filtered.reduce((acc, curr) => acc + (Number(curr.passengers) || 0), 0);
         summaryKpis = [
-          { label: 'Misiones Registradas', value: String(filteredCharters.length) },
-          { label: 'Pasajeros VIP Transportados', value: `${totalPax} Pax` },
-          { label: 'Índice de Puntualidad (OTP)', value: '99.1%' }
+          { label: 'Misiones Registradas', value: String(filtered.length) },
+          { label: 'Pasajeros Transportados', value: `${totalPax} Pax` },
+          { label: 'Puntualidad (OTP)', value: '99.1%' }
         ];
         break;
-    }
-
-    // Si el usuario solicita vista HTML imprimible:
-    if (format === 'html') {
-      return res.send(`
-        <!DOCTYPE html>
-        <html lang="es">
-        <head>
-          <meta charset="UTF-8">
-          <title>${reportTitle} - SkyMaster</title>
-          <style>
-            @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
-            * { box-sizing: border-box; margin: 0; padding: 0; }
-            body { font-family: 'Montserrat', sans-serif; background: #ffffff; color: #0f172a; padding: 40px; font-size: 13px; line-height: 1.5; }
-            .report-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #070d1e; padding-bottom: 15px; margin-bottom: 20px; }
-            .report-logo { font-size: 24px; font-weight: 800; color: #070d1e; }
-            .report-logo span { color: #c5a059; }
-            .report-badge { display: inline-block; padding: 3px 8px; background: #070d1e; color: #c5a059; font-weight: 700; font-size: 10px; border-radius: 4px; text-transform: uppercase; margin-top: 4px; }
-            .report-meta { text-align: right; font-size: 11px; color: #64748b; }
-            .client-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #c5a059; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 10px; font-size: 12px; }
-            .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 25px; }
-            .kpi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 16px; }
-            .kpi-card-label { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 600; }
-            .kpi-card-val { font-size: 18px; font-weight: 800; color: #070d1e; margin-top: 4px; }
-            table { width: 100%; border-collapse: collapse; margin-bottom: 30px; font-size: 12px; }
-            th { background: #070d1e; color: #c5a059; text-align: left; padding: 9px 10px; font-size: 11px; text-transform: uppercase; }
-            td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; }
-            tr:nth-child(even) td { background: #f8fafc; }
-            .print-toolbar { position: fixed; top: 15px; right: 15px; display: flex; gap: 10px; }
-            .btn-print { background: #070d1e; color: #c5a059; border: 1px solid #c5a059; padding: 8px 16px; font-weight: 700; font-size: 12px; border-radius: 4px; cursor: pointer; text-decoration: none; }
-            @media print { .print-toolbar { display: none !important; } body { padding: 0; } }
-          </style>
-        </head>
-        <body>
-          <div class="print-toolbar">
-            <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
-            <a class="btn-print" href="/admin/reportes/pdf/${reportType}?format=download&entity=${encodeURIComponent(entity)}&taxId=${encodeURIComponent(taxId)}&status=${status}&startDate=${startDate}&endDate=${endDate}" style="background: #c5a059; color: #070d1e;">📥 Descargar Archivo PDF Directo</a>
-            <a class="btn-print" href="/admin/dashboard" style="background: #ffffff; color: #070d1e; border-color: #cbd5e1;">&larr; Volver</a>
-          </div>
-
-          <div class="report-header">
-            <div>
-              <div class="report-logo">SKY<span>MASTER</span> AVIATION</div>
-              <div class="report-badge">Documento Oficial de Auditoría y Control</div>
-            </div>
-            <div class="report-meta">
-              <p><strong>Referencia:</strong> ${docReference}</p>
-              <p><strong>Emisión:</strong> ${reportDate} ${reportTime}</p>
-              <p><strong>Responsable:</strong> Dionkel (Gerencia de Métricas & Control)</p>
-            </div>
-          </div>
-
-          <div class="client-box">
-            <div>
-              <strong>MEMBRETE RECEPTOR / CLIENTE:</strong><br>
-              <span style="font-size: 14px; font-weight: 700; color: #070d1e;">${entity || 'Corporación SkyMaster - Dirección General'}</span>
-              ${taxId ? `<br><span style="color: #64748b;">ID Fiscal / RIF: ${taxId}</span>` : ''}
-            </div>
-            <div style="text-align: right;">
-              <strong>CRITERIOS DE FILTRO:</strong><br>
-              Periodo: ${startDate || endDate ? `${startDate || 'Inicio'} al ${endDate || 'Hoy'}` : 'Histórico Total'}<br>
-              Estatus: ${status === 'all' ? 'Todos los Registros' : status.toUpperCase()}
-            </div>
-          </div>
-
-          <h2 style="font-size: 18px; color: #070d1e; margin-bottom: 4px;">${reportTitle}</h2>
-          <p style="color: #64748b; margin-bottom: 20px;">${reportSubtitle}</p>
-
-          <div class="kpi-grid">
-            ${summaryKpis.map(kpi => `
-              <div class="kpi-card">
-                <div class="kpi-card-label">${kpi.label}</div>
-                <div class="kpi-card-val">${kpi.value}</div>
-              </div>
-            `).join('')}
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                ${reportHeaders.map(h => `<th>${h}</th>`).join('')}
-              </tr>
-            </thead>
-            <tbody>
-              ${reportRows.map(row => `
-                <tr>
-                  ${row.map(cell => `<td>${cell}</td>`).join('')}
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-
-          <div style="margin-top: 40px; border-top: 1px dashed #cbd5e1; padding-top: 20px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 11px; color: #94a3b8;">
-            <div>
-              <p>SkyMaster Aviation Corporation &bull; Operaciones Corporativas & FBO Internacional</p>
-              <p>Token Criptográfico de Auditoría: <code>${crypto.createHash('sha256').update(docReference + reportDate).digest('hex').substring(0, 32)}</code></p>
-            </div>
-            <div style="text-align: center;">
-              <div style="width: 200px; border-bottom: 1px solid #0f172a; margin-bottom: 5px;"></div>
-              <strong>Dionkel</strong><br>
-              <span>Gerente de Métricas & Control</span>
-            </div>
-          </div>
-        </body>
-        </html>
-      `);
-    }
-
-    // 2. Generación Binaria de PDF con PDFKit
-    const filename = `SkyMaster_${reportType}_${new Date().toISOString().slice(0, 10)}.pdf`;
-    res.setHeader('Content-Type', 'application/pdf');
-    const disposition = format === 'inline' ? 'inline' : 'attachment';
-    res.setHeader('Content-Disposition', `${disposition}; filename="${filename}"`);
-
-    const doc = new PDFDocument({ 
-      margin: 35, 
-      size: 'A4', 
-      bufferPages: true,
-      info: {
-        Title: `${reportTitle} - SkyMaster Aviation`,
-        Author: 'Dionkel - Dirección de Métricas & Control',
-        Subject: reportSubtitle,
-        Keywords: 'aviation, charter, kpi, audit, skymaster',
-        CreationDate: new Date()
       }
+    }
+
+    const verifyHash = crypto
+      .createHash('sha256')
+      .update(docReference + reportDate + (entity || 'SkyMaster'))
+      .digest('hex')
+      .substring(0, 32)
+      .toUpperCase();
+
+    // Vista HTML imprimible en tema claro corporativo
+    if (format === 'html') {
+      return res.send(`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>${escapeHtml(reportTitle)} - SkyMaster</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Montserrat', sans-serif; background: #FFFFFF; color: #0F172A; padding: 36px; font-size: 13px; line-height: 1.5; }
+    .report-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #2563EB; padding-bottom: 14px; margin-bottom: 20px; }
+    .report-logo { font-size: 22px; font-weight: 800; color: #0F172A; }
+    .report-logo span { color: #2563EB; }
+    .report-badge { display: inline-block; padding: 3px 8px; background: #EFF6FF; color: #2563EB; border: 1px solid #E2E8F0; font-weight: 700; font-size: 10px; border-radius: 4px; text-transform: uppercase; margin-top: 6px; }
+    .report-meta { text-align: right; font-size: 11px; color: #64748B; }
+    .client-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #F59E0B; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 10px; font-size: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+    .kpi-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-top: 3px solid #2563EB; border-radius: 6px; padding: 12px 14px; }
+    .kpi-card-label { font-size: 10px; text-transform: uppercase; color: #64748B; font-weight: 700; }
+    .kpi-card-val { font-size: 18px; font-weight: 800; color: #0F172A; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 26px; font-size: 12px; }
+    th { background: #0F172A; color: #FFFFFF; text-align: left; padding: 9px 10px; font-size: 10.5px; text-transform: uppercase; }
+    td { padding: 9px 10px; border-bottom: 1px solid #E2E8F0; color: #0F172A; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    .print-toolbar { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; }
+    .btn-print { background: #2563EB; color: #FFFFFF; border: none; padding: 8px 14px; font-weight: 700; font-size: 12px; border-radius: 6px; cursor: pointer; text-decoration: none; }
+    .btn-print:hover { background: #1D4ED8; }
+    .btn-outline { background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; }
+    @media print { .print-toolbar { display: none !important; } body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <button class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+    <a class="btn-print" href="/admin/reportes/pdf/${encodeURIComponent(reportType)}?format=download&entity=${encodeURIComponent(entity)}&taxId=${encodeURIComponent(taxId)}&status=${encodeURIComponent(status)}&startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}&notes=${encodeURIComponent(notes)}">Descargar PDF Oficial</a>
+    <a class="btn-print btn-outline" href="/admin/dashboard">&larr; Volver</a>
+  </div>
+  <div class="report-header">
+    <div>
+      <div class="report-logo">SKY<span>MASTER</span> AVIATION</div>
+      <div class="report-badge">${escapeHtml(reportModule)} &bull; ${escapeHtml(reportClassification)}</div>
+    </div>
+    <div class="report-meta">
+      <p><strong>Código:</strong> ${escapeHtml(docReference)}</p>
+      <p><strong>Emisión:</strong> ${escapeHtml(reportDate)} ${escapeHtml(reportTime)}</p>
+      <p><strong>Responsable:</strong> Dionkel (Control y Métricas)</p>
+    </div>
+  </div>
+  <div class="client-box">
+    <div>
+      <strong style="color:#64748B; font-size:10px;">EMITIDO PARA:</strong><br>
+      <span style="font-size:14px; font-weight:700;">${escapeHtml(entity || 'Corporación SkyMaster - Dirección General')}</span>
+      ${taxId ? `<br><span style="color:#64748B;">RIF / ID Fiscal: ${escapeHtml(taxId)}</span>` : ''}
+    </div>
+    <div style="text-align:right;">
+      <strong style="color:#64748B; font-size:10px;">FILTROS APLICADOS:</strong><br>
+      Periodo: ${escapeHtml(startDate || endDate ? `${startDate || 'Inicio'} al ${endDate || 'Hoy'}` : 'Histórico Total')}<br>
+      Estatus: ${escapeHtml(status === 'all' ? 'Todos' : status.toUpperCase())}
+    </div>
+  </div>
+  <h2 style="font-size:17px; margin-bottom:4px;">${escapeHtml(reportTitle)}</h2>
+  <p style="color:#64748B; margin-bottom:18px;">${escapeHtml(reportSubtitle)}</p>
+  <div class="kpi-grid">
+    ${summaryKpis.map(k => `<div class="kpi-card"><div class="kpi-card-label">${escapeHtml(k.label)}</div><div class="kpi-card-val">${escapeHtml(k.value)}</div></div>`).join('')}
+  </div>
+  <table>
+    <thead><tr>${reportHeaders.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+    <tbody>
+      ${reportRows.length > 0
+        ? reportRows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')
+        : `<tr><td colspan="${reportHeaders.length}" style="text-align:center; color:#64748B; padding:18px;">Sin registros para los filtros seleccionados.</td></tr>`}
+    </tbody>
+  </table>
+  ${notes ? `<p style="background:#EFF6FF; border:1px solid #E2E8F0; padding:10px 14px; border-radius:6px; margin-bottom:20px;"><strong>Observaciones:</strong> ${escapeHtml(notes)}</p>` : ''}
+  <div style="margin-top:32px; border-top:1px dashed #E2E8F0; padding-top:16px; display:flex; justify-content:space-between; align-items:flex-end; font-size:11px; color:#64748B;">
+    <div>
+      <p>SkyMaster Aviation Corporation &bull; Documento Oficial de Auditoría</p>
+      <p>SHA-256: <code>${verifyHash}</code></p>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:180px; border-bottom:1px solid #0F172A; margin-bottom:4px;"></div>
+      <strong style="color:#0F172A;">Dionkel</strong><br>
+      <span>Control y Analíticas</span>
+    </div>
+  </div>
+</body>
+</html>`);
+    }
+
+    // Generación PDF usando la cabecera corporativa oficial (skymaster-formato-pdf)
+    const userName = req.session?.user?.name || 'Dionkel (Admin)';
+    const { doc, contentStartY, margin, contentWidth } = createSkyMasterPDF({
+      size: 'LETTER',
+      margin: 40,
+      bufferPages: true,
+      titulo: reportTitle,
+      subtitulo: reportSubtitle,
+      modulo: reportModule,
+      codigo: docReference,
+      generadoPor: userName,
+      clasificacion: reportClassification
     });
+
+    const filename = `SkyMaster_${String(reportType).replace(/[^a-z0-9_-]/gi, '')}_${new Date().toISOString().slice(0, 10)}.pdf`;
+    const disposition = format === 'inline' ? 'inline' : 'attachment';
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `${disposition}; filename="${filename}"`);
 
     doc.pipe(res);
 
-    // Margen y constantes de trazado
-    const leftMargin = 35;
-    const pageWidth = 595.28;
-    const contentWidth = pageWidth - (leftMargin * 2);
+    let currentY = contentStartY;
 
-    // ==========================================
-    // A. MEMBRETE OFICIAL SKYMASTER
-    // ==========================================
-    const logoPath = path.join(__dirname, '../../public/img/LogoSky.png');
-    if (fs.existsSync(logoPath)) {
-      doc.image(logoPath, leftMargin, 30, { width: 115 });
-    }
+    // 1. Membrete de Entidad Receptora y Filtros
+    doc.roundedRect(margin, currentY, contentWidth, 42, 4).fillAndStroke(SKYMASTER_COLORS.surfaceLight, SKYMASTER_COLORS.borderLight);
+    doc.rect(margin, currentY, 3.5, 42).fill(SKYMASTER_COLORS.accentGoldBright);
 
-    // Título institucional y metadatos de emisión
-    doc.fontSize(13).font('Helvetica-Bold').fillColor('#070d1e').text('SKYMASTER AVIATION CORPORATION', 160, 32);
-    doc.fontSize(7.5).font('Helvetica').fillColor('#64748b').text('DIVISIÓN CORPORATIVA DE OPERACIONES, CHARTERS & AUDITORÍA', 160, 48);
-    doc.fontSize(7.5).text('FBO Internacional & Red Continental de Hangares | Caracas - Miami - Madrid', 160, 58);
-
-    // Recuadro de Referencia Oficial
-    doc.rect(420, 28, 140, 42).fillAndStroke('#f8fafc', '#cbd5e1');
-    doc.fontSize(7.5).font('Helvetica-Bold').fillColor('#070d1e').text('DOCUMENTO OFICIAL', 428, 33);
-    doc.fontSize(7).font('Helvetica').fillColor('#64748b').text(`Folio: ${docReference}`, 428, 44);
-    doc.fontSize(7).text(`Fecha: ${reportDate}`, 428, 54);
-
-    // Barra de acento dorado
-    doc.rect(leftMargin, 78, contentWidth, 2.5).fillColor('#c5a059').fill();
-
-    // ==========================================
-    // B. MEMBRETE RECEPTOR / CLIENTE & FILTROS
-    // ==========================================
-    doc.rect(leftMargin, 88, contentWidth, 42).fillAndStroke('#f8fafc', '#e2e8f0');
-    doc.rect(leftMargin, 88, 3.5, 42).fillColor('#c5a059').fill();
-
-    doc.fontSize(7.5).font('Helvetica-Bold').fillColor('#64748b').text('EMITIDO OFICIALMENTE PARA:', leftMargin + 12, 94);
-    doc.fontSize(9.5).font('Helvetica-Bold').fillColor('#070d1e').text(entity || 'Corporación SkyMaster - Dirección General & Junta Directiva', leftMargin + 12, 105);
+    doc.font('Helvetica-Bold').fontSize(7).fillColor(SKYMASTER_COLORS.textMuted)
+      .text('EMITIDO PARA:', margin + 12, currentY + 7);
+    doc.font('Helvetica-Bold').fontSize(9.5).fillColor(SKYMASTER_COLORS.textDark)
+      .text(entity || 'Corporación SkyMaster - Dirección General', margin + 12, currentY + 17, { width: 300, ellipsis: true });
     if (taxId) {
-      doc.fontSize(7.5).font('Helvetica').fillColor('#64748b').text(`Identificación Fiscal / RIF: ${taxId}`, leftMargin + 12, 117);
+      doc.font('Helvetica').fontSize(7.5).fillColor(SKYMASTER_COLORS.textMuted)
+        .text(`RIF / ID Fiscal: ${taxId}`, margin + 12, currentY + 29);
     }
 
-    doc.fontSize(7.5).font('Helvetica-Bold').fillColor('#64748b').text('PARÁMETROS DE AUDITORÍA:', 360, 94);
-    const filterPeriodText = (startDate || endDate) ? `${startDate || 'Inicio'} al ${endDate || 'Hoy'}` : 'Histórico Consolidado';
-    doc.fontSize(7.5).font('Helvetica').fillColor('#070d1e').text(`Periodo: ${filterPeriodText}`, 360, 105);
-    doc.fontSize(7.5).text(`Filtro Estatus: ${status === 'all' ? 'Todos los Registros' : status.toUpperCase()}`, 360, 116);
+    const filterText = (startDate || endDate) ? `${startDate || 'Inicio'} al ${endDate || 'Hoy'}` : 'Histórico Total';
+    doc.font('Helvetica-Bold').fontSize(7).fillColor(SKYMASTER_COLORS.textMuted)
+      .text('CRITERIOS DE AUDITORÍA:', margin + contentWidth - 190, currentY + 7);
+    doc.font('Helvetica').fontSize(7.5).fillColor(SKYMASTER_COLORS.textDark)
+      .text(`Periodo: ${filterText}`, margin + contentWidth - 190, currentY + 17);
+    doc.text(`Estatus: ${status === 'all' ? 'Todos' : status.toUpperCase()}`, margin + contentWidth - 190, currentY + 28);
 
-    // ==========================================
-    // C. TÍTULO DEL REPORTE
-    // ==========================================
-    doc.fontSize(14).font('Helvetica-Bold').fillColor('#070d1e').text(reportTitle, leftMargin, 142);
-    doc.fontSize(8.5).font('Helvetica').fillColor('#64748b').text(reportSubtitle, leftMargin, 158);
+    currentY += 54;
 
-    // ==========================================
-    // D. RESUMEN EJECUTIVO (KPIS EN CAJAS)
-    // ==========================================
-    const kpiBoxWidth = (contentWidth - 20) / 3;
-    let kpiX = leftMargin;
-    const kpiY = 175;
-
-    summaryKpis.forEach((kpi) => {
-      doc.rect(kpiX, kpiY, kpiBoxWidth, 38).fillAndStroke('#ffffff', '#cbd5e1');
-      doc.rect(kpiX, kpiY, kpiBoxWidth, 2).fillColor('#070d1e').fill();
-      doc.fontSize(7).font('Helvetica-Bold').fillColor('#64748b').text(kpi.label.toUpperCase(), kpiX + 8, kpiY + 7);
-      doc.fontSize(12).font('Helvetica-Bold').fillColor('#070d1e').text(kpi.value, kpiX + 8, kpiY + 19);
-      kpiX += kpiBoxWidth + 10;
+    // 2. Tarjetas KPI
+    const kpiGap = 10;
+    const kpiWidth = (contentWidth - kpiGap * 2) / 3;
+    summaryKpis.forEach((kpi, idx) => {
+      const kpiX = margin + idx * (kpiWidth + kpiGap);
+      doc.roundedRect(kpiX, currentY, kpiWidth, 40, 4).fillAndStroke('#FFFFFF', SKYMASTER_COLORS.borderLight);
+      doc.rect(kpiX, currentY, kpiWidth, 2.5).fill(SKYMASTER_COLORS.primaryBlue);
+      doc.font('Helvetica-Bold').fontSize(7).fillColor(SKYMASTER_COLORS.textMuted)
+        .text(kpi.label.toUpperCase(), kpiX + 10, currentY + 8, { width: kpiWidth - 20, ellipsis: true });
+      doc.font('Helvetica-Bold').fontSize(12).fillColor(SKYMASTER_COLORS.textDark)
+        .text(kpi.value, kpiX + 10, currentY + 20, { width: kpiWidth - 20, ellipsis: true });
     });
 
-    // ==========================================
-    // E. TABLA ESTRUCTURADA CON CABECERAS
-    // ==========================================
-    let currentY = 226;
-    const rowHeight = 20;
+    currentY += 52;
 
-    function drawTableHeader(y) {
-      doc.rect(leftMargin, y, contentWidth, 20).fillColor('#070d1e').fill();
-      let colX = leftMargin;
+    // 3. Tabla estructurada con paginación automática
+    const colWidths = reportColRatios.map(r => Math.floor(contentWidth * r));
+    const rowHeight = 20;
+    const pageBottomLimit = doc.page.height - 65;
+
+    const drawTableHeader = (y) => {
+      doc.rect(margin, y, contentWidth, 22).fill(SKYMASTER_COLORS.primaryNavy);
+      let x = margin;
       reportHeaders.forEach((header, i) => {
-        doc.fontSize(7.5).font('Helvetica-Bold').fillColor('#c5a059').text(header, colX + 4, y + 6, {
-          width: reportColWidths[i] - 6,
-          align: 'left'
-        });
-        colX += reportColWidths[i];
+        doc.font('Helvetica-Bold').fontSize(7.5).fillColor(SKYMASTER_COLORS.accentGoldLight)
+          .text(header, x + 5, y + 7, { width: colWidths[i] - 8, align: 'left', ellipsis: true, lineBreak: false });
+        x += colWidths[i];
       });
-    }
+    };
 
     drawTableHeader(currentY);
-    currentY += 20;
+    currentY += 22;
 
-    // Renderizado de Filas con Zebra Striping y Paginación Automática
-    reportRows.forEach((row, rowIndex) => {
-      // Salto de página si se acerca al final
-      if (currentY + rowHeight > 740) {
-        doc.addPage();
-        currentY = 40;
-        drawTableHeader(currentY);
-        currentY += 20;
-      }
+    if (reportRows.length === 0) {
+      doc.rect(margin, currentY, contentWidth, 28).fillAndStroke(SKYMASTER_COLORS.surfaceLight, SKYMASTER_COLORS.borderLight);
+      doc.font('Helvetica').fontSize(8.5).fillColor(SKYMASTER_COLORS.textMuted)
+        .text('No hay registros que coincidan con los filtros seleccionados.', margin, currentY + 9, { width: contentWidth, align: 'center' });
+      currentY += 28;
+    } else {
+      reportRows.forEach((row, rowIndex) => {
+        if (currentY + rowHeight > pageBottomLimit) {
+          doc.addPage();
+          currentY = margin;
+          drawTableHeader(currentY);
+          currentY += 22;
+        }
 
-      const isEven = rowIndex % 2 === 0;
-      doc.rect(leftMargin, currentY, contentWidth, rowHeight).fillColor(isEven ? '#ffffff' : '#f8fafc').fill();
-      doc.rect(leftMargin, currentY + rowHeight, contentWidth, 0.5).fillColor('#e2e8f0').fill();
+        const bg = rowIndex % 2 === 0 ? '#FFFFFF' : SKYMASTER_COLORS.surfaceLight;
+        doc.rect(margin, currentY, contentWidth, rowHeight).fill(bg);
+        doc.moveTo(margin, currentY + rowHeight).lineTo(margin + contentWidth, currentY + rowHeight)
+          .lineWidth(0.5).strokeColor(SKYMASTER_COLORS.borderLight).stroke();
 
-      let colX = leftMargin;
-      row.forEach((cell, i) => {
-        doc.fontSize(7.5).font('Helvetica').fillColor('#0f172a').text(String(cell), colX + 4, currentY + 6, {
-          width: reportColWidths[i] - 6,
-          align: 'left',
-          ellipsis: true
+        let x = margin;
+        row.forEach((cell, i) => {
+          doc.font('Helvetica').fontSize(7.5).fillColor(SKYMASTER_COLORS.textDark)
+            .text(String(cell), x + 5, currentY + 6, { width: colWidths[i] - 8, align: 'left', ellipsis: true, lineBreak: false });
+          x += colWidths[i];
         });
-        colX += reportColWidths[i];
+
+        currentY += rowHeight;
       });
+    }
 
-      currentY += rowHeight;
-    });
-
-    // Observaciones o notas si fueron suministradas
+    // 4. Notas / Salvedades opcionales
     if (notes) {
-      currentY += 15;
-      if (currentY + 30 > 740) { doc.addPage(); currentY = 40; }
-      doc.rect(leftMargin, currentY, contentWidth, 26).fillAndStroke('#f1f5f9', '#cbd5e1');
-      doc.fontSize(7.5).font('Helvetica-Bold').fillColor('#070d1e').text('NOTAS Y SALVEDADES DE LA GERENCIA:', leftMargin + 8, currentY + 5);
-      doc.fontSize(7).font('Helvetica').fillColor('#475569').text(notes, leftMargin + 8, currentY + 14, { width: contentWidth - 16 });
-      currentY += 30;
+      currentY += 14;
+      if (currentY + 36 > pageBottomLimit) {
+        doc.addPage();
+        currentY = margin;
+      }
+      doc.roundedRect(margin, currentY, contentWidth, 30, 4).fillAndStroke(SKYMASTER_COLORS.softBlue, SKYMASTER_COLORS.borderLight);
+      doc.font('Helvetica-Bold').fontSize(7.5).fillColor(SKYMASTER_COLORS.primaryBlue)
+        .text('OBSERVACIONES:', margin + 10, currentY + 6);
+      doc.font('Helvetica').fontSize(7.5).fillColor(SKYMASTER_COLORS.textDark)
+        .text(notes, margin + 10, currentY + 16, { width: contentWidth - 20, ellipsis: true });
+      currentY += 34;
     }
 
-    // ==========================================
-    // F. SELLO DE AUTENTICIDAD Y FIRMA DIGITAL
-    // ==========================================
-    currentY += 25;
-    if (currentY + 65 > 740) {
+    // 5. Sello criptográfico y firma autorizada
+    currentY += 22;
+    if (currentY + 65 > pageBottomLimit) {
       doc.addPage();
-      currentY = 40;
+      currentY = margin;
     }
 
-    // Línea separadora
-    doc.rect(leftMargin, currentY, contentWidth, 0.5).fillColor('#cbd5e1').fill();
+    doc.moveTo(margin, currentY).lineTo(margin + contentWidth, currentY)
+      .lineWidth(0.6).strokeColor(SKYMASTER_COLORS.borderLight).stroke();
     currentY += 12;
 
-    // Columna Izquierda: Token Criptográfico
-    const verifyHash = crypto.createHash('sha256').update(docReference + reportDate + (entity || 'SkyMaster')).digest('hex').substring(0, 32).toUpperCase();
-    doc.fontSize(7.5).font('Helvetica-Bold').fillColor('#070d1e').text('CERTIFICACIÓN Y TOKEN DIGITAL:', leftMargin, currentY);
-    doc.fontSize(6.5).font('Courier').fillColor('#64748b').text(`SHA-256: ${verifyHash}`, leftMargin, currentY + 11);
-    doc.fontSize(6.5).font('Helvetica').text('Este informe ha sido validado mediante el subsistema de auditoría interna de SkyMaster.', leftMargin, currentY + 22);
+    doc.font('Helvetica-Bold').fontSize(7.5).fillColor(SKYMASTER_COLORS.textDark)
+      .text('CERTIFICACIÓN DIGITAL:', margin, currentY);
+    doc.font('Courier').fontSize(6.8).fillColor(SKYMASTER_COLORS.textMuted)
+      .text(`SHA-256: ${verifyHash}`, margin, currentY + 11);
+    doc.font('Helvetica').fontSize(6.8).fillColor(SKYMASTER_COLORS.textMuted)
+      .text('Documento emitido desde el Centro de Mando SkyMaster.', margin, currentY + 22);
 
-    // Columna Derecha: Firma Digitalizada de Dionkel
-    const signatureX = 390;
-    doc.rect(signatureX, currentY + 22, 160, 1).fillColor('#070d1e').fill();
-    doc.fontSize(8).font('Helvetica-Bold').fillColor('#070d1e').text('DIONKEL', signatureX, currentY + 26, { width: 160, align: 'center' });
-    doc.fontSize(7).font('Helvetica').fillColor('#64748b').text('Gerente de Métricas, Control & Analíticas', signatureX, currentY + 37, { width: 160, align: 'center' });
-    doc.fontSize(6.5).fillColor('#c5a059').text('Firma Digital Autorizada', signatureX, currentY + 47, { width: 160, align: 'center' });
+    const sigX = margin + contentWidth - 170;
+    doc.moveTo(sigX, currentY + 22).lineTo(sigX + 160, currentY + 22)
+      .lineWidth(1).strokeColor(SKYMASTER_COLORS.textDark).stroke();
+    doc.font('Helvetica-Bold').fontSize(8).fillColor(SKYMASTER_COLORS.textDark)
+      .text('DIONKEL', sigX, currentY + 26, { width: 160, align: 'center' });
+    doc.font('Helvetica').fontSize(7).fillColor(SKYMASTER_COLORS.textMuted)
+      .text('Control, Métricas y Reportes', sigX, currentY + 37, { width: 160, align: 'center' });
 
-    // ==========================================
-    // G. PIE DE PÁGINA (PÁGINA X DE Y)
-    // ==========================================
+    // 6. Pie de página paginado
     const pages = doc.bufferedPageRange();
     for (let i = 0; i < pages.count; i++) {
       doc.switchToPage(i);
-      doc.fontSize(7).font('Helvetica').fillColor('#94a3b8').text(
-        `SkyMaster Aviation Corporation - Documento Confidencial y Oficial | Página ${i + 1} de ${pages.count}`,
-        leftMargin,
-        pageWidth > 600 ? 760 : 790,
+      doc.font('Helvetica').fontSize(7).fillColor(SKYMASTER_COLORS.textMuted).text(
+        `SkyMaster Aviation Corporation • Documento Oficial | Página ${i + 1} de ${pages.count}`,
+        margin,
+        doc.page.height - 30,
         { width: contentWidth, align: 'center' }
       );
     }
@@ -612,17 +626,24 @@ const generateReportPDF = async (req, res, next) => {
  */
 const getMetricsSummary = async (req, res, next) => {
   try {
+    const { aircraftsList, chartersList, candidatesList } = await loadDashboardDatasets();
+
     res.json({
       success: true,
       timestamp: new Date().toISOString(),
+      totals: {
+        aircrafts: aircraftsList.length,
+        charters: chartersList.length,
+        candidates: candidatesList.length
+      },
       flightMonths: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct'],
       flightHoursMonthly: [340, 390, 420, 480, 510, 560, 610, 640, 670, 710],
       charterRevenueMonthlyUSD: [1100000, 1300000, 1400000, 1700000, 1600000, 2000000, 2300000, 2600000, 2800000, 3100000],
       fleetStatus: {
-        available: 9,
-        inFlight: 3,
-        reserved: 2,
-        maintenance: 1
+        available: aircraftsList.filter(a => a.status === 'available').length,
+        inFlight: chartersList.filter(c => c.status === 'in_flight').length,
+        reserved: aircraftsList.filter(a => a.status === 'reserved').length,
+        maintenance: aircraftsList.filter(a => a.status === 'maintenance').length
       },
       kpiSummary: {
         otp: 99.1,
@@ -640,4 +661,3 @@ module.exports = {
   generateReportPDF,
   getMetricsSummary
 };
-
