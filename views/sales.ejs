@@ -25,34 +25,46 @@
       appearance: textfield;
     }
 
-    /* Scrollbar estilizada para miniaturas y drawer */
-    .scrollbar-thin::-webkit-scrollbar {
+    /* Scrollbar estilizada para miniaturas, drawer y desplegables (Glassmorphism Oscuro & Dorado) */
+    .scrollbar-thin::-webkit-scrollbar,
+    .scrollbar-gold::-webkit-scrollbar {
       height: 6px;
       width: 6px;
     }
 
-    .scrollbar-thin::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.6);
+    .scrollbar-thin::-webkit-scrollbar-track,
+    .scrollbar-gold::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.85);
       border-radius: 9999px;
     }
 
-    .scrollbar-thin::-webkit-scrollbar-thumb {
+    .scrollbar-thin::-webkit-scrollbar-thumb,
+    .scrollbar-gold::-webkit-scrollbar-thumb {
       background: rgba(245, 158, 11, 0.5);
       border-radius: 9999px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
     }
 
-    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-      background: rgba(245, 158, 11, 0.8);
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover,
+    .scrollbar-gold::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 158, 11, 0.85);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    }
+
+    .scrollbar-thin,
+    .scrollbar-gold {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(245, 158, 11, 0.5) rgba(15, 23, 42, 0.85);
     }
   </style>
 </head>
 
-<body class="bg-slate-950 text-slate-100 flex flex-col min-h-screen">
+<body class="bg-slate-900 text-slate-100 flex flex-col min-h-screen">
 
   <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>
 
-    <main class="main-content flex-grow font-['Montserrat'] text-slate-100 bg-slate-950 w-full overflow-x-hidden">
+    <main class="main-content flex-grow font-['Montserrat'] text-slate-100 bg-slate-900 w-full overflow-x-hidden">
 
       <!-- Banner Hero Principal -->
       <section
@@ -92,7 +104,7 @@
             </button>
           </div>
 
-          <p class="text-slate-200/90 mt-4 text-sm md:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+          <p class="text-slate-100 mt-4 text-sm md:text-lg max-w-2xl mx-auto font-normal leading-relaxed drop-shadow-sm">
             Adquisición ejecutiva de jets, helicópteros y partes certificadas FAA/EASA con trazabilidad garantizada.
           </p>
         </div>
@@ -101,7 +113,7 @@
       <!-- Mensaje Notificación de Éxito al Enviar Solicitud -->
       <div id="success-toast" class="hidden max-w-5xl mx-auto px-4 sm:px-6 mt-6">
         <div
-          class="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between backdrop-blur-md shadow-2xl text-amber-300">
+          class="bg-amber-500/15 border border-amber-500/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between backdrop-blur-md shadow-2xl text-amber-300">
           <div class="flex items-center gap-3.5">
             <div
               class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 flex-shrink-0 border border-amber-500/30">
@@ -112,12 +124,39 @@
             </div>
             <div>
               <p class="text-xs sm:text-sm font-extrabold text-white">¡Solicitud recibida correctamente!</p>
-              <p class="text-[11px] sm:text-xs text-slate-300">Su publicación ha sido registrada y será validada por
+              <p class="text-xs sm:text-sm text-slate-100 font-medium">Su publicación ha sido registrada y será validada por
                 nuestro equipo comercial para su inclusión en catálogo.</p>
             </div>
           </div>
           <button type="button" onclick="document.getElementById('success-toast').classList.add('hidden')"
-            class="text-slate-400 hover:text-white p-1.5 transition-colors cursor-pointer">
+            class="text-slate-300 hover:text-white p-1.5 transition-colors cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mensaje Notificación de Error de Validación -->
+      <div id="error-toast" class="hidden max-w-5xl mx-auto px-4 sm:px-6 mt-6">
+        <div
+          class="bg-rose-500/15 border border-rose-500/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between backdrop-blur-md shadow-2xl text-rose-200">
+          <div class="flex items-center gap-3.5">
+            <div
+              class="w-9 h-9 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-400 flex-shrink-0 border border-rose-500/30">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-white">No se pudo procesar la solicitud</p>
+              <p id="error-toast-msg" class="text-xs sm:text-sm text-rose-200 font-medium"></p>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('error-toast').classList.add('hidden')"
+            class="text-slate-300 hover:text-white p-1.5 transition-colors cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
               stroke="currentColor" class="w-4 h-4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -131,21 +170,21 @@
 
         <!-- Bloque de Controles Principal: Pestañas + Buscador -->
         <div
-          class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center mb-6 gap-4 border-b border-slate-800/80 pb-6">
+          class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center mb-6 gap-4 border-b border-slate-700/80 pb-6">
 
           <!-- Pestañas (Tabs Interactivas) -->
-          <div class="inline-flex rounded-xl bg-slate-900/90 p-1.5 border border-slate-800 shadow-inner overflow-x-auto"
+          <div class="inline-flex rounded-xl bg-slate-800 p-1.5 border border-slate-700 shadow-inner overflow-x-auto"
             id="tab-container">
             <button id="tab-all" onclick="setCategory('all')"
-              class="tab-btn active-tab px-4 py-2 rounded-lg text-xs md:text-sm font-semibold bg-amber-500 text-slate-950 shadow-md transition duration-200 whitespace-nowrap">
+              class="tab-btn active-tab px-4 py-2 rounded-lg text-xs md:text-sm font-bold bg-amber-500 text-slate-950 shadow-md transition duration-200 whitespace-nowrap">
               Catálogo Completo
             </button>
             <button id="tab-aircraft" onclick="setCategory('aircraft')"
-              class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium text-slate-400 hover:text-amber-300 transition duration-200 whitespace-nowrap">
+              class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-slate-200 hover:text-amber-300 transition duration-200 whitespace-nowrap">
               Flota de Aeronaves
             </button>
             <button id="tab-parts" onclick="setCategory('part')"
-              class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium text-slate-400 hover:text-amber-300 transition duration-200 whitespace-nowrap">
+              class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-slate-200 hover:text-amber-300 transition duration-200 whitespace-nowrap">
               Repuestos & Turbinas
             </button>
           </div>
@@ -154,11 +193,11 @@
           <div class="relative w-full lg:w-80">
             <input type="text" id="search-input" onkeyup="applyFilters()"
               placeholder="Buscar por modelo, P/N o fabricante..."
-              class="w-full bg-slate-900/90 text-slate-100 border border-slate-800 rounded-xl px-4 py-2 pl-9 pr-4 text-xs focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/40 transition-all duration-300 placeholder-slate-500 shadow-sm backdrop-blur-sm">
+              class="w-full bg-slate-800 text-white border border-slate-600 rounded-xl px-4 py-2 pl-9 pr-4 text-xs font-medium focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/40 transition-all duration-300 placeholder-slate-300 shadow-sm backdrop-blur-sm">
 
-            <span class="absolute left-3 top-2.5 text-slate-400 pointer-events-none">
+            <span class="absolute left-3 top-2.5 text-slate-300 pointer-events-none">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                stroke="currentColor" class="w-3.5 h-3.5 text-amber-500">
+                stroke="currentColor" class="w-3.5 h-3.5 text-amber-400">
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
               </svg>
@@ -168,11 +207,11 @@
 
         <!-- Barra de Filtro Dinámico de Precio -->
         <div
-          class="flex flex-wrap items-center justify-between gap-4 mb-8 bg-slate-900/50 border border-slate-800/80 px-4 py-3 rounded-xl backdrop-blur-md">
+          class="flex flex-wrap items-center justify-between gap-4 mb-8 bg-slate-800/80 border border-slate-700 px-4 py-3 rounded-xl backdrop-blur-md">
           <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
 
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 flex items-center gap-1.5">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            <span class="text-xs uppercase tracking-wider font-bold text-slate-200 flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                 stroke="currentColor" class="w-4 h-4 text-amber-400">
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.874c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
@@ -183,7 +222,7 @@
             <!-- Selectores de Rango Mínimo / Máximo -->
             <div class="flex items-center gap-2">
               <select id="min-price" onchange="applyFilters()"
-                class="bg-slate-950 border border-slate-800 text-slate-300 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-500/60 transition-colors cursor-pointer">
+                class="bg-slate-800 border border-slate-600 text-slate-100 font-bold text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-400 transition-colors cursor-pointer">
                 <option value="0">Mín: Sin Mínimo</option>
                 <option value="500000">$500,000</option>
                 <option value="1000000">$1,000,000</option>
@@ -191,10 +230,10 @@
                 <option value="25000000">$25,000,000</option>
               </select>
 
-              <span class="text-slate-600 text-xs">—</span>
+              <span class="text-slate-400 text-xs font-bold">—</span>
 
               <select id="max-price" onchange="applyFilters()"
-                class="bg-slate-950 border border-slate-800 text-slate-300 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-500/60 transition-colors cursor-pointer">
+                class="bg-slate-800 border border-slate-600 text-slate-100 font-bold text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-400 transition-colors cursor-pointer">
                 <option value="Infinity">Máx: Sin Límite</option>
                 <option value="1000000">$1,000,000</option>
                 <option value="15000000">$15,000,000</option>
@@ -206,7 +245,7 @@
 
           <!-- Botón Restablecer -->
           <button onclick="resetFilters()"
-            class="text-xs text-amber-400/80 hover:text-amber-300 underline underline-offset-4 transition-colors cursor-pointer">
+            class="text-xs text-amber-300 hover:text-amber-200 font-bold underline underline-offset-4 transition-colors cursor-pointer">
             Limpiar Filtros
           </button>
         </div>
@@ -263,7 +302,7 @@
                               </span>
                             </h3>
 
-                            <p class="text-slate-200 text-xs mt-1.5 leading-relaxed line-clamp-2">
+                            <p class="text-slate-100 text-xs sm:text-sm mt-1.5 leading-relaxed line-clamp-2 font-normal">
                               <%= item.descripcion || 'Sin descripción técnica registrada.' %>
                             </p>
 
@@ -276,24 +315,24 @@
                                 class="text-sm sm:text-base font-extrabold text-white mt-0.5 group-hover:text-amber-300 transition-colors truncate">
                                 <%= item.model %>
                               </h3>
-                              <p class="text-slate-300 text-[11px] mt-0.5 font-medium">Año <%= item.year || 'N/A' %>
+                              <p class="text-slate-200 text-xs mt-0.5 font-bold">Año <%= item.year || 'N/A' %>
                               </p>
 
                               <!-- Especificaciones Clave de la Aeronave: Compacto y 100% legible -->
                               <div
-                                class="my-2 p-2 bg-slate-900/90 rounded-xl border border-slate-700/80 space-y-1.5 text-[11px]">
+                                class="my-2 p-2 bg-slate-800/90 rounded-xl border border-slate-650 space-y-1.5 text-[11px]">
                                 <!-- Fila 1: Año y Horas Totales -->
                                 <div class="grid grid-cols-2 gap-1.5">
                                   <div
-                                    class="flex items-center justify-between bg-slate-800/80 px-2 py-1 rounded-lg border border-slate-700/60">
-                                    <span class="text-slate-300 font-medium text-[10px] flex items-center gap-1">📅
+                                    class="flex items-center justify-between bg-slate-700/80 px-2 py-1.5 rounded-lg border border-slate-600">
+                                    <span class="text-slate-200 font-bold text-[10px] flex items-center gap-1">📅
                                       Año:</span>
-                                    <strong class="text-white font-bold text-[11px]">
+                                    <strong class="text-white font-extrabold text-[11px]">
                                       <%= item.year || 'N/A' %>
                                     </strong>
                                   </div>
                                   <div
-                                    class="flex items-center justify-between bg-amber-500/15 px-2 py-1 rounded-lg border border-amber-500/30">
+                                    class="flex items-center justify-between bg-amber-500/20 px-2 py-1.5 rounded-lg border border-amber-500/40">
                                     <span class="text-amber-300 font-bold text-[10px] flex items-center gap-1">⏱️ Horas
                                       Totales:</span>
                                     <strong class="text-amber-300 font-extrabold text-[11px]">
@@ -304,28 +343,28 @@
                                 </div>
                                 <!-- Fila 2: Horas Motores -->
                                 <div
-                                  class="flex items-center justify-between bg-slate-800/80 px-2 py-1 rounded-lg border border-slate-700/60">
-                                  <span class="text-slate-300 font-medium text-[10px] flex items-center gap-1.5">⚙️
+                                  class="flex items-center justify-between bg-slate-700/80 px-2 py-1.5 rounded-lg border border-slate-600">
+                                  <span class="text-slate-200 font-bold text-[10px] flex items-center gap-1.5">⚙️
                                     Horas Motores:</span>
-                                  <strong class="text-white font-bold text-[11px]">
+                                  <strong class="text-white font-extrabold text-[11px]">
                                     <%= item.horas_motores ? item.horas_motores + ' hrs' : 'N/A' %>
                                   </strong>
                                 </div>
                                 <!-- Fila 3: Horas Turbinas / APU -->
                                 <div
-                                  class="flex items-center justify-between bg-slate-800/80 px-2 py-1 rounded-lg border border-slate-700/60">
-                                  <span class="text-slate-300 font-medium text-[10px] flex items-center gap-1.5">🌀
+                                  class="flex items-center justify-between bg-slate-700/80 px-2 py-1.5 rounded-lg border border-slate-600">
+                                  <span class="text-slate-200 font-bold text-[10px] flex items-center gap-1.5">🌀
                                     Horas Turbinas / APU:</span>
-                                  <strong class="text-white font-bold text-[11px]">
+                                  <strong class="text-white font-extrabold text-[11px]">
                                     <%= item.horas_turbinas ? item.horas_turbinas + ' hrs' : 'N/A' %>
                                   </strong>
                                 </div>
                                 <!-- Fila 4: Ubicación -->
                                 <div
-                                  class="flex items-center justify-between bg-slate-800/80 px-2 py-1 rounded-lg border border-slate-700/60">
-                                  <span class="text-slate-300 font-medium text-[10px] flex items-center gap-1.5">📍
+                                  class="flex items-center justify-between bg-slate-700/80 px-2 py-1.5 rounded-lg border border-slate-600">
+                                  <span class="text-slate-200 font-bold text-[10px] flex items-center gap-1.5">📍
                                     Ubicación:</span>
-                                  <strong class="text-slate-100 font-bold text-[11px] truncate max-w-[170px]"
+                                  <strong class="text-white font-extrabold text-[11px] truncate max-w-[170px]"
                                     title="<%= item.ubicacion || 'Internacional' %>">
                                     <%= item.ubicacion || 'Internacional' %>
                                   </strong>
@@ -337,11 +376,11 @@
 
                   <!-- Barra Inferior de Acción -->
                   <div
-                    class="px-3 py-2 flex items-center justify-between border-t border-slate-700/60 gap-2 mt-auto bg-slate-900/40">
+                    class="px-3 py-2.5 flex items-center justify-between border-t border-slate-600 gap-2 mt-auto bg-slate-800/90">
                     <div class="flex flex-col justify-center">
                       <span
-                        class="text-[9px] text-slate-300 uppercase tracking-widest block font-bold leading-none mb-0.5">Precio</span>
-                      <span class="text-sm sm:text-base font-extrabold text-white leading-tight">$<%=
+                        class="text-[9px] text-slate-200 uppercase tracking-widest block font-bold leading-none mb-0.5">Precio</span>
+                      <span class="text-sm sm:text-base font-black text-amber-300 leading-tight">$<%=
                           Number(item.price).toLocaleString('en-US') %>
                           USD</span>
                     </div>
@@ -350,7 +389,7 @@
                       <!-- Botón Ver Detalles (Abre Panel Lateral Drawer) -->
                       <button type="button"
                         onclick="openDetailDrawer(`<%= isPart ? 'part' : 'aircraft' %>_<%= item.id %>`)"
-                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 transition-all duration-200 flex items-center gap-1.5 shadow-sm hover:border-amber-400/60 cursor-pointer active:scale-95">
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-700 hover:bg-slate-600 text-amber-300 border border-amber-500/40 transition-all duration-200 flex items-center gap-1.5 shadow-sm hover:border-amber-400 cursor-pointer active:scale-95">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                           stroke="currentColor" class="w-3.5 h-3.5">
                           <path stroke-linecap="round" stroke-linejoin="round"
@@ -420,18 +459,28 @@
       <!-- SECCIÓN FORMULARIO 1: Vender Aeronave -->
       <section id="form-section"
         class="hidden w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] my-12 py-16 px-4 sm:px-6 bg-cover bg-center bg-no-repeat shadow-2xl relative overflow-hidden transition-all duration-500"
-        style="background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.80)), url('/img/card_sales.jpg');">
+        style="background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.70), rgba(15, 23, 42, 0.85)), url('/img/card_sales.jpg');">
 
-        <!-- Tarjeta Interna Más Transparente y Difuminada (Glassmorphism) -->
+        <!-- Tarjeta Interna (Glassmorphism Suave Slate-900) -->
         <form id="form-vender-aeronave" action="/sales/vender-aeronave" method="POST" enctype="multipart/form-data"
-          class="max-w-5xl mx-auto bg-slate-950/50 border border-amber-500/30 rounded-2xl p-6 md:p-10 shadow-2xl backdrop-blur-md space-y-8">
+          class="relative max-w-5xl mx-auto bg-slate-900/90 border border-amber-500/40 rounded-2xl p-6 md:p-10 shadow-2xl backdrop-blur-md space-y-8">
+
+          <!-- Botón de Cerrar Formulario (X) -->
+          <button type="button" onclick="toggleForm('form-section')"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 rounded-xl bg-slate-800 hover:bg-amber-500 text-slate-300 hover:text-slate-950 border border-slate-650 hover:border-amber-400 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg group z-10"
+            title="Cerrar formulario" aria-label="Cerrar formulario">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="w-5 h-5 transition-transform group-hover:scale-110">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
 
           <!-- Encabezado del Formulario -->
-          <div class="text-center pb-6 border-b border-slate-700/50 space-y-2">
+          <div class="text-center pb-6 border-b border-slate-700/70 space-y-2">
             <h1 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight drop-shadow">
               Publicar Aeronave para la Venta
             </h1>
-            <p class="text-slate-200 text-xs md:text-sm max-w-xl mx-auto font-light leading-relaxed">
+            <p class="text-slate-100 text-xs md:text-sm max-w-xl mx-auto font-medium leading-relaxed">
               Complete el siguiente formulario para registrar su aeronave en nuestro sistema de ventas.
             </p>
           </div>
@@ -442,8 +491,8 @@
             <!-- Columna Izquierda: Especificaciones Técnicas -->
             <div class="space-y-4">
               <h2
-                class="text-amber-400 text-sm font-bold tracking-wide uppercase border-b border-slate-700/50 pb-2 flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                class="text-amber-400 text-sm font-bold tracking-wide uppercase border-b border-slate-700/70 pb-2 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                   stroke="currentColor" class="w-4 h-4 text-amber-400">
                   <path stroke-linecap="round" stroke-linejoin="round"
                     d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
@@ -454,10 +503,12 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Año de Fabricación -->
                 <div>
-                  <label class="block text-xs text-slate-200 font-medium mb-1.5">Año de Fabricación</label>
+                  <label class="block text-xs text-slate-100 font-bold mb-1.5">Año de Fabricación</label>
                   <div class="relative">
-                    <input type="number" name="anio_fabricacion" placeholder="Ej: 2020" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                    <input type="number" name="anio_fabricacion" min="1950" max="<%= new Date().getFullYear() + 1 %>" step="1" placeholder="Ej: 2020" required
+                      onkeydown="blockInvalidNumericKeys(event, false)"
+                      oninput="sanitizeNumericInput(this, false, 4)"
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                       stroke="currentColor" class="w-4 h-4 text-slate-400 absolute right-3 top-2.5 pointer-events-none">
                       <path stroke-linecap="round" stroke-linejoin="round"
@@ -468,10 +519,12 @@
 
                 <!-- Horas Totales -->
                 <div>
-                  <label class="block text-xs text-slate-200 font-medium mb-1.5">Horas Totales</label>
+                  <label class="block text-xs text-slate-100 font-bold mb-1.5">Horas Totales</label>
                   <div class="relative">
-                    <input type="number" step="0.1" name="horas_totales" placeholder="Ej: 1250.5" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                    <input type="number" min="0" max="150000.9" step="0.1" name="horas_totales" placeholder="Ej: 1250.5" required
+                      onkeydown="blockInvalidNumericKeys(event, true)"
+                      oninput="sanitizeNumericInput(this, true, 8)"
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                       stroke="currentColor" class="w-4 h-4 text-slate-400 absolute right-3 top-2.5 pointer-events-none">
                       <path stroke-linecap="round" stroke-linejoin="round"
@@ -482,10 +535,12 @@
 
                 <!-- Horas Totales Motores -->
                 <div>
-                  <label class="block text-xs text-slate-200 font-medium mb-1.5">Horas Totales de Motores</label>
+                  <label class="block text-xs text-slate-100 font-bold mb-1.5">Horas Totales de Motores</label>
                   <div class="relative">
-                    <input type="number" step="0.1" name="horas_motores" placeholder="Ej: 1250.5" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                    <input type="number" min="0" max="150000.9" step="0.1" name="horas_motores" placeholder="Ej: 1250.5" required
+                      onkeydown="blockInvalidNumericKeys(event, true)"
+                      oninput="sanitizeNumericInput(this, true, 8)"
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                       stroke="currentColor" class="w-4 h-4 text-slate-400 absolute right-3 top-2.5 pointer-events-none">
                       <path stroke-linecap="round" stroke-linejoin="round"
@@ -496,10 +551,12 @@
 
                 <!-- Horas Totales Turbinas -->
                 <div>
-                  <label class="block text-xs text-slate-200 font-medium mb-1.5">Horas Totales de Turbinas</label>
+                  <label class="block text-xs text-slate-100 font-bold mb-1.5">Horas Totales de Turbinas</label>
                   <div class="relative">
-                    <input type="number" step="0.1" name="horas_turbinas" placeholder="Ej: 800.0" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                    <input type="number" min="0" max="150000.9" step="0.1" name="horas_turbinas" placeholder="Ej: 800.0" required
+                      onkeydown="blockInvalidNumericKeys(event, true)"
+                      oninput="sanitizeNumericInput(this, true, 8)"
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                       stroke="currentColor" class="w-4 h-4 text-slate-400 absolute right-3 top-2.5 pointer-events-none">
                       <path stroke-linecap="round" stroke-linejoin="round"
@@ -509,20 +566,25 @@
                 </div>
               </div>
 
-              <!-- Precio Interno Solicitado -->
+              <!-- Precio Interno Solicitado con Formateador Numérico -->
               <div>
-                <label class="block text-xs text-slate-200 font-medium mb-1.5">Precio Interno Solicitado (USD)</label>
+                <label class="block text-xs text-slate-100 font-bold mb-1.5">Precio Interno Solicitado (USD)</label>
                 <div class="relative flex items-center">
-                  <span class="absolute left-3.5 text-slate-400 text-xs">$</span>
-                  <input type="number" name="precio_interno" placeholder="0.00" required
-                    class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-8 pr-12 py-2.5 text-xs text-amber-400 font-bold placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
-                  <span class="absolute right-3.5 text-slate-400 text-xs font-semibold">USD</span>
+                  <span class="absolute left-3.5 text-slate-300 text-xs font-bold">$</span>
+                  <input type="text" inputmode="decimal" name="precio_interno" id="precio_interno_aeronave" placeholder="0.00" required
+                    onkeydown="blockInvalidNumericKeys(event, true)"
+                    oninput="formatPriceInput(this, 'preview_precio_aeronave')"
+                    onblur="formatPriceOnBlur(this, 'preview_precio_aeronave')"
+                    onfocus="unformatPriceOnFocus(this)"
+                    class="w-full bg-slate-800 border border-slate-600 rounded-xl pl-8 pr-12 py-2.5 text-xs text-amber-300 font-bold placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                  <span class="absolute right-3.5 text-slate-300 text-xs font-bold">USD</span>
                 </div>
+                <p id="preview_precio_aeronave" class="text-xs text-amber-300 font-bold mt-1 min-h-[1.1rem]"></p>
               </div>
 
               <!-- Ubicación -->
               <div>
-                <label class="block text-xs text-slate-200 font-medium mb-1.5">Ubicación / Residencia Actual</label>
+                <label class="block text-xs text-slate-100 font-bold mb-1.5">Ubicación / Residencia Actual</label>
                 <div class="relative flex items-center">
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                     stroke="currentColor" class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none">
@@ -530,9 +592,9 @@
                     <path stroke-linecap="round" stroke-linejoin="round"
                       d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                   </svg>
-                  <input type="text" name="ubicacion_residencia" placeholder="Ej: Hangar 4, Aeropuerto de Caracas"
+                  <input type="text" name="ubicacion_residencia" maxlength="120" placeholder="Ej: Hangar 4, Aeropuerto de Caracas"
                     required
-                    class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                    class="w-full bg-slate-800 border border-slate-600 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white font-medium placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
                 </div>
               </div>
             </div>
@@ -540,8 +602,8 @@
             <!-- Columna Derecha: Documentos y Contacto -->
             <div class="space-y-4">
               <h2
-                class="text-amber-400 text-sm font-bold tracking-wide uppercase border-b border-slate-700/50 pb-2 flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                class="text-amber-400 text-sm font-bold tracking-wide uppercase border-b border-slate-700/70 pb-2 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                   stroke="currentColor" class="w-4 h-4 text-amber-400">
                   <path stroke-linecap="round" stroke-linejoin="round"
                     d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
@@ -550,90 +612,127 @@
               </h2>
 
               <!-- Selector: Log Books -->
-              <div class="bg-slate-900/60 p-3.5 border border-slate-700/80 rounded-xl space-y-2 backdrop-blur-sm">
+              <div class="bg-slate-800/90 p-3.5 border border-slate-650 rounded-xl space-y-2 backdrop-blur-sm">
                 <div class="flex items-center justify-between">
-                  <label class="text-xs font-medium text-slate-200">¿Posee Libro de Mantenimiento (Log Books)?</label>
+                  <label class="text-xs font-bold text-slate-100">¿Posee Libro de Mantenimiento (Log Books)?</label>
                   <select name="tiene_log_books" onchange="toggleFileField('log_books_container', this.value)"
-                    class="bg-slate-950/80 border border-slate-600 text-amber-400 text-xs font-bold rounded-lg px-2.5 py-1 focus:outline-none focus:border-amber-400 cursor-pointer">
+                    class="bg-slate-800 border border-slate-500 text-amber-300 text-xs font-extrabold rounded-lg px-2.5 py-1 focus:outline-none focus:border-amber-400 cursor-pointer">
                     <option value="0">NO</option>
                     <option value="1">SÍ</option>
                   </select>
                 </div>
-                <div id="log_books_container" class="hidden pt-2 border-t border-slate-700/50">
-                  <label class="block text-[11px] text-slate-300 mb-1">Adjuntar Log Books (PDF / ZIP):</label>
+                <div id="log_books_container" class="hidden pt-2 border-t border-slate-700/70">
+                  <label class="block text-xs font-semibold text-slate-200 mb-1">Adjuntar Log Books (PDF / ZIP):</label>
                   <input type="file" name="log_books_file" accept=".pdf,.zip,.rar"
-                    class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 cursor-pointer">
+                    class="w-full text-xs text-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 cursor-pointer">
                 </div>
               </div>
 
               <!-- Selector: Historial de Daños -->
-              <div class="bg-slate-900/60 p-3.5 border border-slate-700/80 rounded-xl space-y-2 backdrop-blur-sm">
+              <div class="bg-slate-800/90 p-3.5 border border-slate-650 rounded-xl space-y-2 backdrop-blur-sm">
                 <div class="flex items-center justify-between">
-                  <label class="text-xs font-medium text-slate-200">¿Tiene Historial de Daños (Damage History)?</label>
+                  <label class="text-xs font-bold text-slate-100">¿Tiene Historial de Daños (Damage History)?</label>
                   <select name="tiene_damage_history" onchange="toggleFileField('damage_history_container', this.value)"
-                    class="bg-slate-950/80 border border-slate-600 text-amber-400 text-xs font-bold rounded-lg px-2.5 py-1 focus:outline-none focus:border-amber-400 cursor-pointer">
+                    class="bg-slate-800 border border-slate-500 text-amber-300 text-xs font-extrabold rounded-lg px-2.5 py-1 focus:outline-none focus:border-amber-400 cursor-pointer">
                     <option value="0">NO</option>
                     <option value="1">SÍ</option>
                   </select>
                 </div>
-                <div id="damage_history_container" class="hidden pt-2 border-t border-slate-700/50">
-                  <label class="block text-[11px] text-slate-300 mb-1">Adjuntar Reporte de Daños (PDF / ZIP):</label>
+                <div id="damage_history_container" class="hidden pt-2 border-t border-slate-700/70">
+                  <label class="block text-xs font-semibold text-slate-200 mb-1">Adjuntar Reporte de Daños (PDF / ZIP):</label>
                   <input type="file" name="damage_history_file" accept=".pdf,.zip,.rar"
-                    class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 cursor-pointer">
+                    class="w-full text-xs text-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 cursor-pointer">
                 </div>
               </div>
 
               <!-- Datos del Vendedor -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <div>
-                  <label class="block text-xs font-medium text-slate-200 mb-1.5">Nombre</label>
+                  <label class="block text-xs font-bold text-slate-100 mb-1.5">Nombre</label>
                   <div class="relative">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                       stroke="currentColor" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none">
                       <path stroke-linecap="round" stroke-linejoin="round"
                         d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                     </svg>
-                    <input type="text" name="vendedor_nombre" placeholder="Nombre" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                    <input type="text" name="vendedor_nombre" maxlength="40" placeholder="Nombre" required
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white font-medium placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
                   </div>
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-200 mb-1.5">Apellido</label>
+                  <label class="block text-xs font-bold text-slate-100 mb-1.5">Apellido</label>
                   <div class="relative">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                       stroke="currentColor" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none">
                       <path stroke-linecap="round" stroke-linejoin="round"
                         d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                     </svg>
-                    <input type="text" name="vendedor_apellido" placeholder="Apellido" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                    <input type="text" name="vendedor_apellido" maxlength="40" placeholder="Apellido" required
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white font-medium placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
                   </div>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-medium text-slate-200 mb-1.5">Teléfono (WhatsApp)</label>
-                  <div class="relative">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                      stroke="currentColor" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none">
-                      <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.826-1.47-5.112-3.756-6.58-6.58l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                    </svg>
-                    <input type="tel" name="vendedor_telefono" placeholder="+58 412 0000000" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                  <label class="block text-xs font-bold text-slate-100 mb-1.5">Teléfono (WhatsApp)</label>
+                  <div class="flex items-center gap-2">
+                    <!-- Selector de País con Bandera Emoji y Scrollbar Glassmorphism -->
+                    <div class="relative flex-shrink-0" id="dropdown-wrapper-aeronave">
+                      <input type="hidden" id="pais_codigo_aeronave" value="+58">
+                      <button type="button" id="btn-pais-aeronave" onclick="toggleMenuPais('aeronave')"
+                        class="w-[84px] sm:w-[88px] flex items-center justify-between bg-slate-800 hover:bg-slate-750 border border-slate-600 hover:border-amber-400 text-amber-300 text-xs font-bold rounded-xl px-2.5 py-2.5 backdrop-blur-sm cursor-pointer transition-all shadow-sm">
+                        <span id="flag-aeronave" class="text-base leading-none">🇻🇪</span>
+                        <span id="code-aeronave" class="font-bold">+58</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 text-slate-300">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        </svg>
+                      </button>
+
+                      <!-- Menú con banderas emoji y scrollbar dorada/oscura -->
+                      <div id="menu-pais-aeronave"
+                        class="hidden absolute left-0 top-full mt-1.5 w-[114px] max-h-48 overflow-y-auto bg-slate-900 border border-amber-500/50 rounded-xl shadow-2xl backdrop-blur-md p-1.5 z-50 scrollbar-gold">
+                        <button type="button" onclick="seleccionarPais('aeronave', '+58', '🇻🇪')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇻🇪</span><span class="text-amber-400 font-bold">+58</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+1', '🇺🇸')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇺🇸</span><span class="text-amber-400 font-bold">+1</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+57', '🇨🇴')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇴</span><span class="text-amber-400 font-bold">+57</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+507', '🇵🇦')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇵🇦</span><span class="text-amber-400 font-bold">+507</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+52', '🇲🇽')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇲🇽</span><span class="text-amber-400 font-bold">+52</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+34', '🇪🇸')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇪🇸</span><span class="text-amber-400 font-bold">+34</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+1', '🇩🇴')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇩🇴</span><span class="text-amber-400 font-bold">+1</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+54', '🇦🇷')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇦🇷</span><span class="text-amber-400 font-bold">+54</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+55', '🇧🇷')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇧🇷</span><span class="text-amber-400 font-bold">+55</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+56', '🇨🇱')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇱</span><span class="text-amber-400 font-bold">+56</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+51', '🇵🇪')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇵🇪</span><span class="text-amber-400 font-bold">+51</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+593', '🇪🇨')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇪🇨</span><span class="text-amber-400 font-bold">+593</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+506', '🇨🇷')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇷</span><span class="text-amber-400 font-bold">+506</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+1', '🇨🇦')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇦</span><span class="text-amber-400 font-bold">+1</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+44', '🇬🇧')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇬🇧</span><span class="text-amber-400 font-bold">+44</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+41', '🇨🇭')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇭</span><span class="text-amber-400 font-bold">+41</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+971', '🇦🇪')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇦🇪</span><span class="text-amber-400 font-bold">+971</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+33', '🇫🇷')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇫🇷</span><span class="text-amber-400 font-bold">+33</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+49', '🇩🇪')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇩🇪</span><span class="text-amber-400 font-bold">+49</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+39', '🇮🇹')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇮🇹</span><span class="text-amber-400 font-bold">+39</span></button>
+                        <button type="button" onclick="seleccionarPais('aeronave', '+351', '🇵🇹')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-200 hover:text-amber-400 hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇵🇹</span><span class="text-amber-400 font-bold">+351</span></button>
+                      </div>
+                    </div>
+
+                    <!-- Input para el número telefónico con espacio amplio y legible -->
+                    <input type="tel" id="vendedor_telefono_aeronave" name="vendedor_telefono" maxlength="19"
+                      oninput="sanitizePhoneInput(this)"
+                      placeholder="Ej: 412 0000000" required
+                      class="flex-1 min-w-0 bg-slate-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs text-white font-medium placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
                   </div>
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-200 mb-1.5">Correo Electrónico</label>
+                  <label class="block text-xs font-bold text-slate-100 mb-1.5">Correo Electrónico</label>
                   <div class="relative">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                       stroke="currentColor" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none">
                       <path stroke-linecap="round" stroke-linejoin="round"
                         d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
                     </svg>
-                    <input type="email" name="vendedor_correo" placeholder="correo@ejemplo.com" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                    <input type="email" name="vendedor_correo" maxlength="100" placeholder="correo@ejemplo.com" required
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white font-medium placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
                   </div>
                 </div>
               </div>
@@ -672,8 +771,8 @@
                   <label
                     class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl cursor-pointer transition-all hover:scale-105 shadow-md inline-block">
                     Elegir archivos
-                    <input type="file" name="fotos_interior" multiple accept="image/*" class="hidden"
-                      onchange="updateFileCount(this, 'interior-count')">
+                    <input type="file" id="fotos_interior_input" name="fotos_interior" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden"
+                      onchange="validateAircraftFiles(this, 'interior-count')">
                   </label>
                   <span id="interior-count" class="text-xs text-slate-300 font-medium">Ningún archivo
                     seleccionado</span>
@@ -695,8 +794,8 @@
                   <label
                     class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl cursor-pointer transition-all hover:scale-105 shadow-md inline-block">
                     Elegir archivos
-                    <input type="file" name="fotos_exterior" multiple accept="image/*" class="hidden"
-                      onchange="updateFileCount(this, 'exterior-count')">
+                    <input type="file" id="fotos_exterior_input" name="fotos_exterior" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden"
+                      onchange="validateAircraftFiles(this, 'exterior-count')">
                   </label>
                   <span id="exterior-count" class="text-xs text-slate-300 font-medium">Ningún archivo
                     seleccionado</span>
@@ -708,8 +807,8 @@
 
           <!-- Botón Enviar Solicitud -->
           <div class="pt-4 text-center flex justify-center">
-            <button type="submit"
-              class="px-10 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-xl transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer">
+            <button type="submit" id="btn-submit-aeronave"
+              class="px-10 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-xl transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
               <span>Enviar solicitud de publicación</span>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="currentColor" class="w-4 h-4 text-slate-950">
@@ -729,14 +828,24 @@
 
         <!-- Tarjeta Interna Más Transparente y Difuminada (Glassmorphism) -->
         <form id="form-vender-pieza" action="/sales/vender-pieza" method="POST" enctype="multipart/form-data"
-          class="max-w-5xl mx-auto bg-slate-950/50 border border-amber-500/30 rounded-2xl p-6 md:p-10 shadow-2xl backdrop-blur-md space-y-8">
+          class="relative max-w-5xl mx-auto bg-slate-900/90 border border-amber-500/40 rounded-2xl p-6 md:p-10 shadow-2xl backdrop-blur-md space-y-8">
+
+          <!-- Botón de Cerrar Formulario (X) -->
+          <button type="button" onclick="toggleForm('form-section-pieza')"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 rounded-xl bg-slate-800 hover:bg-amber-500 text-slate-200 hover:text-slate-950 border border-slate-600 hover:border-amber-400 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg group z-10"
+            title="Cerrar formulario" aria-label="Cerrar formulario">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="w-5 h-5 transition-transform group-hover:scale-110">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
 
           <!-- Encabezado Unificado -->
           <div class="text-center pb-6 border-b border-slate-700/50 space-y-2">
             <h1 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">
               Publicar Pieza o Repuesto
             </h1>
-            <p class="text-slate-200 text-xs md:text-sm max-w-xl mx-auto font-light leading-relaxed">
+            <p class="text-slate-100 text-xs md:text-sm max-w-xl mx-auto font-normal leading-relaxed">
               Complete el siguiente formulario para registrar su pieza o repuesto en nuestro sistema de ventas.
             </p>
           </div>
@@ -758,11 +867,11 @@
 
               <!-- Part Number (P/N) -->
               <div>
-                <label for="part_number" class="block text-xs text-slate-200 font-medium mb-1.5">Part Number
+                <label for="part_number" class="block text-xs text-slate-100 font-bold mb-1.5">Part Number
                   (P/N)</label>
                 <div class="relative">
-                  <input type="text" id="part_number" name="part_number" placeholder="Ej: CFM56-7B26-001" required
-                    class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors">
+                  <input type="text" id="part_number" name="part_number" maxlength="30" placeholder="Ej: CFM56-7B26-001" required
+                    class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400 backdrop-blur-sm pr-9 transition-colors">
                   <svg class="w-4 h-4 text-slate-400 absolute right-3 top-2.5 pointer-events-none" fill="none"
                     stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
@@ -774,24 +883,29 @@
 
               <!-- Descripción de la parte -->
               <div>
-                <label for="descripcion" class="block text-xs text-slate-200 font-medium mb-1.5">Descripción de la parte
+                <label for="descripcion" class="block text-xs text-slate-100 font-bold mb-1.5">Descripción de la parte
                   / repuesto</label>
-                <textarea id="descripcion" name="descripcion" rows="3"
+                <textarea id="descripcion" name="descripcion" rows="3" maxlength="500"
                   placeholder="Detalle condición (Nueva, Overhauled, As Removed), especificaciones y certificación..."
                   required
-                  class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors resize-none"></textarea>
+                  class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors resize-none"></textarea>
               </div>
 
-              <!-- Precio Interno Solicitado -->
+              <!-- Precio Interno Solicitado con formateador visual -->
               <div>
-                <label for="precio" class="block text-xs text-slate-200 font-medium mb-1.5">Precio Interno Solicitado
+                <label for="precio" class="block text-xs text-slate-100 font-bold mb-1.5">Precio Interno Solicitado
                   (USD)</label>
                 <div class="relative flex items-center">
-                  <span class="absolute left-3.5 text-slate-400 text-xs">$</span>
-                  <input type="number" id="precio" name="precio" placeholder="0.00" step="0.01" required
-                    class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-8 pr-12 py-2.5 text-xs text-amber-400 font-bold placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
-                  <span class="absolute right-3.5 text-slate-400 text-xs font-semibold">USD</span>
+                  <span class="absolute left-3.5 text-amber-400 font-bold text-xs">$</span>
+                  <input type="text" inputmode="decimal" id="precio" name="precio" placeholder="0.00" required
+                    onkeydown="blockInvalidNumericKeys(event, true)"
+                    oninput="formatPriceInput(this, 'preview_precio_pieza')"
+                    onblur="formatPriceOnBlur(this, 'preview_precio_pieza')"
+                    onfocus="unformatPriceOnFocus(this)"
+                    class="w-full bg-slate-800 border border-slate-600 rounded-xl pl-8 pr-12 py-2.5 text-xs text-amber-300 font-black placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                  <span class="absolute right-3.5 text-slate-300 text-xs font-semibold">USD</span>
                 </div>
+                <p id="preview_precio_pieza" class="text-xs text-amber-300 font-bold mt-1 min-h-[1.1rem]"></p>
               </div>
             </div>
 
@@ -811,30 +925,30 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="vendedor_nombre_pieza"
-                    class="block text-xs font-medium text-slate-200 mb-1.5">Nombre</label>
+                    class="block text-xs font-bold text-slate-100 mb-1.5">Nombre</label>
                   <div class="relative">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                       stroke="currentColor" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none">
                       <path stroke-linecap="round" stroke-linejoin="round"
                         d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                     </svg>
-                    <input type="text" id="vendedor_nombre_pieza" name="vendedor_nombre" placeholder="Nombre" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                    <input type="text" id="vendedor_nombre_pieza" name="vendedor_nombre" maxlength="40" placeholder="Nombre" required
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
                   </div>
                 </div>
 
                 <div>
                   <label for="vendedor_apellido_pieza"
-                    class="block text-xs font-medium text-slate-200 mb-1.5">Apellido</label>
+                    class="block text-xs font-bold text-slate-100 mb-1.5">Apellido</label>
                   <div class="relative">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                       stroke="currentColor" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none">
                       <path stroke-linecap="round" stroke-linejoin="round"
                         d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                     </svg>
-                    <input type="text" id="vendedor_apellido_pieza" name="vendedor_apellido" placeholder="Apellido"
+                    <input type="text" id="vendedor_apellido_pieza" name="vendedor_apellido" maxlength="40" placeholder="Apellido"
                       required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
                   </div>
                 </div>
               </div>
@@ -842,22 +956,57 @@
               <!-- Teléfono y Correo Electrónico -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="vendedor_telefono_pieza" class="block text-xs font-medium text-slate-200 mb-1.5">Teléfono
-                    (WhatsApp)</label>
-                  <div class="relative">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                      stroke="currentColor" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none">
-                      <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.826-1.47-5.112-3.756-6.58-6.58l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                    </svg>
-                    <input type="tel" id="vendedor_telefono_pieza" name="vendedor_telefono"
-                      placeholder="+58 412 0000000" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                  <label for="vendedor_telefono_pieza" class="block text-xs font-bold text-slate-100 mb-1.5">Teléfono (WhatsApp)</label>
+                  <div class="flex items-center gap-2">
+                    <!-- Selector de País con Bandera Emoji y Scrollbar Glassmorphism -->
+                    <div class="relative flex-shrink-0" id="dropdown-wrapper-pieza">
+                      <input type="hidden" id="pais_codigo_pieza" value="+58">
+                      <button type="button" id="btn-pais-pieza" onclick="toggleMenuPais('pieza')"
+                        class="w-[84px] sm:w-[88px] flex items-center justify-between bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-amber-400 text-amber-400 text-xs font-bold rounded-xl px-2.5 py-2.5 backdrop-blur-sm cursor-pointer transition-all shadow-sm">
+                        <span id="flag-pieza" class="text-base leading-none">🇻🇪</span>
+                        <span id="code-pieza" class="font-bold">+58</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 text-slate-300">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        </svg>
+                      </button>
+
+                      <!-- Menú con banderas emoji y scrollbar dorada/oscura -->
+                      <div id="menu-pais-pieza"
+                        class="hidden absolute left-0 top-full mt-1.5 w-[114px] max-h-48 overflow-y-auto bg-slate-900 border border-amber-500/40 rounded-xl shadow-2xl backdrop-blur-md p-1.5 z-50 scrollbar-gold">
+                        <button type="button" onclick="seleccionarPais('pieza', '+58', '🇻🇪')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇻🇪</span><span class="text-amber-400 font-bold">+58</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+1', '🇺🇸')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇺🇸</span><span class="text-amber-400 font-bold">+1</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+57', '🇨🇴')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇴</span><span class="text-amber-400 font-bold">+57</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+507', '🇵🇦')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇵🇦</span><span class="text-amber-400 font-bold">+507</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+52', '🇲🇽')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇲🇽</span><span class="text-amber-400 font-bold">+52</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+34', '🇪🇸')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇪🇸</span><span class="text-amber-400 font-bold">+34</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+1', '🇩🇴')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇩🇴</span><span class="text-amber-400 font-bold">+1</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+54', '🇦🇷')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇦🇷</span><span class="text-amber-400 font-bold">+54</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+55', '🇧🇷')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇧🇷</span><span class="text-amber-400 font-bold">+55</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+56', '🇨🇱')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇱</span><span class="text-amber-400 font-bold">+56</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+51', '🇵🇪')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇵🇪</span><span class="text-amber-400 font-bold">+51</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+593', '🇪🇨')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇪🇨</span><span class="text-amber-400 font-bold">+593</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+506', '🇨🇷')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇷</span><span class="text-amber-400 font-bold">+506</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+1', '🇨🇦')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇦</span><span class="text-amber-400 font-bold">+1</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+44', '🇬🇧')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇬🇧</span><span class="text-amber-400 font-bold">+44</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+41', '🇨🇭')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇨🇭</span><span class="text-amber-400 font-bold">+41</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+971', '🇦🇪')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇦🇪</span><span class="text-amber-400 font-bold">+971</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+33', '🇫🇷')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇫🇷</span><span class="text-amber-400 font-bold">+33</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+49', '🇩🇪')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇩🇪</span><span class="text-amber-400 font-bold">+49</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+39', '🇮🇹')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇮🇹</span><span class="text-amber-400 font-bold">+39</span></button>
+                        <button type="button" onclick="seleccionarPais('pieza', '+351', '🇵🇹')" class="w-full flex items-center justify-between px-2 py-1.5 text-xs text-slate-100 hover:text-amber-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-left"><span class="text-base">🇵🇹</span><span class="text-amber-400 font-bold">+351</span></button>
+                      </div>
+                    </div>
+
+                    <!-- Input para el número telefónico con espacio amplio y legible -->
+                    <input type="tel" id="vendedor_telefono_pieza" name="vendedor_telefono" maxlength="19"
+                      oninput="sanitizePhoneInput(this)"
+                      placeholder="Ej: 412 0000000" required
+                      class="flex-1 min-w-0 bg-slate-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-300 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors font-medium">
                   </div>
                 </div>
 
                 <div>
-                  <label for="vendedor_correo_pieza" class="block text-xs font-medium text-slate-200 mb-1.5">Correo
+                  <label for="vendedor_correo_pieza" class="block text-xs font-bold text-slate-100 mb-1.5">Correo
                     Electrónico</label>
                   <div class="relative">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -865,9 +1014,9 @@
                       <path stroke-linecap="round" stroke-linejoin="round"
                         d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
                     </svg>
-                    <input type="email" id="vendedor_correo_pieza" name="vendedor_correo"
+                    <input type="email" id="vendedor_correo_pieza" name="vendedor_correo" maxlength="100"
                       placeholder="correo@ejemplo.com" required
-                      class="w-full bg-slate-900/60 border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
+                      class="w-full bg-slate-800 border border-slate-600 rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400 backdrop-blur-sm transition-colors">
                   </div>
                 </div>
               </div>
@@ -886,11 +1035,11 @@
                 </svg>
                 Fotografías de la Pieza o Repuesto
               </h2>
-              <span class="text-[11px] text-slate-300">Mínimo 1 y Máximo 4 imágenes</span>
+              <span class="text-[11px] text-slate-200 font-bold">Mínimo 1 y Máximo 4 imágenes</span>
             </div>
 
             <div
-              class="border border-dashed border-slate-600 hover:border-amber-400 rounded-2xl p-6 bg-slate-900/50 backdrop-blur-sm text-center flex flex-col items-center justify-center transition-colors min-h-[160px]">
+              class="border border-dashed border-slate-500 hover:border-amber-400 rounded-2xl p-6 bg-slate-800/80 backdrop-blur-sm text-center flex flex-col items-center justify-center transition-colors min-h-[160px]">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="currentColor" class="w-7 h-7 text-amber-400 mb-2">
                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -899,21 +1048,21 @@
                   d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
               </svg>
               <h3 class="text-xs font-bold text-white mb-0.5">Fotos del Repuesto / Componente</h3>
-              <p class="text-[10px] text-slate-300 mb-4">Formatos JPG, PNG, WEBP (Max 5MB cada una)</p>
+              <p class="text-[10px] text-slate-200 mb-4 font-medium">Formatos JPG, PNG, WEBP (Max 5MB cada una)</p>
 
               <div class="flex flex-col sm:flex-row items-center gap-3">
                 <label
                   class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl cursor-pointer transition-all hover:scale-105 shadow-md inline-block">
                   Elegir archivos
-                  <input type="file" id="fotos-pieza-input" name="fotos" multiple accept="image/*" class="hidden"
+                  <input type="file" id="fotos-pieza-input" name="fotos" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden"
                     onchange="handlePiezaFiles(this)">
                 </label>
 
                 <div class="flex items-center gap-2">
-                  <span id="pieza-fotos-count" class="text-xs text-slate-300 font-medium">Ningún archivo
+                  <span id="pieza-fotos-count" class="text-xs text-slate-200 font-semibold">Ningún archivo
                     seleccionado</span>
                   <span id="pieza-fotos-badge"
-                    class="hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">0
+                    class="hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">0
                     / 4</span>
                 </div>
               </div>
@@ -924,8 +1073,8 @@
 
           <!-- Botón de Envío -->
           <div class="pt-4 text-center flex justify-center">
-            <button type="submit"
-              class="px-10 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-xl transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer">
+            <button type="submit" id="btn-submit-pieza"
+              class="px-10 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-xl transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
               <span>Enviar solicitud de publicación</span>
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="currentColor" class="w-4 h-4 text-slate-950">
@@ -948,18 +1097,18 @@
 
         <!-- Panel Lateral Plegado a la Derecha -->
         <aside id="detail-drawer"
-          class="fixed top-0 right-0 bottom-0 h-screen w-full sm:w-[380px] md:w-[30%] lg:w-[28%] min-w-[320px] max-w-lg bg-[#0b1120] border-l border-slate-800 shadow-2xl flex flex-col pointer-events-auto transform translate-x-full transition-transform duration-300 ease-in-out z-10">
+          class="fixed top-0 right-0 bottom-0 h-screen w-full sm:w-[380px] md:w-[30%] lg:w-[28%] min-w-[320px] max-w-lg bg-slate-900 border-l border-slate-700 shadow-2xl flex flex-col pointer-events-auto transform translate-x-full transition-transform duration-300 ease-in-out z-10">
 
           <!-- Encabezado Fijo del Drawer -->
           <div
-            class="px-5 py-4 border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-md flex items-center justify-between flex-shrink-0">
+            class="px-5 py-4 border-b border-slate-700 bg-slate-850 backdrop-blur-md flex items-center justify-between flex-shrink-0">
             <div class="flex items-center gap-2 truncate pr-2">
               <span id="drawer-category-badge"
-                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/40 flex-shrink-0"></span>
+                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 flex-shrink-0"></span>
               <h3 id="drawer-title" class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate"></h3>
             </div>
             <button type="button" onclick="closeDetailDrawer()"
-              class="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer flex-shrink-0"
+              class="p-1.5 text-slate-300 hover:text-white hover:bg-slate-750 rounded-xl transition-colors cursor-pointer flex-shrink-0"
               aria-label="Cerrar panel">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                 stroke="currentColor" class="w-5 h-5">
@@ -969,16 +1118,16 @@
           </div>
 
           <!-- Contenido del Drawer con Scroll Fluido -->
-          <div class="flex-1 overflow-y-auto p-5 space-y-5 text-slate-200 scrollbar-thin">
+          <div class="flex-1 overflow-y-auto p-5 space-y-5 text-slate-100 scrollbar-thin">
 
             <!-- Sección de Galería Fotográfica (Oculta si la pieza no tiene imágenes) -->
             <div id="drawer-gallery-section" class="space-y-2.5">
               <div
-                class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800 aspect-video flex items-center justify-center shadow-inner">
+                class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-700 aspect-video flex items-center justify-center shadow-inner">
                 <img id="drawer-main-img" src="" alt="Vista previa del artículo"
                   class="w-full h-full object-cover transition-all duration-300">
                 <span id="drawer-img-tag"
-                  class="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-slate-950/85 text-amber-400 text-[10px] font-bold rounded-lg backdrop-blur-md border border-slate-800"></span>
+                  class="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-slate-900/90 text-amber-300 text-[10px] font-bold rounded-lg backdrop-blur-md border border-slate-700"></span>
               </div>
 
               <!-- Pestañas de Galería (Exterior / Interior) -->
@@ -1004,23 +1153,23 @@
 
             <!-- Descripción Detallada -->
             <div id="drawer-desc-container" class="hidden">
-              <h4 class="text-xs uppercase tracking-wider font-extrabold text-slate-300 mb-1.5">Descripción</h4>
+              <h4 class="text-xs uppercase tracking-wider font-extrabold text-slate-200 mb-1.5">Descripción</h4>
               <p id="drawer-desc-text"
-                class="text-xs text-slate-300/90 leading-relaxed bg-slate-900/60 p-3 rounded-xl border border-slate-800/80 whitespace-pre-line">
+                class="text-xs text-slate-100 font-medium leading-relaxed bg-slate-800 p-3 rounded-xl border border-slate-700 whitespace-pre-line">
               </p>
             </div>
 
             <!-- Reporte de Daños: DATO CONFIDENCIAL - no disponible en vista pública -->
 
             <!-- Aviso Institucional de Privacidad de Log Books -->
-            <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3 flex items-start gap-2.5">
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 flex items-start gap-2.5">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="currentColor" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0">
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
               </svg>
-              <div class="text-[11px] text-slate-400 leading-relaxed">
-                <strong class="text-slate-200 block mb-0.5">Privacidad Técnica Certificada</strong>
+              <div class="text-[11px] text-slate-200 leading-relaxed font-medium">
+                <strong class="text-white block mb-0.5 font-bold">Privacidad Técnica Certificada</strong>
                 Los libros de mantenimiento (Log Books) y bitácoras son confidenciales y se presentan en fase de
                 pre-compra o inspección física.
               </div>
@@ -1030,14 +1179,14 @@
 
           <!-- Pie Fijo del Drawer -->
           <div
-            class="px-5 py-4 border-t border-slate-800/80 bg-slate-900/80 backdrop-blur-md flex items-center justify-between gap-3 flex-shrink-0">
+            class="px-5 py-4 border-t border-slate-700 bg-slate-850 backdrop-blur-md flex items-center justify-between gap-3 flex-shrink-0">
             <div>
-              <span class="text-[9px] uppercase tracking-widest text-slate-400 font-medium block">Precio</span>
-              <span id="drawer-price" class="text-base sm:text-lg font-extrabold text-amber-400"></span>
+              <span class="text-[9px] uppercase tracking-widest text-slate-200 font-bold block">Precio</span>
+              <span id="drawer-price" class="text-base sm:text-lg font-black text-amber-300"></span>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" onclick="closeDetailDrawer()"
-                class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors cursor-pointer">
+                class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-100 hover:text-white bg-slate-750 hover:bg-slate-700 border border-slate-600 transition-colors cursor-pointer">
                 Cerrar
               </button>
               <a id="drawer-whatsapp-btn" href="#" target="_blank"
@@ -1111,16 +1260,253 @@
         }
       }
 
-      // 2. Al enviar cualquier formulario, hacer scroll suave al inicio
-      document.getElementById('form-vender-aeronave')?.addEventListener('submit', function () {
+      // 2. Funciones para control del desplegable de países y prefijo telefónico
+      function toggleMenuPais(tipo) {
+        const menu = document.getElementById(`menu-pais-${tipo}`);
+        const otherTipo = tipo === 'aeronave' ? 'pieza' : 'aeronave';
+        document.getElementById(`menu-pais-${otherTipo}`)?.classList.add('hidden');
+        if (menu) {
+          menu.classList.toggle('hidden');
+        }
+      }
+
+      function seleccionarPais(tipo, codigo, bandera) {
+        const hiddenInput = document.getElementById(`pais_codigo_${tipo}`);
+        const flagEl = document.getElementById(`flag-${tipo}`);
+        const codeEl = document.getElementById(`code-${tipo}`);
+        const menu = document.getElementById(`menu-pais-${tipo}`);
+        const telInput = document.getElementById(`vendedor_telefono_${tipo}`);
+
+        if (hiddenInput) hiddenInput.value = codigo;
+        if (flagEl) flagEl.textContent = bandera;
+        if (codeEl) codeEl.textContent = codigo;
+        if (menu) menu.classList.add('hidden');
+
+        if (telInput) {
+          let val = telInput.value.trim();
+          if (val.startsWith('+')) {
+            telInput.value = val.replace(/^\+\d+\s*/, '');
+          }
+          telInput.focus();
+        }
+      }
+
+      // Cerrar menús de país al hacer clic fuera
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#dropdown-wrapper-aeronave')) {
+          document.getElementById('menu-pais-aeronave')?.classList.add('hidden');
+        }
+        if (!e.target.closest('#dropdown-wrapper-pieza')) {
+          document.getElementById('menu-pais-pieza')?.classList.add('hidden');
+        }
+      });
+
+      // Funciones de formateo de montos en tiempo real con separador de miles
+      function formatPriceInput(input, previewId) {
+        let val = input.value.replace(/[^0-9.]/g, '');
+        const parts = val.split('.');
+        if (parts.length > 2) val = parts[0] + '.' + parts.slice(1).join('');
+        if (parts.length === 2 && parts[1].length > 2) val = parts[0] + '.' + parts[1].slice(0, 2);
+        if (val.length > 12) val = val.slice(0, 12);
+        if (input.value !== val && !input.value.includes(',')) input.value = val;
+        const num = parseFloat(val);
+        const previewEl = document.getElementById(previewId);
+        if (previewEl) {
+          if (!isNaN(num) && num > 0) {
+            previewEl.textContent = `Visual: $${num.toLocaleString('en-US', { minimumFractionDigits: parts.length > 1 ? Math.min(parts[1].length, 2) : 0, maximumFractionDigits: 2 })} USD`;
+          } else {
+            previewEl.textContent = '';
+          }
+        }
+      }
+
+      function formatPriceOnBlur(input, previewId) {
+        let val = input.value.replace(/[^0-9.]/g, '');
+        if (!val) return;
+        const num = parseFloat(val);
+        if (!isNaN(num)) {
+          input.value = num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+          const previewEl = document.getElementById(previewId);
+          if (previewEl) {
+            previewEl.textContent = `Monto confirmado: $${num.toLocaleString('en-US')} USD`;
+          }
+        }
+      }
+
+      function unformatPriceOnFocus(input) {
+        let raw = input.value.replace(/,/g, '').trim();
+        if (raw) input.value = raw;
+      }
+
+      const ALLOWED_IMG_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+      const MAX_IMG_BYTES = 5 * 1024 * 1024;
+
+      function blockInvalidNumericKeys(e, allowDecimal) {
+        const controlKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+        if (controlKeys.includes(e.key) || e.ctrlKey || e.metaKey) return;
+        if (['e', 'E', '+', '-'].includes(e.key)) {
+          e.preventDefault();
+          return;
+        }
+        if (e.key === '.' && (!allowDecimal || e.target.value.includes('.'))) {
+          e.preventDefault();
+          return;
+        }
+        if (!/^\d$/.test(e.key) && e.key !== '.') {
+          e.preventDefault();
+        }
+      }
+
+      function sanitizeNumericInput(input, allowDecimal, maxLen) {
+        let val = input.value.replace(allowDecimal ? /[^0-9.]/g : /[^0-9]/g, '');
+        if (allowDecimal) {
+          const parts = val.split('.');
+          if (parts.length > 2) val = parts[0] + '.' + parts.slice(1).join('');
+        }
+        if (maxLen && val.length > maxLen) val = val.slice(0, maxLen);
+        input.value = val;
+      }
+
+      function sanitizePhoneInput(input) {
+        let cleaned = input.value.replace(/[^0-9\s]/g, '');
+        let digits = 0;
+        let out = '';
+        for (const ch of cleaned) {
+          if (/\d/.test(ch)) {
+            if (digits >= 15) break;
+            digits++;
+          }
+          out += ch;
+        }
+        input.value = out;
+      }
+
+      function validateImageSelection(files, maxTotal) {
+        if (files.length > maxTotal) {
+          alert(`Máximo ${maxTotal} imágenes permitidas.`);
+          return false;
+        }
+        for (const f of files) {
+          if (!ALLOWED_IMG_TYPES.includes(f.type)) {
+            alert(`Formato no permitido (${f.name}). Solo JPG, PNG o WEBP.`);
+            return false;
+          }
+          if (f.size > MAX_IMG_BYTES) {
+            alert(`La imagen ${f.name} supera el límite de 5 MB.`);
+            return false;
+          }
+        }
+        return true;
+      }
+
+      // Al enviar cualquier formulario, validar estrictamente, bloquear doble envío y sincronizar prefijo
+      document.getElementById('form-vender-aeronave')?.addEventListener('submit', function (e) {
+        const btn = document.getElementById('btn-submit-aeronave');
+        if (btn && btn.disabled) {
+          e.preventDefault();
+          return;
+        }
+
+        const intFiles = Array.from(document.getElementById('fotos_interior_input')?.files || []);
+        const extFiles = Array.from(document.getElementById('fotos_exterior_input')?.files || []);
+        const totalImgs = intFiles.length + extFiles.length;
+        if (totalImgs < 2 || totalImgs > 10) {
+          e.preventDefault();
+          alert('Debe adjuntar entre 2 y 10 fotografías de la aeronave (JPG, PNG o WEBP, máx 5 MB c/u).');
+          return;
+        }
+        if (!validateImageSelection([...intFiles, ...extFiles], 10)) {
+          e.preventDefault();
+          return;
+        }
+
+        const precioAeronave = document.getElementById('precio_interno_aeronave');
+        const rawPrecio = precioAeronave ? precioAeronave.value.replace(/,/g, '').trim() : '';
+        if (!rawPrecio || isNaN(Number(rawPrecio)) || Number(rawPrecio) <= 0) {
+          e.preventDefault();
+          alert('Ingrese un Precio Interno válido mayor a 0.');
+          precioAeronave?.focus();
+          return;
+        }
+
+        const input = document.getElementById('vendedor_telefono_aeronave');
+        const select = document.getElementById('pais_codigo_aeronave');
+        if (input && select) {
+          const digits = input.value.replace(/\D/g, '');
+          if (digits.length < 7) {
+            e.preventDefault();
+            alert('Ingrese un número telefónico válido (mínimo 7 dígitos).');
+            input.focus();
+            return;
+          }
+          let val = input.value.trim();
+          if (val && !val.startsWith('+')) {
+            input.value = `${select.value} ${val}`;
+          }
+        }
+        if (precioAeronave) precioAeronave.value = rawPrecio;
+
+        if (btn) {
+          btn.disabled = true;
+          const span = btn.querySelector('span');
+          if (span) span.textContent = 'Enviando solicitud...';
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      document.getElementById('form-vender-pieza')?.addEventListener('submit', function () {
+      document.getElementById('form-vender-pieza')?.addEventListener('submit', function (e) {
+        const btn = document.getElementById('btn-submit-pieza');
+        if (btn && btn.disabled) {
+          e.preventDefault();
+          return;
+        }
+
+        const piezaFiles = Array.from(document.getElementById('fotos-pieza-input')?.files || []);
+        if (piezaFiles.length < 1 || piezaFiles.length > 4) {
+          e.preventDefault();
+          alert('Debe adjuntar entre 1 y 4 fotografías del repuesto (JPG, PNG o WEBP, máx 5 MB c/u).');
+          return;
+        }
+        if (!validateImageSelection(piezaFiles, 4)) {
+          e.preventDefault();
+          return;
+        }
+
+        const precioPieza = document.getElementById('precio');
+        const rawPrecio = precioPieza ? precioPieza.value.replace(/,/g, '').trim() : '';
+        if (!rawPrecio || isNaN(Number(rawPrecio)) || Number(rawPrecio) <= 0) {
+          e.preventDefault();
+          alert('Ingrese un Precio Interno válido mayor a 0.');
+          precioPieza?.focus();
+          return;
+        }
+
+        const input = document.getElementById('vendedor_telefono_pieza');
+        const select = document.getElementById('pais_codigo_pieza');
+        if (input && select) {
+          const digits = input.value.replace(/\D/g, '');
+          if (digits.length < 7) {
+            e.preventDefault();
+            alert('Ingrese un número telefónico válido (mínimo 7 dígitos).');
+            input.focus();
+            return;
+          }
+          let val = input.value.trim();
+          if (val && !val.startsWith('+')) {
+            input.value = `${select.value} ${val}`;
+          }
+        }
+        if (precioPieza) precioPieza.value = rawPrecio;
+
+        if (btn) {
+          btn.disabled = true;
+          const span = btn.querySelector('span');
+          if (span) span.textContent = 'Enviando solicitud...';
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // 3. Comprobar parámetro ?success=1 al cargar y volver arriba
+      // 3. Comprobar parámetro ?success=1 o ?error= al cargar y volver arriba
       window.addEventListener('DOMContentLoaded', () => {
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('success') === '1') {
@@ -1130,6 +1516,15 @@
           }
           document.getElementById('form-section')?.classList.add('hidden');
           document.getElementById('form-section-pieza')?.classList.add('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } else if (urlParams.get('error')) {
+          const errToast = document.getElementById('error-toast');
+          const errMsg = document.getElementById('error-toast-msg');
+          if (errToast && errMsg) {
+            errMsg.textContent = urlParams.get('error');
+            errToast.classList.remove('hidden');
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
           window.history.replaceState({}, document.title, window.location.pathname);
         }
@@ -1206,7 +1601,20 @@
         }
       }
 
-      // 6. Actualizar contador simple de archivos para aeronave
+      // 6. Validar y actualizar contador de archivos para aeronave (2..10 total, JPG/PNG/WEBP, <=5MB)
+      function validateAircraftFiles(input, targetId) {
+        const intFiles = Array.from(document.getElementById('fotos_interior_input')?.files || []);
+        const extFiles = Array.from(document.getElementById('fotos_exterior_input')?.files || []);
+        const files = Array.from(input.files || []);
+        if (!validateImageSelection(files, 10) || (intFiles.length + extFiles.length) > 10) {
+          if ((intFiles.length + extFiles.length) > 10) {
+            alert('El total combinado de imágenes (interior + exterior) no puede superar 10.');
+          }
+          input.value = '';
+        }
+        updateFileCount(input, targetId);
+      }
+
       function updateFileCount(input, targetId) {
         const countSpan = document.getElementById(targetId);
         if (input.files && input.files.length > 0) {
@@ -1222,7 +1630,7 @@
         }
       }
 
-      // 7. Contador visual en tiempo real de imágenes en formulario de piezas
+      // 7. Contador visual en tiempo real y validación de imágenes en formulario de piezas (1..4, JPG/PNG/WEBP, <=5MB)
       function handlePiezaFiles(input) {
         const countSpan = document.getElementById('pieza-fotos-count');
         const badgeSpan = document.getElementById('pieza-fotos-badge');
@@ -1231,6 +1639,15 @@
 
         if (input.files && input.files.length > 0) {
           const files = Array.from(input.files);
+          if (!validateImageSelection(files, 4)) {
+            input.value = '';
+            countSpan.textContent = 'Ningún archivo seleccionado';
+            countSpan.classList.remove('text-amber-400', 'font-bold');
+            countSpan.classList.add('text-slate-400');
+            badgeSpan.classList.add('hidden');
+            previewContainer.classList.add('hidden');
+            return;
+          }
           const count = files.length;
 
           countSpan.textContent = count === 1 ? '1 imagen seleccionada' : `${count} imágenes seleccionadas`;
@@ -1373,15 +1790,15 @@
         const addSpec = (label, val, icon = '', isHighlight = false) => {
           const el = document.createElement('div');
           if (isHighlight) {
-            el.className = 'col-span-2 bg-gradient-to-r from-amber-500/20 via-slate-900 to-slate-900/90 border-2 border-amber-400/80 rounded-xl p-3 flex flex-col justify-center shadow-lg';
+            el.className = 'col-span-2 bg-gradient-to-r from-amber-500/25 via-slate-800 to-slate-850 border-2 border-amber-400 rounded-xl p-3 flex flex-col justify-center shadow-lg';
             el.innerHTML = `
-              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-extrabold flex items-center gap-1.5">${icon} ${label}</span>
+              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-black flex items-center gap-1.5">${icon} ${label}</span>
               <span class="text-sm font-black text-amber-300 mt-1 truncate">${val || 'N/A'}</span>
             `;
           } else {
-            el.className = 'bg-slate-900/90 border border-slate-700/80 rounded-xl p-2.5 flex flex-col justify-center shadow-sm';
+            el.className = 'bg-slate-800 border border-slate-650 rounded-xl p-2.5 flex flex-col justify-center shadow-sm';
             el.innerHTML = `
-              <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1">${icon} ${label}</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-200 font-bold flex items-center gap-1">${icon} ${label}</span>
               <span class="text-xs font-bold text-white mt-0.5 truncate">${val || 'N/A'}</span>
             `;
           }

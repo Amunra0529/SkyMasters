@@ -139,12 +139,12 @@
     }
 
     #inventoryForm::-webkit-scrollbar-track {
-      background: #040812;
+      background: #1e293b;
       border-radius: 99px;
     }
 
     #inventoryForm::-webkit-scrollbar-thumb {
-      background: #f59e0b55;
+      background: #f59e0b77;
       border-radius: 99px;
     }
 
@@ -154,7 +154,7 @@
 
     #inventoryForm {
       scrollbar-width: thin;
-      scrollbar-color: #f59e0b55 #040812;
+      scrollbar-color: #f59e0b77 #1e293b;
     }
   </style>
 </head>
@@ -169,12 +169,12 @@
 
       <!-- Encabezado de la Sección -->
       <div
-        class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-700/80 mb-6">
+        class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-700 mb-6">
         <div>
-          <span class="text-xs text-amber-400 font-bold uppercase tracking-widest block">Panel de Control
+          <span class="text-xs text-amber-400 font-extrabold uppercase tracking-widest block">Panel de Control
             Ejecutivo</span>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Gestión de Solicitudes de Venta</h1>
-          <p class="text-slate-300 text-xs sm:text-sm mt-1">Administra y publica las aeronaves y piezas subidas por los
+          <p class="text-slate-100 text-xs sm:text-sm mt-1 font-medium">Administra y publica las aeronaves y piezas subidas por los
             clientes para venta pública.</p>
         </div>
 
@@ -182,7 +182,7 @@
         <div class="flex items-center gap-3 self-start md:self-auto">
           <!-- Botón Secundario: Exportar Inventario -->
           <button onclick="exportInventory()"
-            class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-semibold border border-slate-700 px-4 py-2.5 rounded-xl text-sm transition-all active:scale-95 shadow-md">
+            class="inline-flex items-center justify-center gap-2 bg-slate-750 hover:bg-slate-700 text-slate-100 hover:text-white font-bold border border-slate-600 px-4 py-2.5 rounded-xl text-sm transition-all active:scale-95 shadow-md">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z">
@@ -196,7 +196,7 @@
 
           <!-- Botón Principal: Nueva Publicación -->
           <button onclick="openModal('create')"
-            class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg hover:shadow-amber-500/20 active:scale-95">
+            class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg hover:shadow-amber-500/20 active:scale-95">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
             </svg>
@@ -208,12 +208,12 @@
       <!-- Tarjetas de Métricas Rápidas con fondo y textos claros -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
         <div
-          class="bg-slate-800/90 border border-slate-700 p-4 rounded-xl flex items-center justify-between shadow-lg backdrop-blur-sm hover:border-slate-600 transition-all">
+          class="bg-slate-800 border border-slate-600 p-4 rounded-xl flex items-center justify-between shadow-lg backdrop-blur-sm hover:border-slate-500 transition-all">
           <div>
-            <p class="text-slate-300 text-xs font-bold uppercase tracking-wider">Solicitudes Aeronaves</p>
+            <p class="text-slate-100 text-xs font-extrabold uppercase tracking-wider">Solicitudes Aeronaves</p>
             <p class="text-2xl font-black text-white mt-1" id="stat-aircraft-count">0</p>
           </div>
-          <div class="bg-amber-500/15 text-amber-400 p-3 rounded-lg border border-amber-500/30">
+          <div class="bg-amber-500/20 text-amber-300 p-3 rounded-lg border border-amber-500/40">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                 d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -222,12 +222,12 @@
         </div>
 
         <div
-          class="bg-slate-800/90 border border-slate-700 p-4 rounded-xl flex items-center justify-between shadow-lg backdrop-blur-sm hover:border-slate-600 transition-all">
+          class="bg-slate-800 border border-slate-600 p-4 rounded-xl flex items-center justify-between shadow-lg backdrop-blur-sm hover:border-slate-500 transition-all">
           <div>
-            <p class="text-slate-300 text-xs font-bold uppercase tracking-wider">Solicitudes Piezas & Repuestos</p>
+            <p class="text-slate-100 text-xs font-extrabold uppercase tracking-wider">Solicitudes Piezas & Repuestos</p>
             <p class="text-2xl font-black text-white mt-1" id="stat-parts-count">0</p>
           </div>
-          <div class="bg-amber-500/15 text-amber-400 p-3 rounded-lg border border-amber-500/30">
+          <div class="bg-amber-500/20 text-amber-300 p-3 rounded-lg border border-amber-500/40">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                 d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -236,12 +236,12 @@
         </div>
 
         <div
-          class="bg-slate-800/90 border border-slate-700 p-4 rounded-xl flex items-center justify-between shadow-lg backdrop-blur-sm hover:border-slate-600 transition-all">
+          class="bg-slate-800 border border-slate-600 p-4 rounded-xl flex items-center justify-between shadow-lg backdrop-blur-sm hover:border-slate-500 transition-all">
           <div>
-            <p class="text-slate-300 text-xs font-bold uppercase tracking-wider">Publicadas En Venta</p>
+            <p class="text-slate-100 text-xs font-extrabold uppercase tracking-wider">Publicadas En Venta</p>
             <p class="text-2xl font-black text-emerald-400 mt-1" id="stat-active-count">0</p>
           </div>
-          <div class="bg-emerald-500/15 text-emerald-400 p-3 rounded-lg border border-emerald-500/30">
+          <div class="bg-emerald-500/20 text-emerald-300 p-3 rounded-lg border border-emerald-500/40">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                 d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -250,12 +250,12 @@
         </div>
 
         <div
-          class="bg-slate-800/90 border border-slate-700 p-4 rounded-xl flex items-center justify-between shadow-lg backdrop-blur-sm hover:border-slate-600 transition-all">
+          class="bg-slate-800 border border-slate-600 p-4 rounded-xl flex items-center justify-between shadow-lg backdrop-blur-sm hover:border-slate-500 transition-all">
           <div>
-            <p class="text-slate-300 text-xs font-bold uppercase tracking-wider">Total Registros</p>
-            <p class="text-2xl font-black text-amber-400 mt-1" id="stat-total-count">0</p>
+            <p class="text-slate-100 text-xs font-extrabold uppercase tracking-wider">Total Registros</p>
+            <p class="text-2xl font-black text-amber-300 mt-1" id="stat-total-count">0</p>
           </div>
-          <div class="bg-amber-500/15 text-amber-400 p-3 rounded-lg border border-amber-500/30">
+          <div class="bg-amber-500/20 text-amber-300 p-3 rounded-lg border border-amber-500/40">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                 d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
@@ -267,13 +267,13 @@
       <!-- Barra de Filtros, Búsqueda y Pestañas -->
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
         <!-- Tabs de Categoría -->
-        <div class="flex bg-slate-950/70 p-1.5 rounded-xl border border-slate-700 w-full sm:w-auto shadow-inner">
+        <div class="flex bg-slate-800 p-1.5 rounded-xl border border-slate-600 w-full sm:w-auto shadow-inner">
           <button onclick="switchTab('all')" id="tab-all"
-            class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition-all bg-amber-500 text-slate-950 shadow-md">
+            class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-black transition-all bg-amber-400 text-slate-950 shadow-md cursor-default">
             Todos
           </button>
           <button onclick="switchTab('aircraft')" id="tab-aircraft"
-            class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center justify-center gap-1.5">
+            class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-slate-100 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -281,7 +281,7 @@
             Aeronaves
           </button>
           <button onclick="switchTab('part')" id="tab-part"
-            class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center justify-center gap-1.5">
+            class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-slate-100 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -295,8 +295,8 @@
 
           <!-- Botón exclusivo para exportar piezas (Inicia oculto con class="hidden") -->
           <button id="btnExportParts" onclick="exportPartsCatalogPDF()"
-            class="hidden inline-flex items-center justify-center gap-2 bg-sky-600/20 hover:bg-sky-600 text-sky-300 hover:text-white font-semibold border border-sky-500/40 px-3.5 py-2.5 rounded-xl text-xs transition-all shadow-sm cursor-pointer">
-            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            class="hidden inline-flex items-center justify-center gap-2 bg-sky-700/30 hover:bg-sky-600 text-sky-200 hover:text-white font-bold border border-sky-400/50 px-3.5 py-2.5 rounded-xl text-xs transition-all shadow-sm cursor-pointer">
+            <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
               </path>
@@ -307,8 +307,8 @@
           <div class="relative w-full sm:w-80">
             <input type="text" id="searchInput" onkeyup="filterInventory()"
               placeholder="Buscar por código, modelo, cliente..."
-              class="w-full bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-400 rounded-xl px-3.5 py-2.5 pl-9 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/30 transition-colors shadow-sm">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor"
+              class="w-full bg-slate-800 border border-slate-500 text-xs text-white placeholder-slate-300 rounded-xl px-3.5 py-2.5 pl-9 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/30 transition-colors shadow-sm font-medium">
+            <svg class="w-4 h-4 text-slate-300 absolute left-3 top-3" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -316,7 +316,7 @@
           </div>
 
           <select id="statusFilter" onchange="filterInventory()"
-            class="bg-slate-800 border border-slate-700 text-xs text-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-amber-400 font-semibold cursor-pointer shadow-sm">
+            class="bg-slate-800 border border-slate-500 text-xs text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-amber-400 font-bold cursor-pointer shadow-sm">
             <option value="all">Todos los Estados</option>
             <option value="En Espera">En Espera</option>
             <option value="En Venta">En Venta</option>
@@ -326,12 +326,12 @@
       </div>
 
       <!-- Tabla de Registros con Contraste Mejorado -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-sm">
+      <div class="bg-slate-800 border border-slate-600 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-sm">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr
-                class="bg-slate-900/95 text-slate-200 border-b border-slate-700 uppercase text-[10px] tracking-wider font-bold">
+                class="bg-slate-850 text-white border-b border-slate-600 uppercase text-[10px] tracking-wider font-extrabold">
                 <th class="py-3 px-3">Código / Registro</th>
                 <th class="py-3 px-3">Especificaciones & Contacto</th>
                 <th class="py-3 px-3 text-center">Archivos Adjuntos</th>
@@ -342,7 +342,7 @@
                 <th class="py-3 px-3 text-center">Acciones</th>
               </tr>
             </thead>
-            <tbody id="inventoryTableBody" class="divide-y divide-slate-700/60 text-xs text-slate-200">
+            <tbody id="inventoryTableBody" class="divide-y divide-slate-600/70 text-xs text-slate-100">
 
               <% if (typeof inventory !=='undefined' && inventory.length> 0) { %>
                 <% inventory.forEach(item=> { %>
@@ -353,7 +353,7 @@
                         <% const canPublish=Boolean(item.precio_publico !==null && item.precio_publico !==undefined &&
                           item.precio_publico !=='' && Number(item.precio_publico)> 0); %>
                           <tr id="row-<%= itemUid %>"
-                            class="inventory-row hover:bg-slate-700/40 transition-colors border-b border-slate-700/50"
+                            class="inventory-row hover:bg-slate-700/60 transition-colors border-b border-slate-600/70"
                             data-uid="<%= itemUid %>" data-type="<%= item.tipo || item.item_type %>"
                             data-status="<%= item.estado %>" data-id="<%= item.id %>">
                             <td class="py-3 px-3 min-w-[170px]">
@@ -362,24 +362,24 @@
                                   <img src="<%= item.imagen_url %>" onclick="openGalleryModal('<%= itemUid %>')"
                                     title="Haz clic para abrir la galería"
                                     onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');"
-                                    class="w-12 h-10 object-cover rounded-lg border border-slate-600 cursor-pointer hover:border-amber-400 hover:scale-105 transition-all shadow-md flex-shrink-0">
+                                    class="w-12 h-10 object-cover rounded-lg border border-slate-500 cursor-pointer hover:border-amber-400 hover:scale-105 transition-all shadow-md flex-shrink-0">
                                   <div
-                                    class="hidden w-12 h-10 rounded-lg border border-slate-700 bg-slate-900 flex flex-col items-center justify-center flex-shrink-0 text-slate-400">
+                                    class="hidden w-12 h-10 rounded-lg border border-slate-600 bg-slate-900 flex flex-col items-center justify-center flex-shrink-0 text-slate-300">
                                     <span class="text-[7px] font-extrabold uppercase">Sin foto</span>
                                   </div>
                                   <% } else if (isPart) { %>
                                     <!-- Pieza sin imágenes: icono estético de sin imagen sin cargar foto por defecto -->
                                     <div
-                                      class="w-12 h-10 rounded-lg border border-slate-700 bg-slate-900 flex flex-col items-center justify-center flex-shrink-0 text-slate-400 shadow-sm"
+                                      class="w-12 h-10 rounded-lg border border-slate-600 bg-slate-900 flex flex-col items-center justify-center flex-shrink-0 text-slate-300 shadow-sm"
                                       title="Pieza sin fotografías registradas">
-                                      <svg class="w-4 h-4 text-slate-400 mb-0.5" fill="none" stroke="currentColor"
+                                      <svg class="w-4 h-4 text-slate-300 mb-0.5" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"
                                           d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                                         <line x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="1.6" />
                                       </svg>
                                       <span
-                                        class="text-[7px] font-extrabold text-slate-400 uppercase tracking-tighter">Sin
+                                        class="text-[7px] font-extrabold text-slate-300 uppercase tracking-tighter">Sin
                                         foto</span>
                                     </div>
                                     <% } else { %>
@@ -387,49 +387,49 @@
                                         onclick="openGalleryModal('<%= itemUid %>')"
                                         title="Haz clic para abrir la galería"
                                         onerror="this.onerror=null; this.src='/img/card_sales.jpg';"
-                                        class="w-12 h-10 object-cover rounded-lg border border-slate-600 cursor-pointer hover:border-amber-400 hover:scale-105 transition-all shadow-md flex-shrink-0">
+                                        class="w-12 h-10 object-cover rounded-lg border border-slate-500 cursor-pointer hover:border-amber-400 hover:scale-105 transition-all shadow-md flex-shrink-0">
                                       <% } %>
                                         <div class="min-w-0">
                                           <span
-                                            class="inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold mb-0.5 break-words max-w-[140px]"
+                                            class="inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black mb-0.5 break-words max-w-[140px]"
                                             title="<%= item.part_number || item.codigo_publico %>">
                                             <%= isPart ? (item.part_number || item.codigo_publico || ''
                                               ).replace(/^SKY-(PAR|AIR)-/i, '' ) : (item.codigo_publico || ''
                                               ).replace(/^SKY-(PAR|AIR)-/i, '' ) %>
                                           </span>
-                                          <p class="font-bold text-white text-xs item-title break-words max-w-[140px]">
+                                          <p class="font-extrabold text-white text-xs item-title break-words max-w-[140px]">
                                             <%= item.modelo %>
                                           </p>
-                                          <p class="text-[11px] text-slate-300 font-medium truncate max-w-[140px]">
+                                          <p class="text-[11px] text-slate-200 font-bold truncate max-w-[140px]">
                                             <%= item.solicitante %>
                                           </p>
                                         </div>
                               </div>
                             </td>
-                            <td class="py-3 px-3 text-[11px] text-slate-200">
+                            <td class="py-3 px-3 text-[11px] text-slate-100">
                               <% if (!isPart) { %>
                                 <p class="font-bold text-white">Año <%= item.anio || 'N/A' %> &bull; <%=
                                       item.horas_vuelo || 0 %> Horas Totales</p>
-                                <p class="text-slate-300"><span class="text-slate-400 font-medium">Locación:</span>
-                                  <%= item.ubicacion || 'Internacional' %>
+                                <p class="text-slate-100"><span class="text-slate-300 font-bold">Locación:</span>
+                                  <span class="text-white font-medium"><%= item.ubicacion || 'Internacional' %></span>
                                 </p>
-                                <p class="text-slate-300"><span class="text-slate-400 font-medium">Contacto:</span>
-                                  <%= item.contacto %>
+                                <p class="text-slate-100"><span class="text-slate-300 font-bold">Contacto:</span>
+                                  <span class="text-white font-medium"><%= item.contacto %></span>
                                 </p>
                                 <% } else { %>
                                   <% const _pn=(item.part_number || item.codigo_publico || ''
                                     ).replace(/^SKY-(PAR|AIR)-/i, '' ); %>
-                                    <p class="font-bold text-white"><span class="text-slate-400 font-medium">Part
-                                        Number:</span> <span class="font-mono text-amber-300 font-bold">
+                                    <p class="font-bold text-white"><span class="text-slate-300 font-bold">Part
+                                        Number:</span> <span class="font-mono text-amber-300 font-black">
                                         <%= _pn %>
                                       </span>
                                     </p>
-                                    <p class="text-slate-300 line-clamp-2 max-w-xs"><span
-                                        class="text-slate-400 font-medium">Desc:</span>
-                                      <%= item.descripcion || 'Pieza aeronáutica' %>
+                                    <p class="text-slate-100 line-clamp-2 max-w-xs"><span
+                                        class="text-slate-300 font-bold">Desc:</span>
+                                      <span class="text-slate-100 font-medium"><%= item.descripcion || 'Pieza aeronáutica' %></span>
                                     </p>
-                                    <p class="text-slate-300"><span class="text-slate-400 font-medium">Contacto:</span>
-                                      <%= item.contacto %>
+                                    <p class="text-slate-100"><span class="text-slate-300 font-bold">Contacto:</span>
+                                      <span class="text-white font-medium"><%= item.contacto %></span>
                                     </p>
                                     <% } %>
                             </td>
@@ -439,13 +439,13 @@
 
                                 <!-- Galería Fotos -->
                                 <button type="button" onclick="openGalleryModal('<%= itemUid %>')"
-                                  class="inline-flex items-center justify-center gap-1.5 w-full bg-slate-700/80 hover:bg-slate-700 text-slate-100 text-[10px] px-2.5 py-1 rounded-lg border border-slate-600 transition-all hover:border-amber-400 font-semibold <%= (!hasCustomImg && isPart) ? 'opacity-60' : '' %>">
+                                  class="inline-flex items-center justify-center gap-1.5 w-full bg-slate-750 hover:bg-slate-700 text-white text-[10px] px-2.5 py-1 rounded-lg border border-slate-500 transition-all hover:border-amber-400 font-bold <%= (!hasCustomImg && isPart) ? 'opacity-60' : '' %>">
                                   <svg class="w-3.5 h-3.5 text-amber-400 flex-shrink-0" fill="none"
                                     stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                   </svg>
-                                  <span class="font-bold">
+                                  <span class="font-extrabold">
                                     <%= item.has_custom_images ? (item.imagenes ? item.imagenes.length : 1) : 0 %> Fotos
                                   </span>
                                 </button>
@@ -455,7 +455,7 @@
                                   <div class="flex flex-col items-center gap-1 w-full">
                                     <% if (item.log_books_url) { %>
                                       <a href="<%= item.log_books_url %>" target="_blank" title="Ver Bitácoras PDF"
-                                        class="inline-flex items-center justify-center gap-1 w-full bg-red-500/15 hover:bg-red-500/25 text-red-300 text-[10px] px-2 py-0.5 rounded border border-red-500/40 transition-all font-semibold">
+                                        class="inline-flex items-center justify-center gap-1 w-full bg-red-900/40 hover:bg-red-800/50 text-red-200 text-[10px] px-2 py-0.5 rounded border border-red-500/50 transition-all font-bold">
                                         <svg class="w-2.5 h-2.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                           <path
                                             d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" />
@@ -466,7 +466,7 @@
                                         <% if (item.damage_history_url) { %>
                                           <a href="<%= item.damage_history_url %>" target="_blank"
                                             title="Ver Historial Daños PDF"
-                                            class="inline-flex items-center justify-center gap-1 w-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[10px] px-2 py-0.5 rounded border border-rose-500/40 transition-all font-semibold">
+                                            class="inline-flex items-center justify-center gap-1 w-full bg-rose-900/40 hover:bg-rose-800/50 text-rose-200 text-[10px] px-2 py-0.5 rounded border border-rose-500/50 transition-all font-bold">
                                             <svg class="w-2.5 h-2.5 flex-shrink-0" fill="currentColor"
                                               viewBox="0 0 20 20">
                                               <path
@@ -479,38 +479,40 @@
                                   <% } %>
                               </div>
                             </td>
-                            <td class="py-3 px-3 text-right font-bold text-slate-100 text-sm">
-                              $<%= Number(item.precio_interno || 0).toLocaleString('en-US') %>
+                            <td class="py-3 px-3 text-right font-black text-white text-sm whitespace-nowrap">
+                              $<%= Number(item.precio_interno || 0).toLocaleString('en-US') %> USD
                             </td>
                             <td class="py-3 px-3 text-center">
-                              <!-- Input para Asignar Precio Público sin spinners/flechas -->
-                              <div class="flex items-center justify-center gap-1 max-w-[130px] mx-auto">
-                                <span class="text-slate-400 font-bold">$</span>
-                                <input type="number" step="0.01" min="0" placeholder="0.00"
+                              <!-- Input para Asignar Precio Público con formateo de miles y soporte decimal -->
+                              <div class="flex items-center justify-center gap-1 max-w-[140px] mx-auto">
+                                <span class="text-amber-400 font-bold text-xs">$</span>
+                                <input type="text" inputmode="decimal" placeholder="0.00"
                                   id="precio-publico-<%= itemUid %>"
-                                  value="<%= item.precio_publico !== null && item.precio_publico !== undefined ? item.precio_publico : '' %>"
-                                  oninput="handlePrecioPublicoLiveChange('<%= itemUid %>', this.value)"
-                                  onchange="savePrecioPublico('<%= itemUid %>', this.value)"
-                                  class="w-24 bg-slate-900 border border-slate-600 text-xs font-bold text-amber-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-amber-400 text-right [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                  value="<%= item.precio_publico !== null && item.precio_publico !== undefined && item.precio_publico !== '' ? Number(item.precio_publico).toLocaleString('en-US') : '' %>"
+                                  onkeydown="blockAdminInvalidKeys(event, true)"
+                                  oninput="handleTablePriceInput('<%= itemUid %>', this)"
+                                  onblur="handleTablePriceBlur('<%= itemUid %>', this)"
+                                  onfocus="handleTablePriceFocus(this)"
+                                  class="w-28 bg-slate-900 border border-slate-500 text-xs font-black text-amber-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-amber-400 text-right shadow-sm">
                               </div>
                             </td>
-                            <td class="py-3 px-3 text-right font-bold" id="ganancia-<%= itemUid %>">
+                            <td class="py-3 px-3 text-right font-bold whitespace-nowrap" id="ganancia-<%= itemUid %>">
                               <% if (item.precio_publico !==null && item.precio_publico !==undefined &&
                                 item.precio_publico !=='' ) { %>
                                 <% const diff=Number(item.precio_publico) - Number(item.precio_interno || 0); %>
                                   <span
-                                    class="<%= diff >= 0 ? 'text-emerald-400 font-extrabold text-sm' : 'text-rose-400 font-extrabold text-sm' %>">$
-                                    <%= diff.toLocaleString('en-US') %>
+                                    class="<%= diff >= 0 ? 'text-emerald-400 font-black text-sm' : 'text-rose-400 font-black text-sm' %>">
+                                    <%= diff >= 0 ? '+' : '' %>$<%= diff.toLocaleString('en-US') %> USD
                                   </span>
                                   <% } else { %>
-                                    <span class="text-slate-400 text-[10px] italic">En espera de precio</span>
+                                    <span class="text-slate-300 text-[10px] font-semibold italic">En espera de precio</span>
                                     <% } %>
                             </td>
                             <td class="py-3 px-3 text-center">
                               <div class="flex flex-col items-center gap-1">
                                 <select onchange="updateRowStatus('<%= itemUid %>', this.value)"
                                   id="status-select-<%= itemUid %>"
-                                  class="bg-slate-900 border border-slate-600 text-slate-100 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-400 font-semibold cursor-pointer">
+                                  class="bg-slate-900 border border-slate-500 text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-400 font-bold cursor-pointer">
                                   <option value="En Espera" <%=item.estado==='En Espera' ? 'selected' : '' %>>En Espera
                                   </option>
                                   <option value="En Venta" <%=item.estado==='En Venta' ? 'selected' : '' %>>En Venta
@@ -522,19 +524,19 @@
                             </td>
                             <td class="py-3 px-3 text-center">
                               <div
-                                class="inline-flex items-center bg-slate-900 border border-slate-700 rounded-xl p-1 gap-1 shadow-inner">
+                                class="inline-flex items-center bg-slate-850 border border-slate-600 rounded-xl p-1 gap-1 shadow-inner">
                                 <!-- Botón Publicar Directo con Validación Estricta -->
                                 <% if (item.estado !=='En Venta' ) { %>
                                   <button type="button" onclick="handlePublishClick('<%= itemUid %>')"
                                     id="pub-btn-<%= itemUid %>" data-enabled="<%= canPublish ? 'true' : 'false' %>"
-                                    class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded transition-all shadow-sm <%= canPublish ? 'bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 border border-emerald-500/40 cursor-pointer' : 'bg-slate-800 text-slate-400 border border-slate-700 opacity-50 cursor-not-allowed' %>"
+                                    class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded transition-all shadow-sm <%= canPublish ? 'bg-emerald-500/25 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/40 cursor-pointer' : 'bg-slate-800 text-slate-400 border border-slate-700 opacity-50 cursor-not-allowed' %>"
                                     title="<%= canPublish ? 'Publicar directamente en venta' : 'Bloqueado: Debe asignar un Precio Público antes de publicar' %>">
                                     Publicar
                                   </button>
                                   <% } %>
                                     <!-- Icono 1: Ver Detalles (Ojito) -->
                                     <button onclick="viewDetailsModal('<%= itemUid %>')"
-                                      class="p-1.5 text-slate-300 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg transition-all"
+                                      class="p-1.5 text-slate-200 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg transition-all"
                                       title="Ver Detalles Completos">
                                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -546,7 +548,7 @@
 
                                     <!-- Icono 2: Generar Ficha Técnica PDF -->
                                     <button onclick="openFichaTecnica('<%= itemUid %>')"
-                                      class="p-1.5 text-slate-300 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
+                                      class="p-1.5 text-slate-200 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
                                       title="Generar Ficha Técnica PDF">
                                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -585,7 +587,7 @@
                                       ; } %>
                                       <a href="https://wa.me/<%= vendedorWA %>?text=<%= encodeURIComponent(adminWaMsg) %>"
                                         target="_blank"
-                                        class="p-1.5 text-slate-300 hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all inline-block"
+                                        class="p-1.5 text-slate-200 hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-all inline-block"
                                         title="WhatsApp Vendedor">
                                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                                           <path
@@ -595,7 +597,7 @@
 
                                       <!-- Icono 4: Editar Registro -->
                                       <button onclick="openModalForEdit('<%= itemUid %>')"
-                                        class="p-1.5 text-slate-300 hover:text-amber-400 hover:bg-amber-500/10 rounded-lg transition-all"
+                                        class="p-1.5 text-slate-200 hover:text-amber-400 hover:bg-amber-500/10 rounded-lg transition-all"
                                         title="Editar Registro">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -605,7 +607,7 @@
 
                                       <!-- Icono 5: Eliminar Registro -->
                                       <button onclick="requestDelete('<%= itemUid %>')"
-                                        class="p-1.5 text-slate-300 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-all"
+                                        class="p-1.5 text-slate-200 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-all"
                                         title="Eliminar Registro">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -618,8 +620,8 @@
                           <% }); %>
                             <% } else { %>
                               <tr>
-                                <td colspan="8" class="py-12 text-center text-slate-400">
-                                  <p class="text-sm font-semibold">No se encontraron registros de inventario
+                                <td colspan="8" class="py-12 text-center text-slate-300">
+                                  <p class="text-sm font-bold">No se encontraron registros de inventario
                                     actualmente.</p>
                                 </td>
                               </tr>
@@ -631,21 +633,21 @@
 
         <!-- Barra de Paginación Limpia -->
         <div id="paginationContainer"
-          class="bg-slate-900/95 border-t border-slate-700/80 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div class="text-xs text-slate-300 flex items-center gap-1.5">
+          class="bg-slate-850 border-t border-slate-600 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-slate-100 flex items-center gap-1.5">
             <span>Mostrando</span>
-            <span id="pageStart" class="font-bold text-white">0</span>
+            <span id="pageStart" class="font-extrabold text-white">0</span>
             <span>a</span>
-            <span id="pageEnd" class="font-bold text-white">0</span>
+            <span id="pageEnd" class="font-extrabold text-white">0</span>
             <span>de</span>
-            <span id="pageTotal" class="font-bold text-amber-400">0</span>
+            <span id="pageTotal" class="font-black text-amber-300">0</span>
             <span>registros</span>
           </div>
 
           <div id="paginationNavWrapper" class="flex items-center gap-2">
             <!-- Botón Anterior -->
             <button type="button" id="btnPrevPage" onclick="changePage(currentPage - 1)"
-              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer">
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-750 hover:bg-slate-700 border border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
               </svg>
@@ -657,7 +659,7 @@
 
             <!-- Botón Siguiente -->
             <button type="button" id="btnNextPage" onclick="changePage(currentPage + 1)"
-              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer">
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-750 hover:bg-slate-700 border border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer">
               <span>Siguiente</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -673,110 +675,110 @@
     <div id="detailsModal"
       class="fixed inset-0 bg-slate-950/85 backdrop-blur-md hidden items-start justify-center z-[1000] p-4 pt-16 sm:pt-20 pb-10 overflow-y-auto">
       <div
-        class="bg-slate-800 border border-slate-700 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden my-auto transform transition-all">
+        class="bg-slate-800 border border-slate-600 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden my-auto transform transition-all">
 
         <!-- Header Modal -->
-        <div class="bg-slate-900 px-6 py-4 border-b border-slate-700 flex items-center justify-between">
+        <div class="bg-slate-850 px-6 py-4 border-b border-slate-600 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span id="detCodigo"
-              class="text-xs font-mono font-bold px-3 py-1 bg-amber-500/15 text-amber-300 border border-amber-500/30 rounded-lg"></span>
+              class="text-xs font-mono font-bold px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-lg"></span>
             <div>
-              <h3 id="detTitle" class="text-lg font-bold text-white leading-tight">Detalles del Registro</h3>
-              <p id="detSubhead" class="text-xs text-slate-300"></p>
+              <h3 id="detTitle" class="text-lg font-extrabold text-white leading-tight">Detalles del Registro</h3>
+              <p id="detSubhead" class="text-xs text-slate-200 font-medium"></p>
             </div>
           </div>
           <button onclick="closeDetailsModal()"
-            class="text-slate-400 hover:text-white text-xl font-bold p-1 cursor-pointer">&times;</button>
+            class="text-slate-300 hover:text-white text-xl font-bold p-1 cursor-pointer">&times;</button>
         </div>
 
         <!-- Body Modal Grid -->
-        <div class="p-6 space-y-6 text-xs text-slate-200">
+        <div class="p-6 space-y-6 text-xs text-slate-100">
 
           <!-- Ficha Resumen 3 Columnas -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
             <!-- Card 1: Especificaciones Técnicas -->
-            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 space-y-2 shadow-sm">
-              <div class="flex items-center gap-2 border-b border-slate-700 pb-2 mb-2">
+            <div class="bg-slate-850 p-4 rounded-xl border border-slate-600 space-y-2 shadow-sm">
+              <div class="flex items-center gap-2 border-b border-slate-600 pb-2 mb-2">
                 <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
                 </svg>
-                <h4 class="font-bold text-amber-400 uppercase tracking-wider">Ficha Técnica</h4>
+                <h4 class="font-extrabold text-amber-400 uppercase tracking-wider">Ficha Técnica</h4>
               </div>
-              <p><strong class="text-slate-400">Modelo / Item:</strong> <span id="detModeloVal"
+              <p><strong class="text-slate-200 font-bold">Modelo / Item:</strong> <span id="detModeloVal"
+                  class="text-white font-bold"></span></p>
+              <p><strong class="text-slate-200 font-bold">Año de Fabricación:</strong> <span id="detAnio"
                   class="text-white font-semibold"></span></p>
-              <p><strong class="text-slate-400">Año de Fabricación:</strong> <span id="detAnio"
+              <p><strong class="text-slate-200 font-bold">Horas Totales (TTAF):</strong> <span id="detHoras"
                   class="text-white font-semibold"></span></p>
-              <p><strong class="text-slate-400">Horas Totales (TTAF):</strong> <span id="detHoras"
+              <p><strong class="text-slate-200 font-bold">Ubicación Residencial:</strong> <span id="detUbicacion"
                   class="text-white font-semibold"></span></p>
-              <p><strong class="text-slate-400">Ubicación Residencial:</strong> <span id="detUbicacion"
-                  class="text-white font-semibold"></span></p>
-              <div id="detExtraSpecs" class="pt-1 text-slate-300 border-t border-slate-700 mt-1"></div>
+              <div id="detExtraSpecs" class="pt-1 text-slate-100 border-t border-slate-600 mt-1"></div>
             </div>
 
             <!-- Card 2: Información del Cliente/Vendedor -->
-            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 space-y-2 shadow-sm">
-              <div class="flex items-center gap-2 border-b border-slate-700 pb-2 mb-2">
+            <div class="bg-slate-850 p-4 rounded-xl border border-slate-600 space-y-2 shadow-sm">
+              <div class="flex items-center gap-2 border-b border-slate-600 pb-2 mb-2">
                 <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
-                <h4 class="font-bold text-sky-400 uppercase tracking-wider">Contacto Vendedor</h4>
+                <h4 class="font-extrabold text-sky-400 uppercase tracking-wider">Contacto Vendedor</h4>
               </div>
-              <p><strong class="text-slate-400">Nombre Solicitante:</strong> <span id="detSolicitante"
+              <p><strong class="text-slate-200 font-bold">Nombre Solicitante:</strong> <span id="detSolicitante"
                   class="text-white font-semibold"></span></p>
-              <p><strong class="text-slate-400">Teléfono:</strong> <span id="detTelefono"
+              <p><strong class="text-slate-200 font-bold">Teléfono:</strong> <span id="detTelefono"
                   class="text-white font-semibold"></span></p>
-              <p><strong class="text-slate-400">Correo Electrónico:</strong> <span id="detCorreo"
+              <p><strong class="text-slate-200 font-bold">Correo Electrónico:</strong> <span id="detCorreo"
                   class="text-white font-semibold"></span></p>
               <div class="pt-2" id="detWhatsappBtn"></div>
             </div>
 
             <!-- Card 3: Estructura de Precios & Ganancia -->
-            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 space-y-2 shadow-sm">
-              <div class="flex items-center gap-2 border-b border-slate-700 pb-2 mb-2">
+            <div class="bg-slate-850 p-4 rounded-xl border border-slate-600 space-y-2 shadow-sm">
+              <div class="flex items-center gap-2 border-b border-slate-600 pb-2 mb-2">
                 <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <h4 class="font-bold text-emerald-400 uppercase tracking-wider">Finanzas & Estado</h4>
+                <h4 class="font-extrabold text-emerald-400 uppercase tracking-wider">Finanzas & Estado</h4>
               </div>
-              <p><strong class="text-slate-400">Precio Interno:</strong> $<span id="detPrecioInterno"
-                  class="text-white font-bold"></span> USD</p>
-              <p><strong class="text-slate-400">Precio Público:</strong> $<span id="detPrecioPublico"
-                  class="text-amber-400 font-bold"></span> USD</p>
-              <p><strong class="text-slate-400">Ganancia Est.:</strong> $<span id="detGanancia"
-                  class="text-emerald-400 font-extrabold text-sm"></span> USD</p>
-              <p><strong class="text-slate-400">Estado Actual:</strong> <span id="detEstado"
-                  class="font-bold px-2 py-0.5 rounded bg-slate-800 text-amber-400 border border-slate-700"></span></p>
+              <p><strong class="text-slate-200 font-bold">Precio Interno:</strong> $<span id="detPrecioInterno"
+                  class="text-white font-black"></span> USD</p>
+              <p><strong class="text-slate-200 font-bold">Precio Público:</strong> $<span id="detPrecioPublico"
+                  class="text-amber-300 font-black"></span> USD</p>
+              <p><strong class="text-slate-200 font-bold">Ganancia Est.:</strong> $<span id="detGanancia"
+                  class="text-emerald-400 font-black text-sm"></span> USD</p>
+              <p><strong class="text-slate-200 font-bold">Estado Actual:</strong> <span id="detEstado"
+                  class="font-bold px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-600"></span></p>
             </div>
 
           </div>
 
           <!-- Documentación Adjunta (PDFs) -->
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
-            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Documentos Técnicos Adjuntos
+          <div id="detDocsCard" class="bg-slate-850 p-4 rounded-xl border border-slate-600">
+            <h4 class="text-xs font-extrabold text-slate-100 uppercase tracking-wider mb-2">Documentos Técnicos Adjuntos
               (PDF)</h4>
             <div id="detDocs" class="flex flex-wrap items-center gap-3"></div>
           </div>
 
           <!-- Galería Fotográfica -->
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700">
-            <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">Galería de Imágenes Asociadas
+          <div class="bg-slate-850 p-4 rounded-xl border border-slate-600">
+            <h4 class="text-xs font-extrabold text-amber-400 uppercase tracking-wider mb-3">Galería de Imágenes Asociadas
             </h4>
             <div id="detGallery" class="flex items-center gap-3 overflow-x-auto pb-2"></div>
           </div>
 
         </div>
 
-        <div class="bg-slate-900 px-6 py-3 border-t border-slate-700 flex items-center justify-between">
+        <div class="bg-slate-850 px-6 py-3 border-t border-slate-600 flex items-center justify-between">
           <button id="detFichaBtn" onclick=""
-            class="px-4 py-2 rounded-xl text-xs font-bold text-slate-950 bg-amber-500 hover:bg-amber-400 transition-all shadow-md cursor-pointer">
-            📄 Generar Ficha Técnica PDF
+            class="px-4 py-2 rounded-xl text-xs font-black text-slate-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-md cursor-pointer">
+            Generar Ficha Técnica PDF
           </button>
           <button onclick="closeDetailsModal()"
-            class="px-5 py-2 rounded-xl text-xs font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer">
+            class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-slate-750 hover:bg-slate-700 border border-slate-600 transition-colors cursor-pointer">
             Cerrar
           </button>
         </div>
@@ -957,15 +959,15 @@
         </div>
 
         <!-- Footer con Descarga Directa de PDF (Sin ventana emergente de impresión) -->
-        <div class="bg-slate-900 px-6 py-4 border-t border-slate-700 flex items-center justify-between no-print">
-          <p class="text-xs text-slate-400">Documento Oficial en Formato Descargable</p>
+        <div class="bg-slate-850 px-6 py-4 border-t border-slate-600 flex items-center justify-between no-print">
+          <p class="text-xs text-slate-200 font-medium">Documento Oficial en Formato Descargable</p>
           <div class="flex items-center gap-3">
             <button type="button" onclick="closeFichaModal()"
-              class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-bold transition-all cursor-pointer">
+              class="px-4 py-2 bg-slate-750 hover:bg-slate-700 text-white border border-slate-600 rounded-xl text-xs font-bold transition-all cursor-pointer">
               Cerrar
             </button>
             <button type="button" id="btnDescargarFichaPDF" onclick="descargarFichaPDF()"
-              class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold shadow-lg transition-all flex items-center gap-2 cursor-pointer active:scale-95">
+              class="px-5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black shadow-lg transition-all flex items-center gap-2 cursor-pointer active:scale-95">
               <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -982,14 +984,14 @@
     <div id="itemModal"
       class="fixed inset-0 bg-slate-950/85 backdrop-blur-md hidden items-start justify-center z-[1000] p-3 sm:p-6 pt-16 sm:pt-20 pb-10 overflow-y-auto">
       <div
-        class="bg-slate-800 border border-slate-700 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col relative transition-all max-h-[88vh]">
+        class="bg-slate-800 border border-slate-600 w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col relative transition-all max-h-[88vh]">
 
         <!-- Cabecera del Modal: Totalmente visible, elegante y bien posicionada -->
         <div
-          class="bg-slate-900 px-6 py-4 border-b border-slate-700 flex items-center justify-between sticky top-0 z-40 flex-shrink-0 shadow-md">
+          class="bg-slate-850 px-6 py-4 border-b border-slate-600 flex items-center justify-between sticky top-0 z-40 flex-shrink-0 shadow-md">
           <div class="flex items-center gap-3">
             <div id="modalHeaderIcon"
-              class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+              class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center flex-shrink-0 shadow-inner">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -1000,14 +1002,14 @@
                 <h3 id="modalTitle" class="text-base sm:text-xl font-extrabold text-white tracking-wide">Editar Registro
                   Técnico</h3>
                 <span id="modalTypeBadge"
-                  class="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30"></span>
+                  class="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40"></span>
               </div>
-              <p class="text-xs text-slate-300 mt-0.5">Actualiza especificaciones, datos de contacto, finanzas y cálculo
+              <p class="text-xs text-slate-100 mt-0.5 font-medium">Actualiza especificaciones, datos de contacto, finanzas y cálculo
                 de ganancia comercial.</p>
             </div>
           </div>
           <button type="button" onclick="closeModal()"
-            class="w-9 h-9 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer text-xl font-bold flex-shrink-0"
+            class="w-9 h-9 flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer text-xl font-bold flex-shrink-0"
             aria-label="Cerrar modal">&#10005;</button>
         </div>
 
@@ -1017,24 +1019,24 @@
           <input type="hidden" id="itemTipoHidden" name="tipo">
 
           <!-- SECCIÓN 1: IDENTIFICACIÓN Y CLASIFICACIÓN -->
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-700/80 pb-2">
-              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+          <div class="bg-slate-850 p-4 rounded-xl border border-slate-600 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-600 pb-2">
+              <span class="text-xs font-extrabold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                 </svg>
                 1. Identificación del Elemento
               </span>
-              <span id="modalModeTag" class="text-[10px] text-slate-300 font-mono font-semibold"></span>
+              <span id="modalModeTag" class="text-[10px] text-slate-200 font-mono font-bold"></span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <!-- Selector de Tipo -->
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Tipo de Elemento</label>
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Tipo de Elemento</label>
                 <select name="tipo_select" id="modalTipo" required onchange="toggleFieldsByTipo()"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 font-semibold cursor-pointer">
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 font-bold cursor-pointer">
                   <option value="aeronave">Aeronave Completa</option>
                   <option value="pieza">Pieza / Motor / Repuesto</option>
                 </select>
@@ -1042,34 +1044,34 @@
 
               <!-- Campos específicos para Aeronave -->
               <div id="fieldAircraftModelo" class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Modelo / Denominación</label>
-                <input type="text" name="modelo" id="modalModelo"
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Modelo / Denominación</label>
+                <input type="text" name="modelo" id="modalModelo" maxlength="100"
                   placeholder="Ej. Bombardier Global 7500 / Cessna Citation X"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
               </div>
 
               <!-- Campos específicos para Pieza -->
               <div id="fieldPartNumber" class="hidden">
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Part Number (P/N)</label>
-                <input type="text" name="part_number" id="modalPartNumber"
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Part Number (P/N)</label>
+                <input type="text" name="part_number" id="modalPartNumber" maxlength="30"
                   placeholder="Ej. CFM56-7B26-001 / P/N 3043512"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-amber-300 font-mono font-bold focus:outline-none focus:border-amber-400">
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-amber-300 font-mono font-bold focus:outline-none focus:border-amber-400">
               </div>
 
               <div id="fieldPartDescripcion" class="sm:col-span-2 hidden">
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Descripción Técnica &
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Descripción Técnica &
                   Condición</label>
-                <input type="text" name="descripcion" id="modalDescripcion"
+                <input type="text" name="descripcion" id="modalDescripcion" maxlength="500"
                   placeholder="Detalle de condición (Overhauled, New, As Removed, Certificación)"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
               </div>
             </div>
           </div>
 
           <!-- SECCIÓN 2: ESPECIFICACIONES TÉCNICAS (SÓLO AERONAVES) -->
-          <div id="sectionAircraftSpecs" class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 space-y-3">
+          <div id="sectionAircraftSpecs" class="bg-slate-850 p-4 rounded-xl border border-slate-600 space-y-3">
             <span
-              class="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-700/80 pb-2">
+              class="text-xs font-extrabold text-sky-400 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-600 pb-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -1079,43 +1081,47 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Año Fabricación</label>
-                <input type="number" name="anio" id="modalAnio" placeholder="Ej. 2020"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Año Fabricación</label>
+                <input type="number" name="anio" id="modalAnio" min="1950" max="<%= new Date().getFullYear() + 1 %>" step="1" placeholder="Ej. 2020"
+                  onkeydown="blockAdminInvalidKeys(event, false)"
+                  oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Horas Totales (TTAF)</label>
-                <input type="number" name="horas_vuelo" id="modalHoras" placeholder="Ej. 1250"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Horas Totales (TTAF)</label>
+                <input type="number" name="horas_vuelo" id="modalHoras" min="0" max="150000.9" step="0.1" placeholder="Ej. 1250"
+                  onkeydown="blockAdminInvalidKeys(event, true)"
+                  oninput="sanitizeAdminDecimal(this, 8)"
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Horas Motores</label>
-                <input type="text" name="horas_motores" id="modalHorasMotores" placeholder="Ej. 1200 / 1200"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Horas Motores</label>
+                <input type="text" name="horas_motores" id="modalHorasMotores" maxlength="8" placeholder="Ej. 1200"
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Horas Turbinas / APU</label>
-                <input type="text" name="horas_turbinas" id="modalHorasTurbinas" placeholder="Ej. 850 hrs"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Horas Turbinas / APU</label>
+                <input type="text" name="horas_turbinas" id="modalHorasTurbinas" maxlength="8" placeholder="Ej. 850"
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Ubicación Residencial /
+              <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Ubicación Residencial /
                 Hangar</label>
-              <input type="text" name="ubicacion" id="modalUbicacion"
+              <input type="text" name="ubicacion" id="modalUbicacion" maxlength="120"
                 placeholder="Ej. Caracas (SVCS), Miami (KOPF), Panamá (MPTO)"
-                class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
             </div>
           </div>
 
           <!-- SECCIÓN 3: INFORMACIÓN DEL VENDEDOR / CONTACTO -->
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 space-y-3">
+          <div class="bg-slate-850 p-4 rounded-xl border border-slate-600 space-y-3">
             <span
-              class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-700/80 pb-2">
+              class="text-xs font-extrabold text-slate-100 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-600 pb-2">
               <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -1125,35 +1131,36 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Nombre Solicitante</label>
-                <input type="text" name="vendedor_nombre" id="modalVendedorNombre" placeholder="Nombre"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Nombre Solicitante</label>
+                <input type="text" name="vendedor_nombre" id="modalVendedorNombre" maxlength="40" placeholder="Nombre"
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Apellido</label>
-                <input type="text" name="vendedor_apellido" id="modalVendedorApellido" placeholder="Apellido"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Apellido</label>
+                <input type="text" name="vendedor_apellido" id="modalVendedorApellido" maxlength="40" placeholder="Apellido"
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Teléfono (WhatsApp)</label>
-                <input type="text" name="vendedor_telefono" id="modalVendedorTelefono" placeholder="+58 412 0000000"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Teléfono (WhatsApp)</label>
+                <input type="text" name="vendedor_telefono" id="modalVendedorTelefono" maxlength="19" placeholder="+58 412 0000000"
+                  oninput="sanitizeAdminPhone(this)"
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Correo Electrónico</label>
-              <input type="email" name="vendedor_correo" id="modalVendedorCorreo" placeholder="correo@ejemplo.com"
-                class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+              <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Correo Electrónico</label>
+              <input type="email" name="vendedor_correo" id="modalVendedorCorreo" maxlength="100" placeholder="correo@ejemplo.com"
+                class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-300 font-medium focus:outline-none focus:border-amber-400">
             </div>
           </div>
 
           <!-- SECCIÓN 4: FINANZAS & CALCULADORA DE GANANCIAS EN VIVO (DESTACADA) -->
           <div
-            class="bg-gradient-to-br from-slate-900 to-slate-950 p-5 rounded-2xl border-2 border-amber-500/40 space-y-4 shadow-xl">
-            <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+            class="bg-gradient-to-br from-slate-800 to-slate-850 p-5 rounded-2xl border-2 border-amber-500/50 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-600 pb-2">
               <span class="text-xs font-extrabold text-amber-400 uppercase tracking-wider flex items-center gap-2">
                 <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1161,39 +1168,41 @@
                 </svg>
                 4. Estructura de Precios & Calculadora Comercial de Ganancias
               </span>
-              <span class="text-[10px] text-slate-300 font-bold uppercase tracking-wider">Cálculo en Tiempo Real</span>
+              <span class="text-[10px] text-slate-100 font-bold uppercase tracking-wider">Cálculo en Tiempo Real</span>
             </div>
 
-            <!-- Fila de Inputs Numéricos sin flechas nativas -->
+            <!-- Fila de Inputs Numéricos con formateo visual de miles -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Precio Interno Solicitado
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Precio Interno Solicitado
                   (USD)</label>
                 <div class="relative">
-                  <span class="absolute left-3 top-2 text-slate-400 font-bold">$</span>
-                  <input type="number" step="0.01" name="precio_interno" id="modalPrecioInterno" required
-                    placeholder="0.00" oninput="recalcModalProfit()"
-                    class="w-full bg-slate-950 border border-slate-600 rounded-xl pl-7 pr-3 py-2 text-xs text-white font-bold focus:outline-none focus:border-amber-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                  <span class="absolute left-3 top-2 text-amber-400 font-bold">$</span>
+                  <input type="text" inputmode="decimal" name="precio_interno" id="modalPrecioInterno" required
+                    placeholder="0.00" onkeydown="blockAdminInvalidKeys(event, true)" oninput="handleModalPriceInput(this)" onblur="handleModalPriceBlur(this)" onfocus="handleModalPriceFocus(this)"
+                    class="w-full bg-slate-900 border border-slate-500 rounded-xl pl-7 pr-3 py-2 text-xs text-white font-bold focus:outline-none focus:border-amber-400">
                 </div>
+                <p id="preview_modal_pInt" class="text-[11px] text-amber-300 font-bold mt-1 min-h-[1rem]"></p>
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">
                   Precio Público de Venta (USD)
                   <span class="text-amber-400 font-bold">*</span>
                 </label>
                 <div class="relative">
                   <span class="absolute left-3 top-2 text-amber-400 font-bold">$</span>
-                  <input type="number" step="0.01" name="precio_publico" id="modalPrecioPublico" placeholder="0.00"
-                    oninput="recalcModalProfit()"
-                    class="w-full bg-slate-950 border border-slate-600 rounded-xl pl-7 pr-3 py-2 text-xs text-amber-300 font-bold focus:outline-none focus:border-amber-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                  <input type="text" inputmode="decimal" name="precio_publico" id="modalPrecioPublico" placeholder="0.00"
+                    onkeydown="blockAdminInvalidKeys(event, true)" oninput="handleModalPriceInput(this)" onblur="handleModalPriceBlur(this)" onfocus="handleModalPriceFocus(this)"
+                    class="w-full bg-slate-900 border border-slate-500 rounded-xl pl-7 pr-3 py-2 text-xs text-amber-300 font-black focus:outline-none focus:border-amber-400">
                 </div>
+                <p id="preview_modal_pPub" class="text-[11px] text-amber-300 font-bold mt-1 min-h-[1rem]"></p>
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-200 uppercase mb-1">Estado Comercial</label>
+                <label class="block text-xs font-bold text-slate-100 uppercase mb-1">Estado Comercial</label>
                 <select name="estado" id="modalEstado" onchange="recalcModalProfit()"
-                  class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white font-semibold focus:outline-none focus:border-amber-400 cursor-pointer">
+                  class="w-full bg-slate-900 border border-slate-500 rounded-xl px-3 py-2 text-xs text-white font-bold focus:outline-none focus:border-amber-400 cursor-pointer">
                   <option value="En Espera">En Espera</option>
                   <option value="En Venta">En Venta (Público)</option>
                   <option value="Vendido">Vendido</option>
@@ -1203,23 +1212,23 @@
 
             <!-- Panel de Resultados de Ganancia y Margen -->
             <div
-              class="bg-slate-950 border border-slate-700 rounded-xl p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center shadow-inner">
-              <div class="border-r border-slate-700/80 pr-2">
-                <span class="text-[10px] text-slate-300 uppercase font-semibold block">Costo Interno</span>
-                <span id="modalCalcInterno" class="text-xs sm:text-sm font-bold text-slate-100 mt-0.5 block">$0</span>
+              class="bg-slate-900 border border-slate-600 rounded-xl p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center shadow-inner">
+              <div class="border-r border-slate-600 pr-2">
+                <span class="text-[10px] text-slate-200 uppercase font-bold block">Costo Interno</span>
+                <span id="modalCalcInterno" class="text-xs sm:text-sm font-black text-white mt-0.5 block">$0 USD</span>
               </div>
-              <div class="border-r border-slate-700/80 pr-2">
-                <span class="text-[10px] text-slate-300 uppercase font-semibold block">Precio Público</span>
-                <span id="modalCalcPublico" class="text-xs sm:text-sm font-bold text-amber-300 mt-0.5 block">$0</span>
+              <div class="border-r border-slate-600 pr-2">
+                <span class="text-[10px] text-slate-200 uppercase font-bold block">Precio Público</span>
+                <span id="modalCalcPublico" class="text-xs sm:text-sm font-black text-amber-300 mt-0.5 block">$0 USD</span>
               </div>
-              <div class="border-r border-slate-700/80 pr-2">
-                <span class="text-[10px] text-slate-300 uppercase font-semibold block">Ganancia Proyectada</span>
+              <div class="border-r border-slate-600 pr-2">
+                <span class="text-[10px] text-slate-200 uppercase font-bold block">Ganancia Proyectada</span>
                 <span id="modalCalcGanancia"
-                  class="text-xs sm:text-sm font-extrabold text-emerald-400 mt-0.5 block">$0</span>
+                  class="text-xs sm:text-sm font-black text-emerald-400 mt-0.5 block">$0 USD</span>
               </div>
               <div>
-                <span class="text-[10px] text-slate-300 uppercase font-semibold block">Margen Comercial</span>
-                <span id="modalCalcMargen" class="text-xs sm:text-sm font-extrabold text-sky-400 mt-0.5 block">0%</span>
+                <span class="text-[10px] text-slate-200 uppercase font-bold block">Margen Comercial</span>
+                <span id="modalCalcMargen" class="text-xs sm:text-sm font-black text-sky-400 mt-0.5 block">0%</span>
               </div>
             </div>
 
@@ -1229,9 +1238,9 @@
           </div>
 
           <!-- SECCIÓN 5: DOCUMENTOS Y ARCHIVOS ADJUNTOS -->
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 space-y-4">
+          <div class="bg-slate-850 p-4 rounded-xl border border-slate-600 space-y-4">
             <span
-              class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-700/80 pb-2">
+              class="text-xs font-extrabold text-slate-100 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-600 pb-2">
               <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
@@ -1241,53 +1250,54 @@
 
             <!-- PDFs para aeronaves -->
             <div id="sectionAircraftDocs" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="bg-slate-950 p-3 rounded-xl border border-slate-700 space-y-2">
+              <div class="bg-slate-900 p-3 rounded-xl border border-slate-600 space-y-2">
                 <div class="flex items-center justify-between">
-                  <label class="text-[11px] font-bold text-slate-200 uppercase">Bitácoras (LogBooks PDF)</label>
-                  <span id="modalCurrentLogBooks" class="text-[10px] text-slate-300 font-medium"></span>
+                  <label class="text-[11px] font-bold text-slate-100 uppercase">Bitácoras (LogBooks PDF)</label>
+                  <span id="modalCurrentLogBooks" class="text-[10px] text-slate-200 font-bold"></span>
                 </div>
                 <input type="file" name="log_books_file" accept=".pdf"
-                  class="w-full bg-slate-900 border border-slate-600 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-red-500/20 file:text-red-300 hover:file:bg-red-500/30 rounded-xl cursor-pointer">
+                  class="w-full bg-slate-950 border border-slate-600 text-xs text-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-red-500/20 file:text-red-300 hover:file:bg-red-500/30 rounded-xl cursor-pointer">
               </div>
 
-              <div class="bg-slate-950 p-3 rounded-xl border border-slate-700 space-y-2">
+              <div class="bg-slate-900 p-3 rounded-xl border border-slate-600 space-y-2">
                 <div class="flex items-center justify-between">
-                  <label class="text-[11px] font-bold text-slate-200 uppercase">Historial de Daños (PDF)</label>
-                  <span id="modalCurrentDamage" class="text-[10px] text-slate-300 font-medium"></span>
+                  <label class="text-[11px] font-bold text-slate-100 uppercase">Historial de Daños (PDF)</label>
+                  <span id="modalCurrentDamage" class="text-[10px] text-slate-200 font-bold"></span>
                 </div>
                 <input type="file" name="damage_history_file" accept=".pdf"
-                  class="w-full bg-slate-900 border border-slate-600 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-rose-500/20 file:text-rose-300 hover:file:bg-rose-500/30 rounded-xl cursor-pointer">
+                  class="w-full bg-slate-950 border border-slate-600 text-xs text-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-rose-500/20 file:text-rose-300 hover:file:bg-rose-500/30 rounded-xl cursor-pointer">
               </div>
             </div>
 
             <!-- Carga de imágenes -->
-            <div class="bg-slate-950 p-3 rounded-xl border border-slate-700 space-y-2">
-              <label class="text-[11px] font-bold text-slate-200 uppercase block">Cargar Nuevas Imágenes</label>
-              <input type="file" name="imagen" id="modalImagen" accept="image/*" multiple
-                class="w-full bg-slate-900 border border-slate-600 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 rounded-xl cursor-pointer">
-              <p class="text-[10px] text-slate-400 italic">En piezas: si no se cargan imágenes, la pieza se mantendrá
+            <div class="bg-slate-900 p-3 rounded-xl border border-slate-600 space-y-2">
+              <label class="text-[11px] font-bold text-slate-100 uppercase block">Cargar Nuevas Imágenes</label>
+              <input type="file" name="imagen" id="modalImagen" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple
+                onchange="validateModalImages(this)"
+                class="w-full bg-slate-950 border border-slate-600 text-xs text-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 rounded-xl cursor-pointer">
+              <p class="text-[10px] text-slate-300 italic font-medium">En piezas: si no se cargan imágenes, la pieza se mantendrá
                 limpia y sin imágenes asociadas.</p>
             </div>
           </div>
 
           <!-- FOOTER DE ACCIONES -->
           <div
-            class="pt-4 border-t border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/60 p-4 rounded-xl">
+            class="pt-4 border-t border-slate-600 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-850 p-4 rounded-xl">
             <button type="button" onclick="closeModal()"
-              class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white bg-slate-700/80 hover:bg-slate-700 transition-colors cursor-pointer order-2 sm:order-1">
+              class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-slate-700 hover:bg-slate-600 border border-slate-600 transition-colors cursor-pointer order-2 sm:order-1">
               Cancelar
             </button>
 
             <div class="flex items-center gap-3 order-1 sm:order-2">
               <!-- Botón Guardar Cambios Normal -->
               <button type="submit" id="btnSubmitModal"
-                class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-700 hover:bg-slate-600 border border-slate-600 transition-all shadow-md cursor-pointer">
+                class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-700 hover:bg-slate-600 border border-slate-500 transition-all shadow-md cursor-pointer">
                 Guardar Registro
               </button>
 
               <!-- Botón Publicar en Catálogo con Validación Estricta -->
               <button type="button" id="modalPublishBtn" onclick="submitModalAndPublish()"
-                class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-extrabold text-slate-950 bg-amber-500 hover:bg-amber-400 transition-all shadow-lg flex items-center justify-center gap-1.5 cursor-pointer">
+                class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-black text-slate-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-lg flex items-center justify-center gap-1.5 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                 </svg>
@@ -1304,9 +1314,9 @@
     <div id="deleteModal"
       class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden items-center justify-center z-[1100] p-4">
       <div
-        class="bg-slate-800 border border-slate-700 w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center transform transition-all relative">
+        class="bg-slate-800 border border-slate-600 w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center transform transition-all relative">
         <div
-          class="w-12 h-12 bg-rose-500/15 text-rose-400 border border-rose-500/30 rounded-full flex items-center justify-center mx-auto mb-4">
+          class="w-12 h-12 bg-rose-500/20 text-rose-400 border border-rose-500/40 rounded-full flex items-center justify-center mx-auto mb-4">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -1314,14 +1324,14 @@
         </div>
 
         <h3 class="text-lg font-bold text-white mb-2">¿Confirmar Eliminación?</h3>
-        <p class="text-xs text-slate-300 mb-6 leading-relaxed">
-          Estás a punto de eliminar el registro <span id="deleteItemTitle" class="text-amber-400 font-bold"></span>.<br>
+        <p class="text-xs text-slate-100 mb-6 leading-relaxed font-medium">
+          Estás a punto de eliminar el registro <span id="deleteItemTitle" class="text-amber-300 font-bold"></span>.<br>
           Esta acción no se puede deshacer.
         </p>
 
         <div class="flex items-center justify-center gap-3">
           <button type="button" onclick="closeDeleteModal()"
-            class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-xl text-xs font-bold transition-all border border-slate-600 active:scale-95 cursor-pointer">
+            class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-xs font-bold transition-all border border-slate-600 active:scale-95 cursor-pointer">
             Cancelar
           </button>
           <button type="button" onclick="confirmDelete()"
@@ -1336,9 +1346,9 @@
     <div id="galleryModal" onclick="closeGalleryModal(event)"
       class="fixed inset-0 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center z-[1100] p-4">
       <div
-        class="relative bg-slate-800 border border-slate-700 rounded-2xl max-w-4xl w-full p-4 shadow-2xl overflow-hidden flex flex-col items-center">
+        class="relative bg-slate-800 border border-slate-600 rounded-2xl max-w-4xl w-full p-4 shadow-2xl overflow-hidden flex flex-col items-center">
         <button onclick="closeGalleryModalForce()"
-          class="absolute top-4 right-4 bg-slate-900/90 hover:bg-rose-600 text-white p-2 rounded-full border border-slate-600 transition-colors z-10 cursor-pointer">
+          class="absolute top-4 right-4 bg-slate-850 hover:bg-rose-600 text-white p-2 rounded-full border border-slate-600 transition-colors z-10 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -1346,7 +1356,7 @@
 
         <div class="w-full flex items-center justify-center min-h-[50vh] relative">
           <img id="galleryMainImg" src="" alt="Vista Previa"
-            class="max-h-[70vh] w-auto object-contain rounded-xl border border-slate-700">
+            class="max-h-[70vh] w-auto object-contain rounded-xl border border-slate-600">
         </div>
 
         <!-- Thumbnails carrusel -->
@@ -1357,18 +1367,18 @@
     <!-- MODAL DE AVISO DE PIEZA SIN FOTOS -->
     <div id="noPhotoModal"
       class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-[1200] p-4">
-      <div class="bg-slate-800 border border-slate-700 w-full max-w-sm rounded-2xl p-6 text-center shadow-2xl">
+      <div class="bg-slate-800 border border-slate-600 w-full max-w-sm rounded-2xl p-6 text-center shadow-2xl">
         <div
-          class="w-12 h-12 bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-full flex items-center justify-center mx-auto mb-3">
+          class="w-12 h-12 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full flex items-center justify-center mx-auto mb-3">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <h3 class="text-base font-bold text-white mb-1">Aviso Importante</h3>
-        <p class="text-xs text-slate-300 mb-5">Esta pieza fue registrada sin fotografías asociadas.</p>
+        <h3 class="text-base font-extrabold text-white mb-1">Aviso Importante</h3>
+        <p class="text-xs text-slate-100 mb-5 font-medium">Esta pieza fue registrada sin fotografías asociadas.</p>
         <button onclick="closeNoPhotoModal()"
-          class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold transition-all">Aceptar</button>
+          class="w-full py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-bold transition-all cursor-pointer">Aceptar</button>
       </div>
     </div>
 
@@ -1391,7 +1401,75 @@
           sortRowsByMostRecent();
           updateActiveCounts();
           filterInventory();
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('error')) {
+            alert('⚠️ ' + params.get('error'));
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
         });
+
+        function blockAdminInvalidKeys(e, allowDecimal) {
+          const ctrl = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+          if (ctrl.includes(e.key) || e.ctrlKey || e.metaKey) return;
+          if (['e', 'E', '+', '-'].includes(e.key)) {
+            e.preventDefault();
+            return;
+          }
+          if (e.key === '.' && (!allowDecimal || e.target.value.includes('.'))) {
+            e.preventDefault();
+            return;
+          }
+          if (!/^\d$/.test(e.key) && e.key !== '.') {
+            e.preventDefault();
+          }
+        }
+
+        function sanitizeAdminDecimal(input, maxLen = 8) {
+          let val = input.value.replace(/[^0-9.]/g, '');
+          const parts = val.split('.');
+          if (parts.length > 2) val = parts[0] + '.' + parts.slice(1).join('');
+          if (maxLen && val.length > maxLen) val = val.slice(0, maxLen);
+          input.value = val;
+        }
+
+        function sanitizeAdminPhone(input) {
+          let cleaned = input.value.replace(/(?!^\+)[^0-9\s]/g, '');
+          let digits = 0;
+          let out = '';
+          for (const ch of cleaned) {
+            if (/\d/.test(ch)) {
+              if (digits >= 15) break;
+              digits++;
+            }
+            out += ch;
+          }
+          input.value = out;
+        }
+
+        function validateModalImages(input) {
+          const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+          const tipo = document.getElementById('modalTipo')?.value;
+          const maxCount = (tipo === 'pieza' || tipo === 'part') ? 4 : 10;
+          const files = Array.from(input.files || []);
+          if (files.length > maxCount) {
+            alert(`Máximo ${maxCount} imágenes permitidas para este tipo.`);
+            input.value = '';
+            return false;
+          }
+          for (const f of files) {
+            if (!allowed.includes(f.type)) {
+              alert(`Formato inválido (${f.name}). Solo JPG, PNG o WEBP.`);
+              input.value = '';
+              return false;
+            }
+            if (f.size > 5 * 1024 * 1024) {
+              alert(`La imagen ${f.name} supera el máximo de 5 MB.`);
+              input.value = '';
+              return false;
+            }
+          }
+          return true;
+        }
 
         // Ordenar registros por los más recientes primero (ID descendente)
         function sortRowsByMostRecent() {
@@ -1416,21 +1494,22 @@
           const item = findItemByUid(uid);
           if (!item) return;
 
-          const numValue = value !== '' ? parseFloat(value) : null;
+          const cleanStr = String(value !== undefined && value !== null ? value : '').replace(/[^0-9.]/g, '');
+          const numValue = cleanStr !== '' ? parseFloat(cleanStr) : null;
           const gananciaElem = document.getElementById('ganancia-' + uid);
 
           item.precio_publico = numValue;
           if (numValue !== null && !isNaN(numValue)) {
             const ganancia = numValue - (item.precio_interno || 0);
             if (gananciaElem) {
-              gananciaElem.innerHTML = `<span class="${ganancia >= 0 ? 'text-emerald-400' : 'text-rose-400'}">$${ganancia.toLocaleString('en-US')}</span>`;
+              gananciaElem.innerHTML = `<span class="${ganancia >= 0 ? 'text-emerald-400 font-black' : 'text-rose-400 font-black'}">${ganancia >= 0 ? '+' : ''}$${ganancia.toLocaleString('en-US')} USD</span>`;
             }
           } else {
-            if (gananciaElem) gananciaElem.innerHTML = `<span class="text-slate-500 text-[10px] italic">En espera de precio</span>`;
+            if (gananciaElem) gananciaElem.innerHTML = `<span class="text-slate-300 text-[10px] font-semibold italic">En espera de precio</span>`;
           }
 
           // Actualizar estado del botón publicar en tiempo real
-          handlePrecioPublicoLiveChange(uid, value);
+          handlePrecioPublicoLiveChange(uid, cleanStr);
 
           try {
             await fetch('/sales/admin/inventario/' + item.id + '/precio_publico', {
@@ -1443,10 +1522,65 @@
           }
         }
 
-        // Cambio en vivo del input de precio público en la tabla
+        // Controladores para formateo de miles en la celda editable de la tabla
+        function handleTablePriceInput(uid, input) {
+          let raw = input.value.replace(/[^0-9.]/g, '');
+          const parts = raw.split('.');
+          if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
+          if (parts.length === 2 && parts[1].length > 2) raw = parts[0] + '.' + parts[1].slice(0, 2);
+          if (raw.length > 12) raw = raw.slice(0, 12);
+          if (input.value !== raw && !input.value.includes(',')) input.value = raw;
+          const num = parseFloat(raw);
+          const isValid = !isNaN(num) && num > 0;
+          const item = findItemByUid(uid);
+          if (item) item.precio_publico = isValid ? num : null;
+
+          const gananciaElem = document.getElementById('ganancia-' + uid);
+          if (gananciaElem) {
+            if (isValid && item) {
+              const diff = num - Number(item.precio_interno || 0);
+              gananciaElem.innerHTML = `<span class="${diff >= 0 ? 'text-emerald-400 font-black' : 'text-rose-400 font-black'}">${diff >= 0 ? '+' : ''}$${diff.toLocaleString('en-US')} USD</span>`;
+            } else {
+              gananciaElem.innerHTML = `<span class="text-slate-300 text-[10px] font-semibold italic">En espera de precio</span>`;
+            }
+          }
+
+          const pubBtn = document.getElementById('pub-btn-' + uid);
+          if (pubBtn) {
+            pubBtn.dataset.enabled = isValid ? 'true' : 'false';
+            if (isValid) {
+              pubBtn.className = 'inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded transition-all shadow-sm bg-emerald-500/25 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/40 cursor-pointer';
+              pubBtn.title = 'Publicar directamente en catálogo';
+            } else {
+              pubBtn.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded transition-all shadow-sm bg-slate-800 text-slate-400 border border-slate-700 opacity-50 cursor-not-allowed';
+              pubBtn.title = 'Bloqueado: Debe asignar un Precio Público antes de publicar';
+            }
+          }
+        }
+
+        function handleTablePriceBlur(uid, input) {
+          let raw = input.value.replace(/[^0-9.]/g, '');
+          const parts = raw.split('.');
+          if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
+          if (raw !== '') {
+            const num = parseFloat(raw);
+            if (!isNaN(num)) {
+              input.value = num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+            }
+          }
+          savePrecioPublico(uid, raw);
+        }
+
+        function handleTablePriceFocus(input) {
+          let raw = input.value.replace(/,/g, '').trim();
+          if (raw) input.value = raw;
+        }
+
+        // Cambio en vivo del input de precio público en la tabla (usado también programáticamente)
         function handlePrecioPublicoLiveChange(uid, value) {
           const item = findItemByUid(uid);
-          const num = parseFloat(value);
+          const raw = String(value || '').replace(/[^0-9.]/g, '');
+          const num = parseFloat(raw);
           const isValid = !isNaN(num) && num > 0;
           if (item) item.precio_publico = isValid ? num : null;
 
@@ -1454,10 +1588,10 @@
           if (pubBtn) {
             pubBtn.dataset.enabled = isValid ? 'true' : 'false';
             if (isValid) {
-              pubBtn.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded transition-all shadow-sm bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 border border-emerald-500/40 cursor-pointer';
+              pubBtn.className = 'inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded transition-all shadow-sm bg-emerald-500/25 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/40 cursor-pointer';
               pubBtn.title = 'Publicar directamente en catálogo';
             } else {
-              pubBtn.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded transition-all shadow-sm bg-slate-800/80 text-slate-500 border border-slate-700/60 opacity-50 cursor-not-allowed';
+              pubBtn.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded transition-all shadow-sm bg-slate-800 text-slate-400 border border-slate-700 opacity-50 cursor-not-allowed';
               pubBtn.title = 'Bloqueado: Debe asignar un Precio Público antes de publicar';
             }
           }
@@ -1467,7 +1601,8 @@
         function handlePublishClick(uid) {
           const item = findItemByUid(uid);
           const priceInput = document.getElementById('precio-publico-' + uid);
-          const currentPrice = priceInput && priceInput.value !== '' ? parseFloat(priceInput.value) : (item ? parseFloat(item.precio_publico) : NaN);
+          const rawVal = priceInput ? priceInput.value.replace(/[^0-9.]/g, '') : '';
+          const currentPrice = rawVal !== '' ? parseFloat(rawVal) : (item ? parseFloat(item.precio_publico) : NaN);
 
           if (isNaN(currentPrice) || currentPrice <= 0) {
             alert('⚠️ Acción Bloqueada: Ninguna aeronave o pieza puede publicarse si no tiene asignado un "Precio Público". Por favor, asigne un precio antes de continuar.');
@@ -1480,6 +1615,46 @@
           }
 
           updateRowStatus(uid, 'En Venta');
+        }
+
+        // Controladores para inputs de precio del Modal de Edición
+        function handleModalPriceInput(input) {
+          let val = input.value.replace(/[^0-9.]/g, '');
+          const parts = val.split('.');
+          if (parts.length > 2) val = parts[0] + '.' + parts.slice(1).join('');
+          if (parts.length === 2 && parts[1].length > 2) val = parts[0] + '.' + parts[1].slice(0, 2);
+          if (val.length > 12) val = val.slice(0, 12);
+          if (input.value !== val && !input.value.includes(',')) input.value = val;
+          const num = parseFloat(val);
+          const isInt = input.id === 'modalPrecioInterno';
+          const previewEl = document.getElementById(isInt ? 'preview_modal_pInt' : 'preview_modal_pPub');
+          if (previewEl) {
+            if (!isNaN(num) && num > 0) {
+              previewEl.textContent = `Visual: $${num.toLocaleString('en-US', { minimumFractionDigits: parts.length > 1 ? Math.min(parts[1].length, 2) : 0, maximumFractionDigits: 2 })} USD`;
+            } else {
+              previewEl.textContent = '';
+            }
+          }
+          recalcModalProfit();
+        }
+
+        function handleModalPriceBlur(input) {
+          let raw = input.value.replace(/[^0-9.]/g, '');
+          if (raw !== '') {
+            const num = parseFloat(raw);
+            if (!isNaN(num)) {
+              input.value = num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+              const isInt = input.id === 'modalPrecioInterno';
+              const previewEl = document.getElementById(isInt ? 'preview_modal_pInt' : 'preview_modal_pPub');
+              if (previewEl) previewEl.textContent = `Confirmado: $${num.toLocaleString('en-US')} USD`;
+            }
+          }
+          recalcModalProfit();
+        }
+
+        function handleModalPriceFocus(input) {
+          let raw = input.value.replace(/,/g, '').trim();
+          if (raw) input.value = raw;
         }
 
         // Modales de Creación y Edición
@@ -1500,6 +1675,8 @@
             document.getElementById('modalEstado').value = 'En Espera';
             document.getElementById('modalCurrentLogBooks').innerText = '';
             document.getElementById('modalCurrentDamage').innerText = '';
+            document.getElementById('preview_modal_pInt').innerText = '';
+            document.getElementById('preview_modal_pPub').innerText = '';
             toggleFieldsByTipo();
             recalcModalProfit();
           }
@@ -1549,9 +1726,14 @@
           document.getElementById('modalVendedorTelefono').value = item.vendedor_telefono || '';
           document.getElementById('modalVendedorCorreo').value = item.vendedor_correo || '';
 
-          // Precios & Estado
-          document.getElementById('modalPrecioInterno').value = item.precio_interno || 0;
-          document.getElementById('modalPrecioPublico').value = item.precio_publico !== null && item.precio_publico !== undefined ? item.precio_publico : '';
+          // Precios formateados con separador de miles
+          const pInt = Number(item.precio_interno || 0);
+          const pPub = (item.precio_publico !== null && item.precio_publico !== undefined && item.precio_publico !== '') ? Number(item.precio_publico) : null;
+
+          document.getElementById('modalPrecioInterno').value = pInt ? pInt.toLocaleString('en-US') : '0';
+          document.getElementById('modalPrecioPublico').value = pPub !== null ? pPub.toLocaleString('en-US') : '';
+          document.getElementById('preview_modal_pInt').innerText = pInt ? `Confirmado: $${pInt.toLocaleString('en-US')} USD` : '';
+          document.getElementById('preview_modal_pPub').innerText = pPub !== null ? `Confirmado: $${pPub.toLocaleString('en-US')} USD` : '';
           document.getElementById('modalEstado').value = item.estado || 'En Espera';
 
           // Documentos actuales
@@ -1620,9 +1802,10 @@
           const pPubInput = document.getElementById('modalPrecioPublico');
           const estadoSelect = document.getElementById('modalEstado');
 
-          const pInt = parseFloat(pIntInput.value) || 0;
-          const pPubVal = pPubInput.value.trim();
-          const pPub = pPubVal !== '' ? parseFloat(pPubVal) : NaN;
+          const rawInt = pIntInput.value.replace(/[^0-9.]/g, '');
+          const pInt = parseFloat(rawInt) || 0;
+          const rawPub = pPubInput.value.replace(/[^0-9.]/g, '');
+          const pPub = rawPub !== '' ? parseFloat(rawPub) : NaN;
           const hasPubPrice = !isNaN(pPub) && pPub > 0;
 
           const calcInterno = document.getElementById('modalCalcInterno');
@@ -1632,53 +1815,57 @@
           const notice = document.getElementById('modalValidationNotice');
           const pubBtn = document.getElementById('modalPublishBtn');
 
-          calcInterno.innerText = `$${pInt.toLocaleString('en-US')}`;
+          calcInterno.innerText = `$${pInt.toLocaleString('en-US')} USD`;
 
           if (hasPubPrice) {
-            calcPublico.innerText = `$${pPub.toLocaleString('en-US')}`;
+            calcPublico.innerText = `$${pPub.toLocaleString('en-US')} USD`;
             const ganancia = pPub - pInt;
             const margenPct = pPub > 0 ? ((ganancia / pPub) * 100).toFixed(1) : 0;
 
             calcGanancia.innerText = `${ganancia >= 0 ? '+' : ''}$${ganancia.toLocaleString('en-US')} USD`;
-            calcGanancia.className = `text-xs sm:text-sm font-extrabold block ${ganancia >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            calcGanancia.className = `text-xs sm:text-sm font-black block ${ganancia >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
 
             calcMargen.innerText = `${margenPct}%`;
-            calcMargen.className = `text-xs sm:text-sm font-extrabold block ${ganancia >= 0 ? 'text-sky-400' : 'text-rose-400'}`;
+            calcMargen.className = `text-xs sm:text-sm font-black block ${ganancia >= 0 ? 'text-sky-400' : 'text-rose-400'}`;
 
             if (ganancia >= 0) {
-              notice.className = 'rounded-xl p-3 text-xs flex items-center gap-2.5 bg-emerald-500/10 text-emerald-300 border border-emerald-500/30';
+              notice.className = 'rounded-xl p-3 text-xs flex items-center gap-2.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-medium';
               notice.innerHTML = `<svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span><strong>Margen comercial positivo:</strong> Rentabilidad estimada de <strong>$${ganancia.toLocaleString('en-US')} USD</strong> (${margenPct}%). Listo para publicación directa.</span>`;
             } else {
-              notice.className = 'rounded-xl p-3 text-xs flex items-center gap-2.5 bg-rose-500/10 text-rose-300 border border-rose-500/30';
+              notice.className = 'rounded-xl p-3 text-xs flex items-center gap-2.5 bg-rose-500/15 text-rose-300 border border-rose-500/40 font-medium';
               notice.innerHTML = `<svg class="w-4 h-4 text-rose-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg><span><strong>Alerta de Margen Negativo:</strong> El precio público es inferior al costo solicitado por el vendedor. Pérdida de <strong>$${Math.abs(ganancia).toLocaleString('en-US')} USD</strong>.</span>`;
             }
 
             // Habilitar botón de publicar
             pubBtn.disabled = false;
-            pubBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-extrabold text-slate-950 bg-emerald-500 hover:bg-emerald-400 transition-all shadow-lg flex items-center justify-center gap-1.5 cursor-pointer active:scale-95';
+            pubBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-black text-slate-950 bg-amber-400 hover:bg-amber-300 transition-all shadow-lg flex items-center justify-center gap-1.5 cursor-pointer active:scale-95';
             pubBtn.title = 'Guardar registro y publicar directamente en catálogo de venta';
 
           } else {
             calcPublico.innerText = 'No asignado';
             calcGanancia.innerText = 'En espera';
-            calcGanancia.className = 'text-xs sm:text-sm font-bold text-slate-500 block';
+            calcGanancia.className = 'text-xs sm:text-sm font-bold text-slate-400 block';
             calcMargen.innerText = '0%';
-            calcMargen.className = 'text-xs sm:text-sm font-bold text-slate-500 block';
+            calcMargen.className = 'text-xs sm:text-sm font-bold text-slate-400 block';
 
-            notice.className = 'rounded-xl p-3 text-xs flex items-center gap-2.5 bg-amber-500/10 text-amber-300 border border-amber-500/30';
+            notice.className = 'rounded-xl p-3 text-xs flex items-center gap-2.5 bg-amber-500/15 text-amber-300 border border-amber-500/40 font-medium';
             notice.innerHTML = `<svg class="w-4 h-4 text-amber-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg><span><strong>Publicación Bloqueada:</strong> Ninguna aeronave o pieza puede publicarse si no tiene asignado un "Precio Público". Asigne un valor para desbloquear el botón de publicación.</span>`;
 
             // Bloquear botón publicar
             pubBtn.disabled = true;
-            pubBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-500 bg-slate-800 border border-slate-700/60 opacity-50 cursor-not-allowed flex items-center justify-center gap-1.5';
+            pubBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 bg-slate-800 border border-slate-700 opacity-50 cursor-not-allowed flex items-center justify-center gap-1.5';
             pubBtn.title = 'Bloqueado: Debe asignar un Precio Público mayor a 0 para publicar';
           }
         }
 
+        let isModalSubmitting = false;
+
         // Guardar y Publicar directamente desde el modal
         function submitModalAndPublish() {
+          if (isModalSubmitting) return;
           const pPubInput = document.getElementById('modalPrecioPublico');
-          const pPub = parseFloat(pPubInput.value);
+          const rawPub = pPubInput.value.replace(/[^0-9.]/g, '');
+          const pPub = parseFloat(rawPub);
 
           if (isNaN(pPub) || pPub <= 0) {
             alert('⚠️ Acción Bloqueada: Ninguna aeronave o pieza puede publicarse si no tiene asignado un "Precio Público".');
@@ -1688,24 +1875,54 @@
             return;
           }
 
+          // Limpiar comas antes de enviar
+          const pIntInput = document.getElementById('modalPrecioInterno');
+          if (pIntInput) pIntInput.value = pIntInput.value.replace(/,/g, '').trim();
+          pPubInput.value = rawPub;
+
+          isModalSubmitting = true;
+          const btnSave = document.getElementById('btnSubmitModal');
+          const btnPub = document.getElementById('modalPublishBtn');
+          if (btnSave) btnSave.disabled = true;
+          if (btnPub) btnPub.disabled = true;
+
           document.getElementById('modalEstado').value = 'En Venta';
           document.getElementById('inventoryForm').submit();
         }
 
         // Validación estricta del formulario del modal antes de enviar
         document.getElementById('inventoryForm').addEventListener('submit', function (e) {
+          if (isModalSubmitting) {
+            e.preventDefault();
+            return false;
+          }
           const estado = document.getElementById('modalEstado').value;
-          const pPub = parseFloat(document.getElementById('modalPrecioPublico').value);
+          const pPubInput = document.getElementById('modalPrecioPublico');
+          const rawPub = pPubInput.value.replace(/[^0-9.]/g, '');
+          const pPub = parseFloat(rawPub);
 
           if (estado === 'En Venta' && (isNaN(pPub) || pPub <= 0)) {
             e.preventDefault();
             alert('⚠️ Validación de Publicación: Ninguna aeronave o pieza puede registrarse o actualizarse con estado "En Venta" si el Precio Público está vacío o es 0.');
-            const pubInput = document.getElementById('modalPrecioPublico');
-            pubInput.focus();
-            pubInput.classList.add('ring-2', 'ring-rose-500');
-            setTimeout(() => pubInput.classList.remove('ring-2', 'ring-rose-500'), 2500);
+            pPubInput.focus();
+            pPubInput.classList.add('ring-2', 'ring-rose-500');
+            setTimeout(() => pPubInput.classList.remove('ring-2', 'ring-rose-500'), 2500);
             return false;
           }
+
+          // Limpiar comas para enviar valores numéricos puros al backend
+          const pIntInput = document.getElementById('modalPrecioInterno');
+          if (pIntInput) pIntInput.value = pIntInput.value.replace(/,/g, '').trim();
+          if (pPubInput) pPubInput.value = rawPub;
+
+          isModalSubmitting = true;
+          const btnSave = document.getElementById('btnSubmitModal');
+          const btnPub = document.getElementById('modalPublishBtn');
+          if (btnSave) {
+            btnSave.disabled = true;
+            btnSave.innerText = 'Guardando...';
+          }
+          if (btnPub) btnPub.disabled = true;
         });
 
         // Filtro por Pestañas (Tabs)
@@ -1713,15 +1930,18 @@
 
         function switchTab(tab) {
           currentTab = tab;
+
+          // Remover clases de estado activo y aplicar clases de estado inactivo a todas las pestañas
           document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.classList.remove('bg-amber-500', 'text-slate-950');
-            btn.classList.add('text-slate-400');
+            btn.classList.remove('bg-amber-400', 'bg-amber-500', 'text-slate-950', 'font-black', 'shadow-md', 'cursor-default', 'text-slate-400');
+            btn.classList.add('text-slate-100', 'hover:text-white', 'font-bold', 'cursor-pointer');
           });
 
+          // Aplicar clases de estado activo exclusivamente a la pestaña seleccionada
           const activeBtn = document.getElementById('tab-' + tab);
           if (activeBtn) {
-            activeBtn.classList.add('bg-amber-500', 'text-slate-950');
-            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.remove('text-slate-100', 'hover:text-white', 'font-bold', 'cursor-pointer', 'text-slate-400');
+            activeBtn.classList.add('bg-amber-400', 'text-slate-950', 'font-black', 'shadow-md', 'cursor-default');
           }
 
           // Control dinámico de visibilidad del botón de exportar piezas
@@ -1824,7 +2044,7 @@
               paginationButtons.appendChild(createPageBtn(1, 1 === currentPage));
               if (startPage > 2) {
                 const dots = document.createElement('span');
-                dots.className = 'px-1 text-slate-500 font-bold text-xs select-none';
+                dots.className = 'px-1 text-slate-300 font-bold text-xs select-none';
                 dots.innerText = '...';
                 paginationButtons.appendChild(dots);
               }
@@ -1837,7 +2057,7 @@
             if (endPage < totalPages) {
               if (endPage < totalPages - 1) {
                 const dots = document.createElement('span');
-                dots.className = 'px-1 text-slate-500 font-bold text-xs select-none';
+                dots.className = 'px-1 text-slate-300 font-bold text-xs select-none';
                 dots.innerText = '...';
                 paginationButtons.appendChild(dots);
               }
@@ -1854,7 +2074,7 @@
           if (isActive) {
             btn.className = 'w-8 h-8 rounded-lg text-xs font-black bg-amber-500 text-slate-950 shadow-md cursor-default';
           } else {
-            btn.className = 'w-8 h-8 rounded-lg text-xs font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white border border-slate-700 transition-all cursor-pointer';
+            btn.className = 'w-8 h-8 rounded-lg text-xs font-bold text-white bg-slate-750 hover:bg-slate-700 hover:text-white border border-slate-600 transition-all cursor-pointer';
           }
           return btn;
         }
@@ -1875,7 +2095,8 @@
           // Validación estricta: Bloquear cambio a "En Venta" si no tiene precio público
           if (newStatus === 'En Venta') {
             const priceInput = document.getElementById('precio-publico-' + uid);
-            const currentPrice = priceInput && priceInput.value !== '' ? parseFloat(priceInput.value) : parseFloat(item.precio_publico);
+            const rawVal = priceInput && priceInput.value ? priceInput.value.replace(/[^0-9.]/g, '') : '';
+            const currentPrice = rawVal !== '' ? parseFloat(rawVal) : parseFloat(String(item.precio_publico || '').replace(/[^0-9.]/g, ''));
             if (isNaN(currentPrice) || currentPrice <= 0) {
               alert('⚠️ Acción Bloqueada: Ninguna aeronave o pieza puede publicarse si no tiene asignado un "Precio Público". Por favor, ingrese un precio válido.');
               const selectElem = document.getElementById('status-select-' + uid);
@@ -2048,7 +2269,7 @@
 
           // Documentos — sólo visible para aeronaves
           const docsDiv = document.getElementById('detDocs');
-          const docsCard = docsDiv.closest('.bg-\\[\\#040812\\]');
+          const docsCard = document.getElementById('detDocsCard') || docsDiv.closest('.bg-slate-850');
           if (docsCard) docsCard.style.display = isAircraft ? 'block' : 'none';
           docsDiv.innerHTML = '';
           if (isAircraft) {
@@ -2059,7 +2280,7 @@
               docsDiv.innerHTML += `<a href="${item.damage_history_url}" target="_blank" class="px-3 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-lg flex items-center gap-1.5 font-bold transition-all">📄 Historial de Daños PDF</a>`;
             }
             if (!item.log_books_url && !item.damage_history_url) {
-              docsDiv.innerHTML = '<span class="text-slate-500 italic">No hay documentos PDF adjuntos en este registro</span>';
+              docsDiv.innerHTML = '<span class="text-slate-300 italic font-medium">No hay documentos PDF adjuntos en este registro</span>';
             }
           }
 
@@ -2072,11 +2293,11 @@
           if (isAircraft) {
             galleryDiv.innerHTML = `
               <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-[#040812] p-3 rounded-xl border border-slate-800">
+                <div class="bg-slate-800 p-3 rounded-xl border border-slate-600">
                   <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider block mb-2">Vistas de Exterior</span>
                   <div class="flex items-center gap-2 overflow-x-auto pb-1 min-h-[70px]" id="extImages"></div>
                 </div>
-                <div class="bg-[#040812] p-3 rounded-xl border border-slate-800">
+                <div class="bg-slate-800 p-3 rounded-xl border border-slate-600">
                   <span class="text-[10px] font-bold text-sky-400 uppercase tracking-wider block mb-2">Vistas de Interior / Cabina</span>
                   <div class="flex items-center gap-2 overflow-x-auto pb-1 min-h-[70px]" id="intImages"></div>
                 </div>
@@ -2089,7 +2310,7 @@
             images.forEach((imgUrl, index) => {
               const img = document.createElement('img');
               img.src = imgUrl;
-              img.className = 'w-20 h-16 object-cover rounded-lg border border-slate-700 cursor-pointer hover:border-amber-500 transition-all flex-shrink-0';
+              img.className = 'w-20 h-16 object-cover rounded-lg border border-slate-600 cursor-pointer hover:border-amber-400 transition-all flex-shrink-0';
               img.onclick = () => openGalleryModal(uid, imgUrl);
 
               if (index % 2 === 0 || images.length === 1) {
@@ -2099,17 +2320,17 @@
               }
             });
 
-            if (!extContainer.hasChildNodes()) extContainer.innerHTML = '<span class="text-slate-500 text-[11px] italic">Sin fotos exteriores</span>';
-            if (!intContainer.hasChildNodes()) intContainer.innerHTML = '<span class="text-slate-500 text-[11px] italic">Sin fotos interiores</span>';
+            if (!extContainer.hasChildNodes()) extContainer.innerHTML = '<span class="text-slate-300 text-[11px] font-medium italic">Sin fotos exteriores</span>';
+            if (!intContainer.hasChildNodes()) intContainer.innerHTML = '<span class="text-slate-300 text-[11px] font-medium italic">Sin fotos interiores</span>';
 
           } else {
             if (images.length === 0) {
-              galleryDiv.innerHTML = '<div class="py-4 px-2 w-full text-center text-slate-500 italic text-xs">Esta pieza fue registrada sin fotografías.</div>';
+              galleryDiv.innerHTML = '<div class="py-4 px-2 w-full text-center text-slate-300 italic font-medium text-xs">Esta pieza fue registrada sin fotografías.</div>';
             } else {
               images.forEach(imgUrl => {
                 const img = document.createElement('img');
                 img.src = imgUrl;
-                img.className = 'w-20 h-16 object-cover rounded-lg border border-slate-700 cursor-pointer hover:border-amber-500 transition-all';
+                img.className = 'w-20 h-16 object-cover rounded-lg border border-slate-600 cursor-pointer hover:border-amber-400 transition-all';
                 img.onclick = () => openGalleryModal(uid, imgUrl);
                 galleryDiv.appendChild(img);
               });

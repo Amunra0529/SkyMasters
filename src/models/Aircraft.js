@@ -9,16 +9,34 @@
 
 const { pool } = require('../config/db');
 
+const VALID_ESTADOS = new Set(['En Espera', 'En Venta', 'Vendido']);
+
+function sanitizeStr(val, maxLen = 200) {
+  if (val === undefined || val === null) return '';
+  return String(val).replace(/<[^>]*>/g, '').replace(/[<>]/g, '').replace(/javascript:/gi, '').trim().slice(0, maxLen);
+}
+
+function safePositiveFloat(val, fallback = null) {
+  if (val === undefined || val === null || String(val).trim() === '') return fallback;
+  const str = String(val).replace(/,/g, '').trim();
+  if (/[eE+\-]/.test(str) || !/^\d+(\.\d+)?$/.test(str)) return fallback;
+  const num = Number(str);
+  return Number.isFinite(num) && num >= 0 ? num : fallback;
+}
+
 class Aircraft {
   /**
    * Buscar vendedor por correo o insertar uno nuevo
    */
   static async findOrInsertVendedor(connection, vendedorData) {
-    const { nombre, apellido, telefono, correo } = vendedorData;
-    if (correo && correo.trim() !== '') {
+    const nombre = sanitizeStr(vendedorData.nombre, 80) || 'Cliente';
+    const apellido = sanitizeStr(vendedorData.apellido, 80);
+    const telefono = sanitizeStr(vendedorData.telefono, 25);
+    const correo = sanitizeStr(vendedorData.correo, 120).toLowerCase();
+    if (correo !== '') {
       const [existing] = await connection.query(
         'SELECT id FROM vendedores WHERE correo = ? LIMIT 1',
-        [correo.trim()]
+        [correo]
       );
       if (existing.length > 0) {
         return existing[0].id;
@@ -26,7 +44,7 @@ class Aircraft {
     }
     const [result] = await connection.query(
       'INSERT INTO vendedores (nombre, apellido, telefono, correo) VALUES (?, ?, ?, ?)',
-      [nombre || 'Cliente', apellido || '', telefono || '', correo || '']
+      [nombre, apellido, telefono, correo]
     );
     return result.insertId;
   }
@@ -62,9 +80,10 @@ class Aircraft {
       const tieneLogBooks = (data.tiene_log_books === '1' || data.tiene_log_books === 1 || data.tiene_log_books === 'true') ? 1 : 0;
       const tieneDamageHistory = (data.tiene_damage_history === '1' || data.tiene_damage_history === 1 || data.tiene_damage_history === 'true') ? 1 : 0;
 
-      const precioInterno = parseFloat(data.precio_interno) || 0.00;
-      const precioPublico = (data.precio_publico && parseFloat(data.precio_publico) > 0) ? parseFloat(data.precio_publico) : null;
-      const estado = data.estado || 'En Espera';
+      const precioInterno = safePositiveFloat(data.precio_interno, 0.00);
+      const parsedPub = safePositiveFloat(data.precio_publico, null);
+      const precioPublico = (parsedPub !== null && parsedPub > 0) ? parsedPub : null;
+      const estado = VALID_ESTADOS.has(data.estado) ? data.estado : 'En Espera';
 
       const [aeronaveResult] = await connection.query(
         `INSERT INTO aeronaves (
@@ -74,13 +93,13 @@ class Aircraft {
           precio_interno, precio_publico, estado
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
-          codigoPublico,
+          sanitizeStr(codigoPublico, 100),
           vendedorId,
-          data.ubicacion_residencia || '',
-          data.anio_fabricacion || data.anio || null,
-          data.horas_totales || data.horas_vuelo || null,
-          data.horas_motores || null,
-          data.horas_turbinas || null,
+          sanitizeStr(data.ubicacion_residencia, 150),
+          safePositiveFloat(data.anio_fabricacion || data.anio, null),
+          safePositiveFloat(data.horas_totales || data.horas_vuelo, null),
+          sanitizeStr(data.horas_motores, 40) || null,
+          sanitizeStr(data.horas_turbinas, 40) || null,
           tieneLogBooks,
           logBooksUrl,
           tieneDamageHistory,
@@ -146,10 +165,11 @@ class Aircraft {
       });
 
       const rawPn = data.part_number || data.modelo || '';
-      const partNumber = rawPn.toString().replace(/^(pieza\s*p\/n\s*:?|repuesto\s*p\/n\s*:?|p\/n\s*:?|part\s*number\s*:?)\s*/i, '').trim();
-      const precioInterno = parseFloat(data.precio_interno || data.precio) || 0.00;
-      const precioPublico = (data.precio_publico && parseFloat(data.precio_publico) > 0) ? parseFloat(data.precio_publico) : null;
-      const estado = data.estado || 'En Espera';
+      const partNumber = sanitizeStr(rawPn.toString().replace(/^(pieza\s*p\/n\s*:?|repuesto\s*p\/n\s*:?|p\/n\s*:?|part\s*number\s*:?)\s*/i, ''), 100);
+      const precioInterno = safePositiveFloat(data.precio_interno || data.precio, 0.00);
+      const parsedPub = safePositiveFloat(data.precio_publico, null);
+      const precioPublico = (parsedPub !== null && parsedPub > 0) ? parsedPub : null;
+      const estado = VALID_ESTADOS.has(data.estado) ? data.estado : 'En Espera';
 
       const [piezaResult] = await connection.query(
         `INSERT INTO piezas (
@@ -158,7 +178,7 @@ class Aircraft {
         [
           partNumber,
           vendedorId,
-          data.descripcion || '',
+          sanitizeStr(data.descripcion, 2000),
           precioInterno,
           precioPublico,
           estado
@@ -412,6 +432,9 @@ class Aircraft {
    */
   static async updateStatus(tipo, id, newStatus) {
     try {
+      if (!VALID_ESTADOS.has(newStatus)) {
+        throw new Error('Estado comercial inválido.');
+      }
       const table = (tipo === 'part' || tipo === 'pieza') ? 'piezas' : 'aeronaves';
       if (newStatus === 'En Venta') {
         const [rows] = await pool.query(`SELECT precio_publico FROM ${table} WHERE id = ? LIMIT 1`, [id]);
@@ -433,7 +456,7 @@ class Aircraft {
   static async updatePrecioPublico(tipo, id, precioPublico) {
     try {
       const table = (tipo === 'part' || tipo === 'pieza') ? 'piezas' : 'aeronaves';
-      const val = (precioPublico !== null && precioPublico !== undefined && precioPublico !== '') ? parseFloat(precioPublico) : null;
+      const val = safePositiveFloat(precioPublico, null);
       await pool.query(`UPDATE ${table} SET precio_publico = ? WHERE id = ?`, [val, id]);
       return true;
     } catch (error) {
@@ -452,10 +475,10 @@ class Aircraft {
 
       if (data.tipo === 'pieza' || data.tipo === 'part') {
         const rawPn = data.part_number || data.modelo || `SKY-PAR-${id}`;
-        const pn = rawPn.toString().replace(/^(pieza\s*p\/n\s*:?|repuesto\s*p\/n\s*:?|p\/n\s*:?|part\s*number\s*:?)\s*/i, '').trim();
-        const pPub = (data.precio_publico !== undefined && data.precio_publico !== '' && data.precio_publico !== null) ? parseFloat(data.precio_publico) : null;
-        const pInt = parseFloat(data.precio_interno) || 0;
-        const estado = data.estado || 'En Espera';
+        const pn = sanitizeStr(rawPn.toString().replace(/^(pieza\s*p\/n\s*:?|repuesto\s*p\/n\s*:?|p\/n\s*:?|part\s*number\s*:?)\s*/i, ''), 100);
+        const pPub = safePositiveFloat(data.precio_publico, null);
+        const pInt = safePositiveFloat(data.precio_interno, 0);
+        const estado = VALID_ESTADOS.has(data.estado) ? data.estado : 'En Espera';
 
         // Validación estricta: No publicar si no tiene precio público
         if (estado === 'En Venta' && (pPub === null || pPub <= 0)) {
@@ -464,7 +487,7 @@ class Aircraft {
 
         await connection.query(
           `UPDATE piezas SET part_number = ?, descripcion = ?, precio_interno = ?, precio_publico = ?, estado = ? WHERE id = ?`,
-          [pn, data.descripcion || '', pInt, pPub, estado, id]
+          [pn, sanitizeStr(data.descripcion, 2000), pInt, pPub, estado, id]
         );
 
         // Actualizar datos del vendedor si se enviaron
@@ -472,7 +495,7 @@ class Aircraft {
         if (pzRows.length > 0 && pzRows[0].vendedor_id) {
           await connection.query(
             `UPDATE vendedores SET nombre = ?, apellido = ?, telefono = ?, correo = ? WHERE id = ?`,
-            [data.vendedor_nombre || '', data.vendedor_apellido || '', data.vendedor_telefono || '', data.vendedor_correo || '', pzRows[0].vendedor_id]
+            [sanitizeStr(data.vendedor_nombre, 80), sanitizeStr(data.vendedor_apellido, 80), sanitizeStr(data.vendedor_telefono, 25), sanitizeStr(data.vendedor_correo, 120).toLowerCase(), pzRows[0].vendedor_id]
           );
         }
 
@@ -492,9 +515,9 @@ class Aircraft {
           );
         }
       } else {
-        const pPub = (data.precio_publico !== undefined && data.precio_publico !== '' && data.precio_publico !== null) ? parseFloat(data.precio_publico) : null;
-        const pInt = parseFloat(data.precio_interno) || 0;
-        const estado = data.estado || 'En Espera';
+        const pPub = safePositiveFloat(data.precio_publico, null);
+        const pInt = safePositiveFloat(data.precio_interno, 0);
+        const estado = VALID_ESTADOS.has(data.estado) ? data.estado : 'En Espera';
 
         // Validación estricta: No publicar si no tiene precio público
         if (estado === 'En Venta' && (pPub === null || pPub <= 0)) {
@@ -512,12 +535,12 @@ class Aircraft {
           precio_publico = ?, 
           estado = ?`;
         const params = [
-          data.modelo || data.codigo_publico,
-          data.anio || data.anio_fabricacion || null,
-          data.horas_vuelo || data.horas_totales || null,
-          data.horas_motores || null,
-          data.horas_turbinas || null,
-          data.ubicacion || data.ubicacion_residencia || '',
+          sanitizeStr(data.modelo || data.codigo_publico, 100),
+          safePositiveFloat(data.anio || data.anio_fabricacion, null),
+          safePositiveFloat(data.horas_vuelo || data.horas_totales, null),
+          sanitizeStr(data.horas_motores, 40) || null,
+          sanitizeStr(data.horas_turbinas, 40) || null,
+          sanitizeStr(data.ubicacion || data.ubicacion_residencia, 150),
           pInt,
           pPub,
           estado
@@ -542,7 +565,7 @@ class Aircraft {
         if (aeroRows.length > 0 && aeroRows[0].vendedor_id) {
           await connection.query(
             `UPDATE vendedores SET nombre = ?, apellido = ?, telefono = ?, correo = ? WHERE id = ?`,
-            [data.vendedor_nombre || '', data.vendedor_apellido || '', data.vendedor_telefono || '', data.vendedor_correo || '', aeroRows[0].vendedor_id]
+            [sanitizeStr(data.vendedor_nombre, 80), sanitizeStr(data.vendedor_apellido, 80), sanitizeStr(data.vendedor_telefono, 25), sanitizeStr(data.vendedor_correo, 120).toLowerCase(), aeroRows[0].vendedor_id]
           );
         }
 
