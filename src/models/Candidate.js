@@ -122,7 +122,8 @@ class Candidate {
         city,
         has_license,
         languages,
-        has_passport
+        has_passport,
+        resume_url
       } = data;
 
       if (!full_name && (first_name || last_name)) {
@@ -141,7 +142,8 @@ class Candidate {
              city = COALESCE(?, city),
              has_license = COALESCE(?, has_license),
              languages = COALESCE(?, languages),
-             has_passport = COALESCE(?, has_passport)
+             has_passport = COALESCE(?, has_passport),
+             resume_url = COALESCE(?, resume_url)
          WHERE id = ?`,
         [
           first_name || null,
@@ -155,6 +157,7 @@ class Candidate {
           has_license || null,
           languages || null,
           has_passport || null,
+          resume_url || null,
           id
         ]
       );
