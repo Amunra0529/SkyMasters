@@ -5,15 +5,1203 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof title !== 'undefined' ? title : 'Gestión de Operaciones Charters | SkyMaster Admin' %></title>
   <link rel="stylesheet" href="/css/styles.css">
+  <style id="skymaster-light-theme">
+    /* ========================================================
+       PALETA OFICIAL SKYMASTER - LIGHT MODE (ENCAPSULADA)
+       Usar este bloque :root para unificar luego en public/css/styles.css
+       ======================================================== */
+    :root {
+      /* Tokens Oficiales Light Mode */
+      --bg-main: #FFFFFF;           /* Fondo principal (Blanco) */
+      --bg-alt: #F8FAFC;            /* Secciones alternas (Blanco roto) */
+      --bg-soft: #EFF6FF;           /* Fondos suaves (Azul claro) */
+      --text-primary: #0F172A;      /* Texto principal (Carbón) */
+      --text-secondary: #64748B;    /* Texto secundario (Gris) */
+      --border-color: #E2E8F0;      /* Bordes (Gris borde) */
+      --brand-primary: #2563EB;     /* Color principal (Azul real brillante) */
+      --brand-hover: #1D4ED8;       /* Hover principal (Azul oscuro) */
+      --accent-gold-token: #F59E0B; /* Acento (Dorado) */
+      --color-success: #16A34A;     /* Estado éxito */
+      --color-warning: #B45309;     /* Estado alerta */
+      --color-error: #DC2626;       /* Estado error */
+
+      /* Mapeo a variables existentes de public/css/styles.css */
+      --primary-navy: #FFFFFF;
+      --secondary-navy: #F8FAFC;
+      --surface-navy: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --card-border: #E2E8F0;
+
+      --accent-gold: #F59E0B;
+      --accent-gold-hover: #B45309;
+      --accent-cyan: #2563EB;
+      --accent-cyan-glow: rgba(37, 99, 235, 0.16);
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-dim: #64748B;
+
+      --status-success: #16A34A;
+      --status-warning: #B45309;
+      --status-info: #2563EB;
+      --status-danger: #DC2626;
+
+      /* Auxiliares WCAG AA para texto pequeño sobre fondos claros */
+      --text-success-aa: #15803D;
+      --text-warning-aa: #B45309;
+      --text-error-aa: #DC2626;
+
+      --shadow-subtle: 0 4px 16px -4px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-elevated: 0 14px 32px -10px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-glow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    body.operaciones-page {
+      background-color: var(--bg-alt);
+      color: var(--text-primary);
+      overflow-x: clip;
+    }
+
+    /* ========================================================
+       NAVBAR ADMIN ORIGINAL OSCURO (PRESERVADO) Y FOOTER LIGHT MODE
+       (Sin modificar views/partials/* ni public/css/styles.css)
+       ======================================================== */
+    body.operaciones-page .skymaster-navbar {
+      --primary-navy: #070d1e;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-gold: #c5a059;
+      --text-main: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+      isolation: isolate;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-select: none;
+      background: rgba(7, 13, 30, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.25) !important;
+      box-shadow: 0 4px 20px rgba(7, 13, 30, 0.16);
+    }
+
+    body.operaciones-page .skymaster-navbar * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.operaciones-page .skymaster-navbar .nav-container {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+    }
+
+    body.operaciones-page .nav-links li {
+      list-style: none;
+      background: transparent;
+    }
+
+    body.operaciones-page .nav-links a {
+      color: rgba(248, 250, 252, 0.88);
+      font-weight: 500;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    body.operaciones-page .nav-links a:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    body.operaciones-page .nav-links a:hover,
+    body.operaciones-page .nav-links a.active {
+      color: #ffffff;
+      background: transparent;
+    }
+
+    body.operaciones-page .nav-links a:hover {
+      color: #f3d79e;
+    }
+
+    body.operaciones-page .nav-links a.active::after {
+      background: #c5a059;
+    }
+
+    body.operaciones-page .nav-icon-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    body.operaciones-page .nav-icon-btn:hover {
+      background: rgba(197, 160, 89, 0.15);
+      border-color: #c5a059;
+      color: #c5a059;
+      box-shadow: 0 4px 12px rgba(197, 160, 89, 0.25);
+    }
+
+    body.operaciones-page .nav-icon-btn[href="/auth/logout"] {
+      border-color: rgba(239, 68, 68, 0.4) !important;
+      color: #fca5a5 !important;
+    }
+
+    body.operaciones-page .nav-icon-btn[href="/auth/logout"]:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444 !important;
+      color: #fca5a5 !important;
+    }
+
+    @media (max-width: 900px) {
+      body.operaciones-page .nav-links {
+        background: #070d1e;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 16px 35px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    body.operaciones-page .skymaster-footer {
+      background: var(--bg-main);
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    body.operaciones-page .footer-logo-img {
+      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
+    }
+
+    body.operaciones-page .footer-col h4 {
+      color: var(--text-primary);
+    }
+
+    body.operaciones-page .footer-col p,
+    body.operaciones-page .footer-col ul li a {
+      color: var(--text-secondary);
+    }
+
+    body.operaciones-page .footer-col ul li a:hover {
+      color: var(--brand-hover);
+    }
+
+    body.operaciones-page .footer-col a[href^="tel:"] {
+      color: var(--text-warning-aa) !important;
+    }
+
+    body.operaciones-page .footer-bottom {
+      border-top-color: var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    /* Encabezado de página */
+    body.operaciones-page .hero-title {
+      color: var(--text-primary);
+    }
+
+    body.operaciones-page .hero-subtitle {
+      color: var(--text-secondary);
+    }
+
+    /* Contenedor y tabla de operaciones */
+    body.operaciones-page .card.table-container {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    body.operaciones-page .card.table-container:hover {
+      transform: none;
+      border-color: var(--border-color);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .ops-table-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-ops-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      background: var(--brand-primary);
+      border: 1px solid var(--brand-primary);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+      white-space: nowrap;
+    }
+
+    .btn-ops-pdf:hover,
+    .btn-ops-pdf:focus-visible {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+      outline: none;
+    }
+
+    .btn-ops-pdf svg {
+      flex-shrink: 0;
+    }
+
+    .sm-ops-scope .sm-btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      background: var(--sm-soft);
+      border: 1px solid #BFDBFE;
+      color: var(--sm-primary-hover);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sm-ops-scope .sm-btn-pdf:hover,
+    .sm-ops-scope .sm-btn-pdf:focus-visible {
+      background: var(--sm-primary);
+      border-color: var(--sm-primary);
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    .ops-table-header .card-title {
+      color: var(--text-primary);
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .ops-table-accent-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-gold-token);
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+
+    body.operaciones-page .table th {
+      background: var(--bg-alt);
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 700;
+    }
+
+    body.operaciones-page .table td {
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    body.operaciones-page .table tbody tr:nth-child(odd) td {
+      background: var(--bg-main);
+    }
+
+    body.operaciones-page .table tbody tr:nth-child(even) td {
+      background: var(--bg-alt);
+    }
+
+    body.operaciones-page .table tbody tr:hover td {
+      background: var(--bg-soft);
+    }
+
+    /* Badges semánticos WCAG AA */
+    body.operaciones-page .badge {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border-width: 1px;
+      border-style: solid;
+    }
+
+    body.operaciones-page .badge-success {
+      background: #F0FDF4;
+      border-color: var(--color-success);
+      color: var(--text-success-aa);
+    }
+
+    body.operaciones-page .badge-warning {
+      background: #FFFBEB;
+      border-color: var(--color-warning);
+      color: var(--color-warning);
+    }
+
+    body.operaciones-page .badge-info,
+    body.operaciones-page .badge-primary {
+      background: var(--bg-soft);
+      border-color: #BFDBFE;
+      color: var(--brand-hover);
+    }
+
+    body.operaciones-page .badge-danger {
+      background: #FEF2F2;
+      border-color: var(--color-error);
+      color: var(--color-error);
+    }
+
+    .ops-flight-id {
+      color: var(--text-warning-aa);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .ops-date-dep {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ops-date-ret {
+      font-weight: 600;
+      color: var(--brand-hover);
+    }
+
+    /* Botones Outline en Light Mode */
+    body.operaciones-page .btn-outline {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    body.operaciones-page .btn-outline:hover {
+      background: var(--bg-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-hover);
+    }
+
+    /* ========================================================
+       MODAL MINIMALISTA "DETALLES DE LA SOLICITUD"
+       Encapsulado estrictamente dentro de .sm-ops-scope
+       ======================================================== */
+    .sm-ops-scope {
+      --sm-bg: #FFFFFF;
+      --sm-surface: #F8FAFC;
+      --sm-soft: #EFF6FF;
+      --sm-text: #0F172A;
+      --sm-muted: #64748B;
+      --sm-border: #E2E8F0;
+      --sm-primary: #2563EB;
+      --sm-primary-hover: #1D4ED8;
+      --sm-accent: #F59E0B;
+      --sm-success: #16A34A;
+      --sm-warning: #B45309;
+      --sm-danger: #DC2626;
+    }
+
+    .sm-ops-scope.details-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .sm-ops-scope .details-content {
+      background: var(--sm-bg);
+      border: 1px solid var(--sm-border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+      position: relative;
+      transform: translateY(10px) scale(0.99);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.2), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+      color: var(--sm-text);
+      font-family: var(--font-sans);
+    }
+
+    /* Cabecera limpia */
+    .sm-ops-scope .sm-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem 1.75rem 1.15rem;
+      border-bottom: 1px solid var(--sm-border);
+      background: var(--sm-bg);
+      flex-shrink: 0;
+    }
+
+    .sm-ops-scope .sm-modal-heading-group {
+      min-width: 0;
+    }
+
+    .sm-ops-scope .sm-modal-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .sm-ops-scope .sm-modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--sm-text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin: 0;
+      font-family: var(--font-display);
+    }
+
+    .sm-ops-scope .sm-id-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.6rem;
+      border-radius: 9999px;
+      background: #FFFBEB;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--sm-warning);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+
+    .sm-ops-scope .sm-modal-meta {
+      color: var(--sm-muted);
+      font-size: 0.81rem;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+    }
+
+    .sm-ops-scope .close-modal {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--sm-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sm-ops-scope .close-modal:hover,
+    .sm-ops-scope .close-modal:focus-visible {
+      background: var(--sm-surface);
+      border-color: var(--sm-border);
+      color: var(--sm-text);
+      outline: none;
+    }
+
+    /* Cuerpo con scroll interno y 2 columnas con divisor fino */
+    .sm-ops-scope .sm-modal-body {
+      padding: 1.5rem 1.75rem;
+      overflow-y: auto;
+      flex: 1 1 auto;
+    }
+
+    .sm-ops-scope .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .sm-ops-scope .sm-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      min-width: 0;
+    }
+
+    .sm-ops-scope .sm-col-left {
+      padding-right: 1.75rem;
+      border-right: 1px solid var(--sm-border);
+    }
+
+    .sm-ops-scope .sm-col-right {
+      padding-left: 1.75rem;
+    }
+
+    /* Bloques limpios sin cajas pesadas */
+    .sm-ops-scope .sm-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sm-ops-scope .sm-section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sm-muted);
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--sm-border);
+    }
+
+    /* Pares label / valor tabulares y compactos */
+    .sm-ops-scope .sm-dl {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    .sm-ops-scope .detail-item {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0.65rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .sm-ops-scope .detail-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .sm-ops-scope .detail-label {
+      color: var(--sm-muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .sm-ops-scope .detail-value {
+      color: var(--sm-text);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .sm-ops-scope .detail-spec-value {
+      color: var(--sm-text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sm-ops-scope .sm-link {
+      color: var(--sm-primary);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sm-ops-scope .sm-link:hover,
+    .sm-ops-scope .sm-link:focus-visible {
+      color: var(--sm-primary-hover);
+      border-bottom-color: var(--sm-primary-hover);
+      outline: none;
+    }
+
+    .sm-ops-scope .sm-type-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      background: var(--sm-soft);
+      color: var(--sm-primary-hover);
+      border: 1px solid #BFDBFE;
+      width: fit-content;
+    }
+
+    .sm-ops-scope .sm-type-pill.is-carga {
+      background: #FFFBEB;
+      color: var(--sm-warning);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .sm-ops-scope .sm-spec-note {
+      color: var(--sm-muted);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      margin: 0.75rem 0 0;
+    }
+
+    /* Bloque editorial para comentarios */
+    .sm-ops-scope .sm-notes-block {
+      background: var(--sm-surface);
+      border-left: 2.5px solid #CBD5E1;
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1rem;
+      color: var(--sm-text);
+      font-size: 0.86rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      min-height: 76px;
+    }
+
+    /* Footer minimalista */
+    .sm-ops-scope .sm-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      padding: 0.95rem 1.75rem;
+      border-top: 1px solid var(--sm-border);
+      background: var(--sm-bg);
+      flex-shrink: 0;
+    }
+
+    .sm-ops-scope .sm-modal-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-right: auto;
+    }
+
+    .sm-ops-scope .sm-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      background: var(--sm-bg);
+      border: 1px solid var(--sm-border);
+      color: var(--sm-text);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sm-ops-scope .sm-btn-ghost:hover,
+    .sm-ops-scope .sm-btn-ghost:focus-visible {
+      background: var(--sm-surface);
+      border-color: #CBD5E1;
+      color: var(--sm-text);
+      outline: none;
+    }
+
+    /* Scrollbar sutil dentro del modal */
+    .sm-ops-scope .sm-modal-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sm-ops-scope .sm-modal-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sm-ops-scope .sm-modal-body::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    @media (max-width: 720px) {
+      .sm-ops-scope.details-modal {
+        padding: 0.75rem;
+      }
+
+      .sm-ops-scope .sm-modal-header,
+      .sm-ops-scope .sm-modal-body,
+      .sm-ops-scope .sm-modal-footer {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .sm-ops-scope .details-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .sm-ops-scope .sm-col-left {
+        padding-right: 0;
+        padding-bottom: 1.5rem;
+        border-right: none;
+        border-bottom: 1px solid var(--sm-border);
+      }
+
+      .sm-ops-scope .sm-col-right {
+        padding-left: 0;
+      }
+
+      .sm-ops-scope .detail-item {
+        grid-template-columns: 96px minmax(0, 1fr);
+      }
+    }
+
+    /* Botones minimalistas de acción en tabla */
+    .action-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-width: 145px;
+    }
+
+    .btn-mini-detail {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: none;
+      border: none;
+      color: var(--brand-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      letter-spacing: 0.02em;
+      padding: 0.2rem 0;
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-align: left;
+      white-space: nowrap;
+      width: fit-content;
+    }
+
+    .btn-mini-detail:hover {
+      color: var(--brand-hover);
+      border-bottom-color: var(--brand-hover);
+      transform: translateX(2px);
+    }
+
+    .btn-mini-detail svg {
+      flex-shrink: 0;
+    }
+
+    .status-mini-form {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .status-mini-select {
+      flex: 1;
+      background: var(--bg-main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 0.45rem center;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      padding: 0.35rem 1.6rem 0.35rem 0.55rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+    }
+
+    .status-mini-select:hover,
+    .status-mini-select:focus {
+      background-color: var(--bg-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-hover);
+    }
+
+    .btn-mini-apply {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-primary);
+      border: 1px solid var(--brand-primary);
+      border-radius: 6px;
+      color: #FFFFFF;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .btn-mini-apply:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+  </style>
 </head>
-<body>
+<body class="operaciones-page">
 
   <!-- Inclusión de Barra de Navegación Administrativa -->
   <%- include('../partials/navbar_admin') %>
 
   <!-- Espacio para diseño: Jesus - Gestión de Operaciones Charters -->
   <main class="main-content">
+    <div style="margin-bottom: 2.5rem;">
+      <h1 class="hero-title" style="font-size: 2.4rem; margin-bottom: 0.5rem; text-align: left;">Operaciones Charters</h1>
+      <p class="hero-subtitle" style="margin-bottom: 0; text-align: left; max-width: none;">Administra detalladamente las solicitudes y monitorea el estado de los vuelos privados.</p>
+    </div>
+
+    <div class="card table-container" style="padding: 0; overflow: hidden;">
+      <div class="ops-table-header">
+        <h3 class="card-title"><span class="ops-table-accent-dot"></span>Listado General de Cotizaciones</h3>
+        <a href="/charters/admin/operaciones/pdf" target="_blank" rel="noopener" class="btn-ops-pdf" title="Exportar reporte completo de operaciones en PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 18 15 15"></polyline>
+          </svg>
+          <span>Exportar PDF</span>
+        </a>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID & Registro</th>
+              <th>Cliente & Ubicación</th>
+              <th>Tipo & Ruta</th>
+              <th>Fechas (Salida &rarr; Regreso)</th>
+              <th>Estado</th>
+              <th>Acciones Rápidas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (typeof flights !== 'undefined' && flights.length > 0) { %>
+              <% flights.forEach(flight => { %>
+                <tr>
+                  <td>
+                    <span class="ops-flight-id">#<%= flight.id %></span><br>
+                    <% 
+                      let createdDate = 'Desconocido';
+                      if (flight.created_at) {
+                        const cDate = new Date(flight.created_at);
+                        if (!isNaN(cDate.getTime())) {
+                          createdDate = cDate.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit' });
+                        }
+                      }
+                    %>
+                    <small style="color: var(--text-muted);"><%= createdDate %></small>
+                  </td>
+                  <td>
+                    <strong><%= flight.nombre || 'Desconocido' %></strong><br>
+                    <small style="color: var(--text-muted);">
+                      <% if (flight.compañia) { %><%= flight.compañia %> - <% } %>
+                      <%= flight.pais || 'Sin país' %>
+                    </small>
+                  </td>
+                  <td>
+                    <div style="margin-bottom: 0.25rem;">
+                      <% if(flight.tipo_solicitud === 'carga') { %>
+                        <span class="badge badge-warning">📦 Carga</span>
+                      <% } else { %>
+                        <span class="badge badge-primary">✈️ Pasajeros</span>
+                      <% } %>
+                    </div>
+                    <div style="font-weight: 500; font-size: 0.85rem;"><%= flight.origen || 'N/A' %> &rarr; <%= flight.destino || 'N/A' %></div>
+                  </td>
+                  <td>
+                    <% 
+                      const formatD = (d) => {
+                        if(!d) return null;
+                        const dateObj = new Date(d);
+                        if(isNaN(dateObj.getTime())) return null;
+                        dateObj.setMinutes(dateObj.getMinutes() + dateObj.getTimezoneOffset());
+                        return dateObj.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+                      };
+                      const sDate = formatD(flight.fecha_salida) || 'No definida';
+                      const rDate = formatD(flight.fecha_regreso);
+                    %>
+                    <div class="ops-date-dep">S: <%= sDate %> <span style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 500;"><%= flight.hora_salida || '' %></span></div>
+                    <% if(rDate) { %>
+                      <div class="ops-date-ret">R: <%= rDate %> <span style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 500;"><%= flight.hora_regreso || '' %></span></div>
+                    <% } else { %>
+                      <div style="color: var(--text-secondary); font-size: 0.8rem;">Solo ida</div>
+                    <% } %>
+                  </td>
+                  <td>
+                    <% 
+                      let badgeClass = 'badge-info';
+                      let statusText = 'Pendiente';
+                      
+                      if (flight.estado === 'pendiente') { badgeClass = 'badge-warning'; statusText = 'Pendiente'; }
+                      else if (flight.estado === 'confirmado') { badgeClass = 'badge-info'; statusText = 'Confirmado'; }
+                      else if (flight.estado === 'en_vuelo') { badgeClass = 'badge-success'; statusText = 'En Vuelo'; }
+                      else if (flight.estado === 'completado') { badgeClass = 'badge-success'; statusText = 'Completado'; }
+                      else if (flight.estado === 'cancelado') { badgeClass = 'badge-danger'; statusText = 'Cancelado'; }
+                    %>
+                    <span class="badge <%= badgeClass %>" style="padding: 0.4rem 0.75rem;"><%= statusText %></span>
+                  </td>
+                  <td>
+                    <div class="action-cell">
+                      <!-- Enlace minimalista para ver detalles -->
+                      <button type="button" class="btn-mini-detail" data-flight="<%= encodeURIComponent(JSON.stringify(flight)) %>" onclick="openDetailsFromButton(this)">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        Ver detalles
+                      </button>
+                      <!-- Selector de estado minimalista -->
+                      <form action="/charters/admin/operaciones/<%= flight.id %>/status" method="POST" class="status-mini-form">
+                        <select name="status" class="status-mini-select">
+                          <option value="pendiente" <%= flight.estado === 'pendiente' ? 'selected' : '' %>>Pendiente</option>
+                          <option value="confirmado" <%= flight.estado === 'confirmado' ? 'selected' : '' %>>Confirmado</option>
+                          <option value="en_vuelo" <%= flight.estado === 'en_vuelo' ? 'selected' : '' %>>En Vuelo</option>
+                          <option value="completado" <%= flight.estado === 'completado' ? 'selected' : '' %>>Completado</option>
+                          <option value="cancelado" <%= flight.estado === 'cancelado' ? 'selected' : '' %>>Cancelado</option>
+                        </select>
+                        <button type="submit" class="btn-mini-apply" title="Actualizar estado">✓</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr>
+                <td colspan="6" style="text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1rem; opacity: 0.5;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <p>No hay solicitudes de vuelos chárter registradas por el momento.</p>
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </main>
+
+  <!-- Modal Minimalista de Detalles (Encapsulado en .sm-ops-scope) -->
+  <div id="detailsModal" class="sm-ops-scope details-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="details-content" id="detailsContent">
+      <!-- Cabecera limpia -->
+      <div class="sm-modal-header">
+        <div class="sm-modal-heading-group">
+          <div class="sm-modal-title-row">
+            <h2 class="sm-modal-title" id="modalTitle">Detalles de la Solicitud</h2>
+            <span id="modalId" class="sm-id-pill"></span>
+          </div>
+          <div id="modalDate" class="sm-modal-meta"></div>
+        </div>
+        <button type="button" class="close-modal" onclick="closeDetailsModal()" aria-label="Cerrar ventana" title="Cerrar (Esc)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo en 2 columnas con divisor fino -->
+      <div class="sm-modal-body">
+        <div class="details-grid">
+          <!-- Columna 1: Cliente e Itinerario -->
+          <div class="sm-col sm-col-left">
+            <section class="sm-section">
+              <h4 class="sm-section-title">Datos del Cliente</h4>
+              <div class="sm-dl">
+                <div class="detail-item"><span class="detail-label">Nombre</span> <span id="md_nombre" class="detail-value"></span></div>
+                <div class="detail-item"><span class="detail-label">Compañía</span> <span id="md_compania" class="detail-value"></span></div>
+                <div class="detail-item"><span class="detail-label">País</span> <span id="md_pais" class="detail-value"></span></div>
+                <div class="detail-item"><span class="detail-label">Teléfono</span> <span id="md_telefono" class="detail-value"></span></div>
+                <div class="detail-item"><span class="detail-label">Email</span> <a href="" id="md_email" class="sm-link detail-value"></a></div>
+              </div>
+            </section>
+
+            <section class="sm-section">
+              <h4 class="sm-section-title">Itinerario del Vuelo</h4>
+              <div class="sm-dl">
+                <div class="detail-item"><span class="detail-label">Tipo</span> <span id="md_tipo" class="sm-type-pill"></span></div>
+                <div class="detail-item"><span class="detail-label">Origen</span> <span id="md_origen" class="detail-value"></span></div>
+                <div class="detail-item"><span class="detail-label">Destino</span> <span id="md_destino" class="detail-value"></span></div>
+                <div class="detail-item"><span class="detail-label">Salida</span> <span id="md_salida" class="detail-value"></span></div>
+                <div class="detail-item"><span class="detail-label">Regreso</span> <span id="md_regreso" class="detail-value"></span></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Columna 2: Especificaciones y Comentarios -->
+          <div class="sm-col sm-col-right">
+            <section class="sm-section" id="box_especificaciones">
+              <h4 class="sm-section-title">Especificaciones Operativas</h4>
+              <!-- Contenido Dinámico -->
+              <div id="specs_content"></div>
+            </section>
+
+            <section class="sm-section">
+              <h4 class="sm-section-title">Información Adicional (Comentarios)</h4>
+              <div id="md_info" class="sm-notes-block"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer minimalista -->
+      <div class="sm-modal-footer">
+        <div class="sm-modal-footer-actions" id="modalFooterActions">
+          <a id="modalPdfLink" href="#" target="_blank" rel="noopener" class="sm-btn-pdf" title="Exportar esta solicitud en PDF">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <polyline points="9 15 12 18 15 15"></polyline>
+            </svg>
+            <span>Exportar Ficha PDF</span>
+          </a>
+        </div>
+        <button type="button" class="sm-btn-ghost" onclick="closeDetailsModal()">Cerrar Vista</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('detailsModal');
+    const modalContent = document.getElementById('detailsContent');
+    let lastModalTrigger = null;
+
+    function formatDateForModal(dateString, timeString) {
+      if (!dateString) return 'No programado / Solo ida';
+      const d = new Date(dateString);
+      if(isNaN(d.getTime())) return 'No programado / Solo ida';
+      d.setMinutes(d.getMinutes() + d.getTimezoneOffset());
+      const datePart = d.toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
+      return timeString ? `${datePart} a las ${timeString} hrs` : datePart;
+    }
+
+    function openDetailsFromButton(button) {
+      try {
+        lastModalTrigger = button;
+        const rawData = button.getAttribute('data-flight');
+        const flight = JSON.parse(decodeURIComponent(rawData));
+        openFlightDetails(flight);
+      } catch (err) {
+        console.error('Error al decodificar detalles del vuelo:', err);
+      }
+    }
+
+    function openFlightDetails(flight) {
+      // Cabecera Modal
+      document.getElementById('modalId').innerText = '#' + flight.id;
+      const pdfLinkEl = document.getElementById('modalPdfLink');
+      if (pdfLinkEl && flight.id) {
+        pdfLinkEl.href = '/charters/admin/operaciones/' + encodeURIComponent(flight.id) + '/pdf';
+      }
+      if(flight.created_at) {
+        const cD = new Date(flight.created_at);
+        document.getElementById('modalDate').innerText = 'Recibida el: ' + cD.toLocaleString('es-ES', { dateStyle: 'full', timeStyle: 'short' });
+      } else {
+        document.getElementById('modalDate').innerText = '';
+      }
+
+      // Datos Cliente
+      document.getElementById('md_nombre').innerText = flight.nombre || 'No proporcionado';
+      document.getElementById('md_compania').innerText = flight.compañia || 'N/A';
+      document.getElementById('md_pais').innerText = flight.pais || 'N/A';
+      document.getElementById('md_telefono').innerText = flight.telefono || 'N/A';
+      
+      const emailEl = document.getElementById('md_email');
+      emailEl.innerText = flight.email || 'N/A';
+      if (flight.email) {
+        emailEl.href = 'mailto:' + flight.email;
+      } else {
+        emailEl.removeAttribute('href');
+      }
+
+      // Itinerario
+      const tipoEl = document.getElementById('md_tipo');
+      const isCarga = flight.tipo_solicitud === 'carga';
+      tipoEl.innerText = flight.tipo_solicitud || 'Pasajeros';
+      tipoEl.classList.toggle('is-carga', isCarga);
+
+      document.getElementById('md_origen').innerText = flight.origen || 'No definido';
+      document.getElementById('md_destino').innerText = flight.destino || 'No definido';
+      document.getElementById('md_salida').innerText = formatDateForModal(flight.fecha_salida, flight.hora_salida);
+      document.getElementById('md_regreso').innerText = formatDateForModal(flight.fecha_regreso, flight.hora_regreso);
+
+      // Especificaciones Dinámicas (Carga vs Pasajero)
+      const specsContent = document.getElementById('specs_content');
+      specsContent.innerHTML = ''; 
+
+      if (isCarga) {
+        specsContent.innerHTML = `
+          <div class="sm-dl">
+            <div class="detail-item"><span class="detail-label">Peso Total</span> <span class="detail-spec-value">${flight.peso_lbs || '0'} lbs</span></div>
+            <div class="detail-item"><span class="detail-label">Volumen</span> <span class="detail-spec-value">${flight.volumen_m3 || '0'} m³</span></div>
+            <div class="detail-item"><span class="detail-label">Pieza Máx.</span> <span class="detail-spec-value">${flight.tamaño_max_m || '0'} metros</span></div>
+          </div>
+        `;
+      } else {
+        specsContent.innerHTML = `
+          <div class="sm-dl">
+            <div class="detail-item"><span class="detail-label">Pasajeros</span> <span class="detail-spec-value">${flight.num_pasajeros || 'No especificado'} pax</span></div>
+          </div>
+          <p class="sm-spec-note">El tipo de aeronave se asignará según la cantidad de pasajeros y disponibilidad de flota.</p>
+        `;
+      }
+
+      // Info Adicional
+      document.getElementById('md_info').innerText = flight.info_adicional || 'El cliente no proporcionó información o requerimientos especiales.';
+
+      // Abrir Modal
+      document.body.style.overflow = 'hidden';
+      modal.style.display = 'flex';
+      setTimeout(() => {
+        modal.style.opacity = '1';
+        modalContent.style.transform = 'translateY(0) scale(1)';
+        const closeBtn = modal.querySelector('.close-modal');
+        if (closeBtn) closeBtn.focus();
+      }, 10);
+    }
+
+    function closeDetailsModal() {
+      modal.style.opacity = '0';
+      modalContent.style.transform = 'translateY(10px) scale(0.99)';
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        modal.style.display = 'none';
+        if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+          lastModalTrigger.focus();
+          lastModalTrigger = null;
+        }
+      }, 220);
+    }
+
+    // Cerrar al hacer click fuera del contenedor
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeDetailsModal();
+    });
+
+    // Cerrar con tecla Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.style.display === 'flex') {
+        closeDetailsModal();
+      }
+    });
+
+    // Mantener el logo original en el navbar oscuro y usar la versión oscura en el footer claro
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.footer-logo-img').forEach(img => {
+        img.src = '/img/LogoSky%201.png';
+      });
+    });
+  </script>
 
   <!-- Inclusión de Footer -->
   <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,19 +1,3804 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : 'Vuelos Charter Privados | SkyMaster' %></title>
+  <title>
+    <%= typeof title !=='undefined' ? title : 'Vuelos Charter Privados | SkyMaster' %>
+  </title>
   <link rel="stylesheet" href="/css/styles.css">
+  <style id="skymaster-light-theme">
+    /* ========================================================
+       PALETA OFICIAL SKYMASTER - LIGHT MODE (ENCAPSULADA)
+       Usar este bloque :root para unificar luego en public/css/styles.css
+       ======================================================== */
+    :root {
+      /* Tokens Oficiales Light Mode */
+      --bg-main: #FFFFFF;
+      /* Fondo principal (Blanco) */
+      --bg-alt: #F8FAFC;
+      /* Secciones alternas (Blanco roto) */
+      --bg-soft: #EFF6FF;
+      /* Fondos suaves (Azul claro) */
+      --text-primary: #0F172A;
+      /* Texto principal (Carbón) */
+      --text-secondary: #64748B;
+      /* Texto secundario (Gris) */
+      --border-color: #E2E8F0;
+      /* Bordes (Gris borde) */
+      --brand-primary: #2563EB;
+      /* Color principal (Azul real brillante) */
+      --brand-hover: #1D4ED8;
+      /* Hover principal (Azul oscuro) */
+      --accent-gold-token: #F59E0B;
+      /* Acento (Dorado) */
+      --color-success: #16A34A;
+      /* Estado éxito */
+      --color-warning: #B45309;
+      /* Estado alerta */
+      --color-error: #DC2626;
+      /* Estado error */
+
+      /* Mapeo a variables existentes de public/css/styles.css */
+      --primary-navy: #FFFFFF;
+      --secondary-navy: #F8FAFC;
+      --surface-navy: #EFF6FF;
+      --card-bg: #FFFFFF;
+      --card-border: #E2E8F0;
+
+      --accent-gold: #F59E0B;
+      --accent-gold-hover: #B45309;
+      --accent-cyan: #2563EB;
+      --accent-cyan-glow: rgba(37, 99, 235, 0.16);
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-dim: #64748B;
+
+      --status-success: #16A34A;
+      --status-warning: #B45309;
+      --status-info: #2563EB;
+      --status-danger: #DC2626;
+
+      /* Auxiliares WCAG AA para texto pequeño sobre superficies claras */
+      --text-success-aa: #15803D;
+      --text-warning-aa: #B45309;
+      --text-error-aa: #DC2626;
+
+      /* Sombras sutiles para Light Mode */
+      --shadow-subtle: 0 4px 16px -4px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-elevated: 0 14px 32px -10px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-glow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Ocultar flechitas nativas en inputs numéricos (todos los navegadores) */
+    .booking-terminal input[type="number"]::-webkit-outer-spin-button,
+    .booking-terminal input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .booking-terminal input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    /* Steps para el formulario progresivo */
+    .step-container {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .step-container.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========================================================
+       TERMINAL DE RESERVA / FORMULARIO EJECUTIVO (LIGHT MODE)
+       ======================================================== */
+    .booking-terminal {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bg-main) !important;
+      border: 1px solid var(--border-color) !important;
+      border-top: 3px solid var(--brand-primary) !important;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
+      padding: 0 !important;
+    }
+
+    .terminal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 2rem;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.78rem;
+    }
+
+    .terminal-status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-success-aa);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .status-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-success);
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.45);
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .terminal-sla-badge {
+      color: var(--text-warning-aa);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .terminal-main-wrap {
+      padding: 2.5rem 2.5rem 3rem;
+    }
+
+    .terminal-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .terminal-badge {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-warning-aa);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: #FFFBEB;
+      border: 1px solid var(--accent-gold-token);
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-full);
+    }
+
+    .terminal-title {
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .terminal-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .terminal-type-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .type-pill-btn {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-alt);
+      border: 1px solid var(--border-color);
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+    }
+
+    .type-pill-btn input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .type-pill-btn:hover {
+      background: var(--bg-soft);
+      border-color: var(--brand-primary);
+      transform: translateY(-2px);
+    }
+
+    .type-pill-btn.active {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--brand-primary);
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.18);
+    }
+
+    .type-pill-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .type-pill-btn:hover .type-pill-icon {
+      color: var(--brand-hover);
+      border-color: #BFDBFE;
+    }
+
+    .type-pill-btn.active .type-pill-icon {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    .type-pill-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .type-pill-text strong {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .type-pill-btn.active .type-pill-text strong {
+      color: var(--brand-hover);
+    }
+
+    .type-pill-text span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .type-pill-btn.active .type-pill-text span {
+      color: #334155;
+    }
+
+    .terminal-stepper {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2.75rem;
+      padding: 1rem 1.5rem;
+      background: var(--bg-alt);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .step-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-main);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .step-circle .step-check {
+      display: none;
+      font-size: 1.1rem;
+    }
+
+    .step-dot.active .step-circle {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border-color: var(--brand-primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .step-dot.completed .step-circle {
+      background: var(--color-success);
+      color: #FFFFFF;
+      border-color: var(--color-success);
+    }
+
+    .step-dot.completed .step-circle .step-idx {
+      display: none;
+    }
+
+    .step-dot.completed .step-circle .step-check {
+      display: block;
+    }
+
+    .step-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .step-dot.active .step-tag {
+      color: var(--brand-primary);
+    }
+
+    .step-dot.completed .step-tag {
+      color: var(--text-success-aa);
+    }
+
+    .step-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .step-dot.active .step-name,
+    .step-dot.completed .step-name {
+      color: var(--text-primary);
+    }
+
+    .stepper-connector {
+      height: 2px;
+      background: var(--border-color);
+      width: 100%;
+      min-width: 25px;
+    }
+
+    .route-flight-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.25rem;
+      background: var(--bg-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.5rem;
+    }
+
+    .point-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 4px;
+      background: var(--bg-main);
+      color: var(--brand-hover);
+      border: 1px solid #BFDBFE;
+      margin-bottom: 0.25rem;
+    }
+
+    .point-badge.is-dest {
+      background: #FFFBEB;
+      color: var(--text-warning-aa);
+      border: 1px solid var(--accent-gold-token);
+    }
+
+    .point-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .route-visual-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--brand-primary);
+      flex: 1;
+      justify-content: center;
+      padding: 0 1.5rem;
+    }
+
+    .line-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+    }
+
+    .line-plane {
+      font-size: 1.3rem;
+      animation: planeDrift 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes planeDrift {
+      0% {
+        transform: translateX(-4px);
+      }
+
+      100% {
+        transform: translateX(4px);
+      }
+    }
+
+    .terminal-field {
+      margin-bottom: 1.5rem;
+    }
+
+    .terminal-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .terminal-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      pointer-events: none;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+    }
+
+    .terminal-input {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 2.85rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .terminal-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 1;
+    }
+
+    .terminal-input:hover {
+      border-color: #CBD5E1;
+    }
+
+    .terminal-input:focus {
+      outline: none;
+      background: var(--bg-main);
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .terminal-input-wrap:focus-within .input-icon {
+      color: var(--brand-primary);
+    }
+
+    .terminal-unit-badge {
+      position: absolute;
+      right: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      background: #FFFBEB;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--text-warning-aa);
+      pointer-events: none;
+    }
+
+    /* Estados de Validación y Retroalimentación de Campos */
+    .terminal-input.is-invalid {
+      border-color: var(--color-error) !important;
+      background: #FEF2F2 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+    }
+
+    .terminal-input.is-valid {
+      border-color: var(--color-success) !important;
+    }
+
+    .field-feedback {
+      display: none;
+      font-size: 0.78rem;
+      color: var(--color-error);
+      margin-top: 0.4rem;
+      font-weight: 600;
+      line-height: 1.35;
+      padding-left: 0.25rem;
+    }
+
+    .field-feedback.show {
+      display: block;
+      animation: fadeInFeedback 0.2s ease-in-out;
+    }
+
+    @keyframes fadeInFeedback {
+      from {
+        opacity: 0;
+        transform: translateY(-3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .char-counter {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      text-align: right;
+      margin-top: 0.35rem;
+    }
+
+    /* Selector de Código Internacional de Teléfono con vista compacta */
+    .phone-input-group {
+      display: flex;
+      align-items: stretch;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .phone-country-picker {
+      position: relative;
+      flex-shrink: 0;
+      width: 108px;
+      min-width: 100px;
+    }
+
+    .country-picker-trigger {
+      width: 100%;
+      height: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.75rem 0.8rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    .country-picker-trigger:hover,
+    .country-picker-trigger:focus-visible,
+    .phone-country-picker.open .country-picker-trigger {
+      border-color: var(--brand-primary);
+      background-color: var(--bg-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+      outline: none;
+    }
+
+    .picker-flag {
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .picker-code {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .picker-arrow {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      transition: transform 0.25s ease;
+      margin-left: 0.15rem;
+    }
+
+    .phone-country-picker.open .picker-arrow {
+      transform: rotate(180deg);
+      color: var(--brand-primary);
+    }
+
+    /* Menú Desplegable Flotante */
+    .country-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 275px;
+      max-height: 290px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-elevated);
+      z-index: 1000;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .phone-country-picker.open .country-dropdown-menu {
+      display: flex;
+      animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes dropdownFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .country-search-wrap {
+      padding: 0.55rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-alt);
+    }
+
+    .country-search-input {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.45rem 0.65rem;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      outline: none;
+      box-sizing: border-box;
+      font-family: var(--font-sans);
+    }
+
+    .country-search-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .country-search-input:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+
+    .country-options-list {
+      overflow-y: auto;
+      max-height: 235px;
+      padding: 0.25rem 0;
+    }
+
+    .country-options-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .country-options-list::-webkit-scrollbar-track {
+      background: var(--bg-alt);
+    }
+
+    .country-options-list::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+
+    .country-options-list::-webkit-scrollbar-thumb:hover {
+      background: var(--brand-primary);
+    }
+
+    .country-option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.6rem 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    .country-option-item:hover {
+      background: var(--bg-soft);
+      color: var(--brand-hover);
+    }
+
+    .country-option-item.selected {
+      background: var(--bg-soft);
+      color: var(--brand-hover);
+      font-weight: 700;
+    }
+
+    .country-option-item .opt-flag {
+      font-size: 1.2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .country-option-item .opt-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: inherit;
+    }
+
+    .country-option-item .opt-code {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .country-option-item:hover .opt-code,
+    .country-option-item.selected .opt-code {
+      color: var(--brand-hover);
+    }
+
+    .return-trip-box {
+      background: var(--bg-alt);
+      border: 1px dashed #CBD5E1;
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .return-box-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      color: var(--brand-primary);
+    }
+
+    .return-box-header strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .return-box-header p {
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      margin: 0;
+    }
+
+    .cargo-manifest-box {
+      background: var(--bg-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cargo-manifest-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      color: var(--brand-hover);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .preset-chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .preset-chip-btn {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.8rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-chip-btn:hover {
+      background: var(--bg-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-hover);
+    }
+
+    .preset-chip-btn.selected {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border-color: var(--brand-primary);
+    }
+
+    .terminal-sla-alert {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid var(--color-success);
+      border-radius: var(--radius-md);
+      margin-top: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .sla-icon {
+      color: var(--color-success);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .sla-text {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .sla-text strong {
+      color: var(--text-success-aa);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .terminal-buttons-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-terminal-primary,
+    .btn-terminal-submit {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-glow);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-terminal-submit {
+      font-size: 1rem;
+      padding: 0.95rem 2.25rem;
+    }
+
+    .btn-terminal-primary:hover,
+    .btn-terminal-submit:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.3);
+    }
+
+    .btn-terminal-outline {
+      background: var(--bg-main);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-terminal-outline:hover {
+      background: var(--bg-soft);
+      color: var(--brand-hover);
+      border-color: var(--brand-primary);
+    }
+
+    /* Botones globales dentro de charters en Light Mode */
+    body.charters-page .btn-primary {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--brand-primary);
+      box-shadow: var(--shadow-glow);
+    }
+
+    body.charters-page .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
+    }
+
+    body.charters-page .btn-outline {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    body.charters-page .btn-outline:hover {
+      background: var(--bg-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-hover);
+    }
+
+    @media (max-width: 768px) {
+      .terminal-main-wrap {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .terminal-type-selector {
+        grid-template-columns: 1fr;
+      }
+
+      .terminal-stepper {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .stepper-connector {
+        display: none;
+      }
+
+      .terminal-topbar {
+        flex-direction: column;
+        gap: 0.4rem;
+        text-align: center;
+      }
+
+      .terminal-buttons-bar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .btn-terminal-primary,
+      .btn-terminal-outline,
+      .btn-terminal-submit {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .phone-input-group {
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .phone-country-picker {
+        width: 105px !important;
+        min-width: 95px !important;
+      }
+
+      .country-dropdown-menu {
+        width: min(285px, 86vw);
+      }
+    }
+
+    /* ========================================================
+       FONDO LIGHT MODE CON PATRÓN ISOMÉTRICO SUTIL
+       ======================================================== */
+    body.charters-page {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      overflow-x: clip;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Capa fija independiente para el patrón isométrico (evita glitches de
+       background-attachment: fixed con el navbar sticky + backdrop-filter) */
+    body.charters-page::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(ellipse 72% 66% at 50% 50%, transparent 20%, rgba(255, 255, 255, 0.55) 60%, rgba(255, 255, 255, 0.94) 88%, #FFFFFF 100%),
+        linear-gradient(to bottom, #FFFFFF 0%, transparent 8%, transparent 92%, #FFFFFF 100%),
+        linear-gradient(to right, #FFFFFF 0%, transparent 6%, transparent 94%, #FFFFFF 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='51.96' height='90' viewBox='0 0 51.96 90'%3E%3Cpath d='M25.98 45L25.98 75M25.98 45L51.96 30M25.98 45L0 30M25.98 15L51.96 30M51.96 30L51.96 60M51.96 60L25.98 75M25.98 75L0 60M0 60L0 30M0 30L25.98 15M0 0L0 30M0 0L25.98 -15M0 0L-25.98 -15M25.98 -15L25.98 15M0 30L-25.98 15M51.96 0L51.96 30M51.96 0L77.94 -15M51.96 0L25.98 -15M77.94 15L51.96 30M25.98 15L25.98 -15M0 90L0 120M0 90L25.98 75M0 90L-25.98 75M25.98 75L25.98 105M-25.98 75L0 60M51.96 90L51.96 120M51.96 90L77.94 75M51.96 90L25.98 75M51.96 60L77.94 75M25.98 105L25.98 75M-25.98 0L0 -15M0 -15L0 15M0 15L-25.98 30M-25.98 90L0 75M-25.98 60L0 75M0 75L0 105M77.94 0L51.96 -15M77.94 30L51.96 15M51.96 15L51.96 -15M77.94 90L51.96 75M51.96 105L51.96 75M51.96 75L77.94 60M-25.98 45L0 30M0 30L0 60M77.94 45L51.96 30' fill='none' stroke='%2394A3B8' stroke-width='0.95' stroke-opacity='0.26' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: 100% 100%, 100% 100%, 100% 100%, 51.96px 90px;
+      background-position: center, center, center, top left;
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+      transform: translateZ(0);
+    }
+
+    /* ========================================================
+       NAVBAR ORIGINAL OSCURO (PRESERVADO) Y FOOTER LIGHT MODE
+       (Sin modificar views/partials/* ni public/css/styles.css)
+       ======================================================== */
+    body.charters-page .skymaster-navbar {
+      --primary-navy: #070d1e;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-gold: #c5a059;
+      --text-main: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+      isolation: isolate;
+      pointer-events: auto;
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+      background: rgba(7, 13, 30, 0.88);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+    }
+
+    body.charters-page .skymaster-navbar * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.charters-page .skymaster-navbar .nav-container {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+    }
+
+    @media (min-width: 901px) {
+      body.charters-page .skymaster-navbar {
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+      }
+
+      body.charters-page .skymaster-navbar nav,
+      body.charters-page .skymaster-navbar .nav-links {
+        background: transparent;
+        box-shadow: none;
+      }
+    }
+
+    body.charters-page .nav-links li {
+      list-style: none;
+      background: transparent;
+    }
+
+    body.charters-page .nav-links a {
+      color: rgba(248, 250, 252, 0.88);
+      font-weight: 500;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    body.charters-page .nav-links a:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    body.charters-page .nav-links a:hover,
+    body.charters-page .nav-links a.active {
+      color: #ffffff;
+      background: transparent;
+    }
+
+    body.charters-page .nav-links a:hover {
+      color: #f3d79e;
+    }
+
+    body.charters-page .nav-links a.active::after {
+      background: #c5a059;
+    }
+
+    body.charters-page .nav-icon-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    body.charters-page .nav-icon-btn:hover {
+      background: rgba(197, 160, 89, 0.15);
+      border-color: #c5a059;
+      color: #c5a059;
+      box-shadow: 0 4px 12px rgba(197, 160, 89, 0.25);
+    }
+
+    body.charters-page .nav-icon-btn[href="/auth/logout"] {
+      border-color: rgba(239, 68, 68, 0.35) !important;
+      color: #fca5a5 !important;
+    }
+
+    body.charters-page .nav-icon-btn[href="/auth/logout"]:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444 !important;
+      color: #fca5a5 !important;
+    }
+
+    @media (max-width: 900px) {
+      body.charters-page .nav-links {
+        background: #070d1e;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 16px 35px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    body.charters-page .skymaster-footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    body.charters-page .footer-logo-img {
+      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
+    }
+
+    body.charters-page .footer-col h4 {
+      color: var(--text-primary);
+    }
+
+    body.charters-page .footer-col p,
+    body.charters-page .footer-col ul li a {
+      color: var(--text-secondary);
+    }
+
+    body.charters-page .footer-col ul li a:hover {
+      color: var(--brand-hover);
+    }
+
+    body.charters-page .footer-col a[href^="tel:"] {
+      color: var(--text-warning-aa) !important;
+    }
+
+    body.charters-page .footer-bottom {
+      border-top-color: var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    /* ========================================================
+       HERO FULL-WIDTH CON IMAGEN DE CHARTERS (LIGHT TRANSITION)
+       ======================================================== */
+    .charters-hero-full {
+      position: relative;
+      width: 100%;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0F172A url('/img/jet_dusk_backdrop.jpg') center 40% / cover no-repeat;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+      margin-bottom: 2.25rem;
+    }
+
+    .charters-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+          rgba(15, 23, 42, 0.68) 0%,
+          rgba(15, 23, 42, 0.52) 55%,
+          rgba(15, 23, 42, 0.78) 92%,
+          rgba(15, 23, 42, 0.88) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .charters-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      padding: 5.5rem 1.5rem 4.5rem;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .charters-hero-content .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem 1.25rem;
+      background: var(--accent-gold-token);
+      border: 1px solid var(--accent-gold-token);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Enlace para bajar a cotización */
+    .hero-scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      margin-top: 1.75rem;
+      padding: 0.4rem 0.85rem;
+      background: rgba(15, 23, 42, 0.45) !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .hero-scroll-cue:hover {
+      background: var(--brand-primary) !important;
+      border-color: var(--brand-primary) !important;
+      color: #FFFFFF;
+      transform: translateY(2px);
+    }
+
+    .hero-scroll-cue .scroll-cue-arrow {
+      color: var(--accent-gold-token);
+      font-size: 1.15rem;
+      line-height: 1;
+      display: inline-block;
+      animation: cueBounce 2s infinite ease-in-out;
+    }
+
+    .hero-scroll-cue:hover .scroll-cue-arrow {
+      color: #FFFFFF;
+    }
+
+    @keyframes cueBounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(4px);
+      }
+    }
+
+    .charters-hero-content .hero-title {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 1.25rem;
+      line-height: 1.15;
+      text-shadow: 0 3px 16px rgba(15, 23, 42, 0.55);
+      letter-spacing: -0.02em;
+    }
+
+    .charters-hero-content .hero-subtitle {
+      font-size: 1.12rem;
+      color: #F1F5F9;
+      max-width: 780px;
+      margin: 0 auto;
+      line-height: 1.6;
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.65);
+    }
+
+    /* Superficies claras para tarjetas base */
+    body.charters-page .card {
+      background: var(--bg-main) !important;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-subtle);
+      color: var(--text-primary);
+    }
+
+    body.charters-page .card:hover {
+      background: var(--bg-main) !important;
+      border-color: #CBD5E1;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    body.charters-page #cotizador .card {
+      background: var(--bg-main) !important;
+    }
+
+    /* Alertas flash en modo claro */
+    .charter-alert {
+      max-width: 960px;
+      margin: 0 auto 2rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .charter-alert-success {
+      background: #F0FDF4 !important;
+      border: 1px solid var(--color-success) !important;
+      color: var(--text-success-aa) !important;
+    }
+
+    .charter-alert-error {
+      background: #FEF2F2 !important;
+      border: 1px solid var(--color-error) !important;
+      color: var(--color-error) !important;
+    }
+
+    /* ========================================================
+       BARRA DESPLEGABLE DE CATEGORÍAS (PRIVADO, GRUPOS, CARGA)
+       ======================================================== */
+    .category-bar-wrap {
+      max-width: 100%;
+      margin: 0 auto 2.5rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    .category-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .category-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .category-dropdown-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.6rem 1.1rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .category-dropdown-trigger:hover,
+    .category-dropdown.open .category-dropdown-trigger {
+      background: var(--bg-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-hover);
+    }
+
+    .category-dropdown-chevron {
+      transition: transform 0.2s ease;
+      color: var(--text-secondary);
+    }
+
+    .category-dropdown.open .category-dropdown-chevron {
+      transform: rotate(180deg);
+      color: var(--brand-hover);
+    }
+
+    .category-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 260px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-elevated);
+      padding: 0.4rem;
+      z-index: 40;
+    }
+
+    .category-dropdown.open .category-dropdown-menu {
+      display: block;
+      animation: dropdownFadeIn 0.18s ease;
+    }
+
+    .category-dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .category-dropdown-item:hover,
+    .category-dropdown-item.active {
+      background: var(--bg-soft);
+      color: var(--brand-hover);
+    }
+
+    .category-dropdown-item .cat-meta {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .category-dropdown-item:hover .cat-meta,
+    .category-dropdown-item.active .cat-meta {
+      color: var(--brand-primary);
+    }
+
+    .category-quick-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .category-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .category-tab-btn:hover {
+      background: var(--bg-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-hover);
+    }
+
+    .category-tab-btn.active {
+      background: var(--bg-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-hover);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+
+    .category-tab-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-gold-token);
+      flex-shrink: 0;
+    }
+
+    /* ========================================================
+       SECCIÓN DE FLOTA Y SERVICIOS (LIGHT MODE)
+       ======================================================== */
+    .fleet-showcase-section {
+      margin-bottom: 5rem;
+      padding: 0 1rem;
+    }
+
+    .fleet-header {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .fleet-header .section-badge {
+      display: inline-block;
+      margin-bottom: 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-warning-aa);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #FFFBEB;
+      border: 1px solid var(--accent-gold-token);
+      padding: 0.32rem 0.9rem;
+      border-radius: var(--radius-full);
+    }
+
+    .fleet-header h2 {
+      font-size: clamp(2rem, 3.4vw, 2.7rem);
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .fleet-header p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .fleet-cards-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .fleet-horizontal-card {
+      display: grid !important;
+      grid-template-columns: 1fr 1.35fr;
+      background: var(--bg-main) !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      padding: 0 !important;
+      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .fleet-horizontal-card.is-hidden-cat {
+      display: none !important;
+    }
+
+    .fleet-horizontal-card.is-highlighted-cat {
+      border-color: var(--brand-primary) !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14), var(--shadow-elevated);
+    }
+
+    /* Alternar la posición de la imagen en la segunda tarjeta */
+    .fleet-horizontal-card.reverse-card {
+      grid-template-columns: 1.35fr 1fr;
+    }
+
+    .fleet-horizontal-card.reverse-card .fleet-img-wrap {
+      order: 2;
+    }
+
+    .fleet-horizontal-card.reverse-card .fleet-info-wrap {
+      order: 1;
+    }
+
+    .fleet-horizontal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .fleet-card-gold:hover {
+      border-color: var(--accent-gold-token) !important;
+    }
+
+    .fleet-card-cyan:hover {
+      border-color: var(--brand-primary) !important;
+    }
+
+    .fleet-card-green:hover {
+      border-color: var(--color-success) !important;
+    }
+
+    .fleet-img-wrap {
+      position: relative;
+      overflow: hidden;
+      min-height: 290px;
+      background: var(--bg-alt);
+    }
+
+    .fleet-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .fleet-horizontal-card:hover .fleet-img {
+      transform: scale(1.05);
+    }
+
+    .fleet-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    .fleet-floating-badge {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      z-index: 2;
+    }
+
+    .badge-gold {
+      background: var(--accent-gold-token);
+      color: var(--text-primary);
+      border: 1px solid #D97706;
+    }
+
+    .badge-cyan {
+      background: var(--bg-soft);
+      color: var(--brand-hover);
+      border: 1px solid #BFDBFE;
+    }
+
+    .badge-green {
+      background: #F0FDF4;
+      color: var(--text-success-aa);
+      border: 1px solid var(--color-success);
+    }
+
+    .fleet-info-wrap {
+      padding: 2.25rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--bg-main);
+    }
+
+    .fleet-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .fleet-icon-mini {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFBEB;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--text-warning-aa);
+      flex-shrink: 0;
+    }
+
+    .fleet-card-cyan .fleet-icon-mini {
+      background: var(--bg-soft);
+      border-color: #BFDBFE;
+      color: var(--brand-hover);
+    }
+
+    .fleet-card-green .fleet-icon-mini {
+      background: #F0FDF4;
+      border-color: #BBF7D0;
+      color: var(--text-success-aa);
+    }
+
+    .fleet-card-title {
+      font-size: 1.55rem;
+      color: var(--text-primary);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .fleet-card-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .fleet-specs-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .fleet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.85rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .fleet-pill svg {
+      color: var(--accent-gold-token);
+      flex-shrink: 0;
+    }
+
+    .fleet-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .fleet-actions-row .btn-fleet-info-gold {
+      background: var(--bg-main);
+      border: 1px solid var(--accent-gold-token);
+      color: var(--text-warning-aa);
+    }
+
+    .fleet-actions-row .btn-fleet-info-gold:hover {
+      background: #FFFBEB;
+      border-color: var(--text-warning-aa);
+      color: var(--text-primary);
+    }
+
+    .fleet-actions-row .btn-fleet-info-blue {
+      background: var(--bg-main);
+      border: 1px solid #93C5FD;
+      color: var(--brand-hover);
+    }
+
+    .fleet-actions-row .btn-fleet-info-blue:hover {
+      background: var(--bg-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-hover);
+    }
+
+    .fleet-actions-row .btn-fleet-info-green {
+      background: var(--bg-main);
+      border: 1px solid #86EFAC;
+      color: var(--text-success-aa);
+    }
+
+    .fleet-actions-row .btn-fleet-info-green:hover {
+      background: #F0FDF4;
+      border-color: var(--color-success);
+      color: var(--text-success-aa);
+    }
+
+    .fleet-actions-row .btn-primary {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      border: 1px solid var(--brand-primary);
+      box-shadow: var(--shadow-glow);
+      text-shadow: none;
+    }
+
+    .fleet-actions-row .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.3);
+    }
+
+    .fleet-actions-row .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Modal de información en Light Mode */
+    .charter-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .charter-modal-dialog {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-gold-token);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .charter-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: all 0.2s ease;
+    }
+
+    .charter-modal-close:hover {
+      background: #FEF2F2;
+      border-color: var(--color-error);
+      color: var(--color-error);
+    }
+
+    @media (max-width: 900px) {
+
+      .fleet-horizontal-card,
+      .fleet-horizontal-card.reverse-card {
+        grid-template-columns: 1fr;
+      }
+
+      .fleet-horizontal-card.reverse-card .fleet-img-wrap {
+        order: 1;
+      }
+
+      .fleet-horizontal-card.reverse-card .fleet-info-wrap {
+        order: 2;
+      }
+
+      .fleet-img-wrap {
+        height: 220px;
+        min-height: auto;
+      }
+
+      .fleet-info-wrap {
+        padding: 1.5rem;
+      }
+    }
+  </style>
 </head>
-<body>
+
+<body class="charters-page">
 
   <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>
 
-  <!-- Espacio para diseño: Jesus - Charter Services (Alquiler y Charters) -->
-  <main class="main-content">
-  </main>
+    <!-- Hero Full-Width (Ancho Completo con Imagen de Fondo de Charters) -->
+    <section class="charters-hero-full">
+      <div class="charters-hero-overlay"></div>
+      <div class="charters-hero-content">
+        <div class="hero-badge">ALQUILER Y VUELOS</div>
+        <h1 class="hero-title">La Excelencia en el Aire</h1>
+        <p class="hero-subtitle">
+          Accede a nuestra flota global con total flexibilidad, seguridad y confort. Cotiza en minutos tu próximo vuelo
+          privado o transporte de carga.
+        </p>
 
-  <!-- Inclusión de Footer -->
-  <%- include('partials/footer') %>
+        <!-- Indicador interactivo para ir a cotización (sin apariencia de botón) -->
+        <div>
+          <a href="#cotizador" class="hero-scroll-cue"
+            onclick="document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' }); return false;"
+            title="Ir a la sección de cotización">
+            <span>Ir a cotización</span>
+            <span class="scroll-cue-arrow">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espacio para diseño: Jesus - Charter Services -->
+    <main class="main-content" style="padding-top: 1rem;">
+
+      <% if (typeof successMessage !=='undefined' ) { %>
+        <div class="charter-alert charter-alert-success">
+          <%= successMessage %>
+        </div>
+        <% } %>
+
+          <% if (typeof errorMessage !=='undefined' ) { %>
+            <div class="charter-alert charter-alert-error">
+              <%= errorMessage %>
+            </div>
+            <% } %>
+
+              <!-- TARJETAS INTERACTIVAS DE FLOTA Y SERVICIOS (LIGHT MODE) -->
+              <section id="flota" class="fleet-showcase-section">
+                <div class="fleet-header">
+                  <span class="section-badge">Categorías de Aeronaves</span>
+                  <h2>Nuestra Flota y Soluciones</h2>
+                  <p>Aeronaves de clase mundial adaptadas para traslados ejecutivos, transporte corporativo masivo y
+                    logística de carga crítica global.</p>
+                </div>
+
+                <!-- Barra Desplegable de Categorías (Privado, Grupos, Carga) -->
+                <div class="category-bar-wrap">
+                  <div class="category-bar">
+                    <div class="category-dropdown" id="categoryDropdown">
+                      <button type="button" class="category-dropdown-trigger" id="categoryDropdownTrigger"
+                        onclick="toggleCategoryDropdown(event)" aria-haspopup="true" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="4" y1="6" x2="20" y2="6" />
+                          <line x1="4" y1="12" x2="14" y2="12" />
+                          <line x1="4" y1="18" x2="18" y2="18" />
+                        </svg>
+                        <span id="categoryDropdownLabel">Categorías: Todas</span>
+                        <svg class="category-dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </button>
+
+                      <div class="category-dropdown-menu" role="menu">
+                        <button type="button" class="category-dropdown-item active" data-cat="todas"
+                          onclick="selectCharterCategory('todas', 'Todas', this)">
+                          <span>Todas las categorías</span>
+                          <span class="cat-meta">3 opciones</span>
+                        </button>
+                        <button type="button" class="category-dropdown-item" data-cat="privado"
+                          onclick="selectCharterCategory('privado', 'Privado', this)">
+                          <span>Chárter Privado</span>
+                          <span class="cat-meta">4–16 Pax</span>
+                        </button>
+                        <button type="button" class="category-dropdown-item" data-cat="grupos"
+                          onclick="selectCharterCategory('grupos', 'Grupos', this)">
+                          <span>Chárter para Grupos</span>
+                          <span class="cat-meta">20–300+ Pax</span>
+                        </button>
+                        <button type="button" class="category-dropdown-item" data-cat="carga"
+                          onclick="selectCharterCategory('carga', 'Carga', this)">
+                          <span>Chárter de Carga</span>
+                          <span class="cat-meta">Logística 24/7</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="category-quick-links" role="tablist" aria-label="Filtrar categorías de chárter">
+                      <button type="button" class="category-tab-btn active" data-cat="todas"
+                        onclick="selectCharterCategory('todas', 'Todas', this)">
+                        Todas
+                      </button>
+                      <button type="button" class="category-tab-btn" data-cat="privado"
+                        onclick="selectCharterCategory('privado', 'Privado', this)">
+                        <span class="category-tab-dot"></span>Privado
+                      </button>
+                      <button type="button" class="category-tab-btn" data-cat="grupos"
+                        onclick="selectCharterCategory('grupos', 'Grupos', this)">
+                        Grupos
+                      </button>
+                      <button type="button" class="category-tab-btn" data-cat="carga"
+                        onclick="selectCharterCategory('carga', 'Carga', this)">
+                        Carga
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fleet-cards-container">
+                  <!-- Tarjeta 1: Chárter Privado Ejecutivo -->
+                  <div class="card fleet-horizontal-card fleet-card-gold" id="card-privado" data-category="privado">
+                    <div class="fleet-img-wrap">
+                      <img src="/img/card_sales.jpg" alt="Chárter Privado Ejecutivo" class="fleet-img" loading="lazy">
+                      <div class="fleet-img-overlay"></div>
+                      <span class="fleet-floating-badge badge-gold">Personal o Privado</span>
+                    </div>
+                    <div class="fleet-info-wrap">
+                      <div class="fleet-title-row">
+                        <span class="fleet-icon-mini"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                              d="M12 2C11.3 2 10.5 3.5 10.5 6v5.5L3 15v2l7.5-2v4.5L8 21v1.5l4-1 4 1V21l-2.5-1.5V15l7.5 2v-2l-7.5-3.5V6c0-2.5-.8-4-1.5-4z" />
+                          </svg></span>
+                        <h3 class="fleet-card-title">Chárter Privado Ejecutivo</h3>
+                      </div>
+                      <p class="fleet-card-desc">
+                        Jets ligeros, medianos y de ultra largo alcance configurados para máxima privacidad, confort
+                        acústico y eficiencia. Disfruta de embarque directo en terminales FBO privadas sin filas
+                        comerciales.
+                      </p>
+                      <div class="fleet-specs-pills">
+                        <div class="fleet-pill"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;margin-right:4px">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                          </svg> 4 a 16 Pasajeros</div>
+                        <div class="fleet-pill"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;margin-right:4px">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path
+                              d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                          </svg> 3,000 - 7,500 nm</div>
+                        <div class="fleet-pill"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;margin-right:4px">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                            <line x1="12" y1="20" x2="12.01" y2="20" />
+                          </svg> WiFi Satelital & VIP Catering</div>
+                      </div>
+                      <div class="fleet-actions-row">
+                        <button type="button" class="btn btn-fleet-info-gold" onclick="openModal('privado')">
+                          ¿Por qué elegir esta opción? &rarr;
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="cotizarFlota('pasajero')">
+                          Cotizar Privado
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tarjeta 2: Chárter para Grupos (Invertida) -->
+                  <div class="card fleet-horizontal-card reverse-card fleet-card-cyan" id="card-grupos"
+                    data-category="grupos">
+                    <div class="fleet-img-wrap">
+                      <img src="/img/hero_runway.jpg" alt="Chárter para Grupos" class="fleet-img" loading="lazy">
+                      <div class="fleet-img-overlay"></div>
+                      <span class="fleet-floating-badge badge-cyan"><svg xmlns="http://www.w3.org/2000/svg" width="13"
+                          height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;margin-right:3px">
+                          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                          <circle cx="9" cy="7" r="4" />
+                          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg> Corporativo o grupos</span>
+                    </div>
+                    <div class="fleet-info-wrap">
+                      <div class="fleet-title-row">
+                        <span class="fleet-icon-mini"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                              d="M12 2c-.8 0-1.8 1.5-1.8 4.5v5L1 14.5V17l9.2-2v4.5L7.5 21v1.5l4.5-1 4.5 1V21l-2.7-1.5V15l9.2 2v-2.5L13.8 11.5v-5c0-3-1-4.5-1.8-4.5z" />
+                            <line x1="6.5" y1="13.5" x2="6.5" y2="16" />
+                            <line x1="17.5" y1="13.5" x2="17.5" y2="16" />
+                          </svg></span>
+                        <h3 class="fleet-card-title">Chárter para Grupos</h3>
+                      </div>
+                      <p class="fleet-card-desc">
+                        Aeronaves comerciales y corporativas adaptadas para movilizar delegaciones masivas, planteles
+                        deportivos, congresos o contingentes de personal, centralizando la logística en un solo vuelo
+                        exclusivo.
+                      </p>
+                      <div class="fleet-specs-pills">
+                        <div class="fleet-pill"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;margin-right:4px">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                          </svg> 20 a 300+ Pasajeros</div>
+                        <div class="fleet-pill"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;margin-right:4px">
+                            <polygon
+                              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                          </svg> A320 / B737 / B777</div>
+                        <div class="fleet-pill"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;margin-right:4px">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="9" y1="13" x2="15" y2="13" />
+                            <line x1="9" y1="17" x2="15" y2="17" />
+                          </svg> Check-in Personalizado</div>
+                      </div>
+                      <div class="fleet-actions-row">
+                        <button type="button" class="btn btn-fleet-info-blue" onclick="openModal('grupos')">
+                          Ver Ventajas y Capacidad &rarr;
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="cotizarFlota('pasajero')">
+                          Cotizar Grupos
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tarjeta 3: Chárter de Carga -->
+                  <div class="card fleet-horizontal-card fleet-card-green" id="card-carga" data-category="carga">
+                    <div class="fleet-img-wrap">
+                      <img src="/img/contact_tarmac.jpg" alt="Chárter de Carga" class="fleet-img" loading="lazy">
+                      <div class="fleet-img-overlay"></div>
+                      <span class="fleet-floating-badge badge-green"><svg xmlns="http://www.w3.org/2000/svg" width="13"
+                          height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round"
+                          style="display:inline-block;vertical-align:middle;margin-right:3px">
+                          <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                          <line x1="12" y1="22.08" x2="12" y2="12" />
+                        </svg> Logística 24/7</span>
+                    </div>
+                    <div class="fleet-info-wrap">
+                      <div class="fleet-title-row">
+                        <span class="fleet-icon-mini"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                            <line x1="12" y1="22.08" x2="12" y2="12" />
+                          </svg></span>
+                        <h3 class="fleet-card-title">Chárter de Carga y Logística</h3>
+                      </div>
+                      <p class="fleet-card-desc">
+                        Soluciones aéreas urgentes para mercancía crítica, piezas de repuesto aeronáutico (AOG),
+                        componentes industriales pesados (oversize) o materiales peligrosos con monitoreo satelital en
+                        tiempo real.
+                      </p>
+                      <div class="fleet-specs-pills">
+                        <div class="fleet-pill"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;margin-right:4px">
+                            <circle cx="12" cy="5" r="3" />
+                            <path
+                              d="M6.5 8a2 2 0 0 0-1.9 1.4l-2.4 8A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.9-2.6l-2.4-8A2 2 0 0 0 17.5 8z" />
+                          </svg> Hasta 130+ Toneladas</div>
+                        <div class="fleet-pill"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;margin-right:4px">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                          </svg> Despacho 24/7/365</div>
+                        <div class="fleet-pill"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:middle;margin-right:4px">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                          </svg> Carga Especial & DG</div>
+                      </div>
+                      <div class="fleet-actions-row">
+                        <button type="button" class="btn btn-fleet-info-green" onclick="openModal('carga')">
+                          Ver Beneficios Operativos &rarr;
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="cotizarFlota('carga')">
+                          Cotizar Carga
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- FORMULARIO DE COTIZACIÓN RÁPIDA (Consola Ejecutiva de Despacho y Reserva) -->
+              <section id="cotizador" style="padding: 0 1.5rem; margin-bottom: 5rem;">
+                <div class="booking-terminal">
+
+                  <!-- Cuerpo Principal de la Terminal -->
+                  <div class="terminal-main-wrap">
+
+                    <!-- Encabezado de la Terminal -->
+                    <div class="terminal-header">
+                      <h2 class="terminal-title">Consola de Cotización de Vuelo</h2>
+                      <p class="terminal-subtitle">Configure su itinerario a medida con acceso prioritario y
+                        disponibilidad garantizada en más de 5,000 aeropuertos globales.</p>
+                    </div>
+
+                    <form action="/charters/solicitar" method="POST" id="charterForm">
+
+                      <!-- Selector Táctil de Modalidad (Pasajeros vs Carga) -->
+                      <div class="terminal-type-selector">
+                        <label class="type-pill-btn active" id="type-pill-pasajero"
+                          onclick="toggleTypePill('pasajero')">
+                          <input type="radio" name="tipo_solicitud" value="pasajero" checked
+                            onchange="initForm('pasajero')">
+                          <div class="type-pill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <path
+                                d="M12 2C11.3 2 10.5 3.5 10.5 6v5.5L3 15v2l7.5-2v4.5L8 21v1.5l4-1 4 1V21l-2.5-1.5V15l7.5 2v-2l-7.5-3.5V6c0-2.5-.8-4-1.5-4z" />
+                            </svg></div>
+                          <div class="type-pill-text">
+                            <strong>Vuelo Ejecutivo de Pasajeros</strong>
+                            <span>Chárter privado, corporativo, VIP o traslados grupales</span>
+                          </div>
+                        </label>
+                        <label class="type-pill-btn" id="type-pill-carga" onclick="toggleTypePill('carga')">
+                          <input type="radio" name="tipo_solicitud" value="carga" onchange="initForm('carga')">
+                          <div class="type-pill-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                              <line x1="12" y1="22.08" x2="12" y2="12" />
+                            </svg></div>
+                          <div class="type-pill-text">
+                            <strong>Carga Aérea &amp; Logística Crítica</strong>
+                            <span>Envíos urgentes, AOG, mercancía valiosa o sobredimensionada</span>
+                          </div>
+                        </label>
+                      </div>
+
+                      <!-- Stepper Aeronáutico Profesional con Fases -->
+                      <div class="terminal-stepper">
+                        <div class="step-item step-dot active" id="dot-1" onclick="if(validateStep(1)) showStep(1);">
+                          <div class="step-circle">
+                            <span class="step-idx">01</span>
+                            <span class="step-check">✓</span>
+                          </div>
+                          <div class="step-meta">
+                            <span class="step-tag">Fase 1</span>
+                            <span class="step-name">Itinerario de Vuelo</span>
+                          </div>
+                        </div>
+
+                        <div class="stepper-connector"></div>
+
+                        <div class="step-item step-dot" id="dot-2" onclick="if(validateStep(1)) showStep(2);">
+                          <div class="step-circle">
+                            <span class="step-idx">02</span>
+                            <span class="step-check">✓</span>
+                          </div>
+                          <div class="step-meta">
+                            <span class="step-tag">Fase 2</span>
+                            <span class="step-name">Configuración</span>
+                          </div>
+                        </div>
+
+                        <div class="stepper-connector"></div>
+
+                        <div class="step-item step-dot" id="dot-3"
+                          onclick="if(validateStep(1) && validateStep(2)) showStep(3);">
+                          <div class="step-circle">
+                            <span class="step-idx">03</span>
+                            <span class="step-check">✓</span>
+                          </div>
+                          <div class="step-meta">
+                            <span class="step-tag">Fase 3</span>
+                            <span class="step-name">Autorización &amp; Contacto</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- PASO 1: RUTAS Y FECHAS -->
+                      <div class="step-container active" id="step-1">
+
+                        <!-- Barra Visual de Trayectoria Aérea -->
+                        <div class="route-flight-bar">
+                          <div>
+                            <span class="point-badge">ORIGEN</span>
+                            <span class="point-sub" id="label-origen-preview">Terminal de Salida</span>
+                          </div>
+                          <div class="route-visual-line">
+                            <div class="line-dot"></div>
+                            <div style="flex: 1; height: 1px; border-top: 1px dashed rgba(37, 99, 235, 0.45);"></div>
+                            <span class="line-plane">✈</span>
+                            <div style="flex: 1; height: 1px; border-top: 1px dashed rgba(37, 99, 235, 0.45);"></div>
+                            <div class="line-dot"></div>
+                          </div>
+                          <div style="text-align: right;">
+                            <span class="point-badge is-dest">DESTINO</span>
+                            <span class="point-sub" id="label-destino-preview">Terminal de Llegada</span>
+                          </div>
+                        </div>
+
+                        <div class="grid-2">
+                          <div class="terminal-field">
+                            <label class="terminal-label" for="origen">
+                              <span>Aeropuerto o Ciudad de Salida *</span>
+                              <span style="color: var(--text-warning-aa); font-size: 0.72rem;">ORIGEN</span>
+                            </label>
+                            <div class="terminal-input-wrap">
+                              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                  stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M2 21h20" />
+                                  <g transform="translate(1, -2) rotate(35 12 11)">
+                                    <path
+                                      d="M12 2C11.3 2 10.5 3.5 10.5 6v5.5L4 14v1.8l6.5-1.5V18l-2 1.3v1.2l3.5-.8 3.5.8v-1.2l-2-1.3v-3.7l6.5 1.5V14l-6.5-2.5V6c0-2.5-.8-4-1.5-4z" />
+                                  </g>
+                                </svg></span>
+                              <input type="text" name="origen" id="origen" class="terminal-input req-step-1" required
+                                minlength="3" maxlength="80" placeholder="Ej. JFK / Teterboro, Nueva York"
+                                oninput="document.getElementById('label-origen-preview').textContent = this.value || 'Terminal de Salida'; validateField('origen');">
+                            </div>
+                            <div class="field-feedback" id="feedback-origen"></div>
+                          </div>
+                          <div class="terminal-field">
+                            <label class="terminal-label" for="destino">
+                              <span>Aeropuerto o Ciudad de Destino *</span>
+                              <span style="color: var(--text-warning-aa); font-size: 0.72rem;">DESTINO</span>
+                            </label>
+                            <div class="terminal-input-wrap">
+                              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                  stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M2 21h20" />
+                                  <g transform="translate(1, 0) rotate(145 12 11)">
+                                    <path
+                                      d="M12 2C11.3 2 10.5 3.5 10.5 6v5.5L4 14v1.8l6.5-1.5V18l-2 1.3v1.2l3.5-.8 3.5.8v-1.2l-2-1.3v-3.7l6.5 1.5V14l-6.5-2.5V6c0-2.5-.8-4-1.5-4z" />
+                                  </g>
+                                </svg></span>
+                              <input type="text" name="destino" id="destino" class="terminal-input req-step-1" required
+                                minlength="3" maxlength="80" placeholder="Ej. LAX / Van Nuys, Los Ángeles"
+                                oninput="document.getElementById('label-destino-preview').textContent = this.value || 'Terminal de Llegada'; validateField('destino');">
+                            </div>
+                            <div class="field-feedback" id="feedback-destino"></div>
+                          </div>
+                        </div>
+
+                        <div class="grid-2">
+                          <div class="terminal-field">
+                            <label class="terminal-label" for="fecha_salida">
+                              <span>Fecha de Salida *</span>
+                              <span style="color: var(--text-dim); font-size: 0.72rem;">DÍA PROGRAMADO</span>
+                            </label>
+                            <div class="terminal-input-wrap">
+                              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round">
+                                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                  <line x1="16" y1="2" x2="16" y2="6" />
+                                  <line x1="8" y1="2" x2="8" y2="6" />
+                                  <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg></span>
+                              <input type="date" name="fecha_salida" id="fecha_salida" class="terminal-input req-step-1"
+                                required onchange="onDepartureDateChange(); validateField('fecha_salida');">
+                            </div>
+                            <div class="field-feedback" id="feedback-fecha_salida"></div>
+                          </div>
+                          <div class="terminal-field">
+                            <label class="terminal-label" for="hora_salida">
+                              <span>Hora Estimada de Salida *</span>
+                              <span style="color: var(--text-dim); font-size: 0.72rem;">HORA LOCAL</span>
+                            </label>
+                            <div class="terminal-input-wrap">
+                              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round">
+                                  <circle cx="12" cy="12" r="10" />
+                                  <polyline points="12 6 12 12 16 14" />
+                                </svg></span>
+                              <input type="time" name="hora_salida" id="hora_salida" class="terminal-input req-step-1"
+                                required onchange="validateField('hora_salida');">
+                            </div>
+                            <div class="field-feedback" id="feedback-hora_salida"></div>
+                          </div>
+                        </div>
+
+                        <!-- Regreso (Sólo Pasajeros, Opcional) -->
+                        <div class="return-trip-box" id="seccion_regreso">
+                          <div class="return-box-header">
+                            <span style="font-size: 1.5rem;"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="17 1 21 5 17 9" />
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                                <polyline points="7 23 3 19 7 15" />
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                              </svg></span>
+                            <div>
+                              <strong>Itinerario de Retorno (Vuelo Redondo Opcional)</strong>
+                              <p>Complete estos campos únicamente si requiere que la aeronave realice el trayecto de
+                                regreso.</p>
+                            </div>
+                          </div>
+                          <div class="grid-2">
+                            <div class="terminal-field" style="margin-bottom: 0;">
+                              <label class="terminal-label" for="fecha_regreso">
+                                <span>Fecha de Regreso (Opcional)</span>
+                              </label>
+                              <div class="terminal-input-wrap">
+                                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                  </svg></span>
+                                <input type="date" name="fecha_regreso" id="fecha_regreso" class="terminal-input"
+                                  onchange="validateField('fecha_regreso');">
+                              </div>
+                              <div class="field-feedback" id="feedback-fecha_regreso"></div>
+                            </div>
+                            <div class="terminal-field" style="margin-bottom: 0;">
+                              <label class="terminal-label" for="hora_regreso">
+                                <span>Hora Estimada de Regreso</span>
+                              </label>
+                              <div class="terminal-input-wrap">
+                                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                  </svg></span>
+                                <input type="time" name="hora_regreso" id="hora_regreso" class="terminal-input"
+                                  onchange="validateField('hora_regreso');">
+                              </div>
+                              <div class="field-feedback" id="feedback-hora_regreso"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="terminal-buttons-bar" style="justify-content: flex-end;">
+                          <button type="button" class="btn-terminal-primary" onclick="nextStep(1)">
+                            <span>Continuar a Configuración</span>
+                            <span>&rarr;</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- PASO 2: DETALLES DEL VUELO / CARGA -->
+                      <div class="step-container" id="step-2">
+
+                        <!-- CASO A: Pasajero -->
+                        <div id="fields-pasajero">
+                          <div class="terminal-field">
+                            <label class="terminal-label" for="num_pasajeros">
+                              <span>Número de Pasajeros en Cabina *</span>
+                              <span style="color: var(--text-warning-aa); font-size: 0.72rem;">CAPACIDAD
+                                EJECUTIVA</span>
+                            </label>
+                            <div class="terminal-input-wrap">
+                              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                  <circle cx="9" cy="7" r="4" />
+                                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg></span>
+                              <input type="number" name="num_pasajeros" id="num_pasajeros"
+                                class="terminal-input req-step-2-p" min="1" max="350" step="1" placeholder="Ej. 6"
+                                oninput="validateField('num_pasajeros');">
+                            </div>
+                            <div class="field-feedback" id="feedback-num_pasajeros"></div>
+                            <!-- Presets Rápidos de Pasajeros -->
+                            <div class="preset-chips-container">
+                              <span
+                                style="font-size: 0.75rem; color: var(--text-dim); display: inline-flex; align-items: center; margin-right: 0.4rem;">Presets
+                                rápidos:</span>
+                              <button type="button" class="preset-chip-btn" onclick="setPassengers(4, this)">1 - 4 Pax
+                                (Light Jet)</button>
+                              <button type="button" class="preset-chip-btn" onclick="setPassengers(8, this)">5 - 8 Pax
+                                (Midsize Jet)</button>
+                              <button type="button" class="preset-chip-btn" onclick="setPassengers(14, this)">9 - 14 Pax
+                                (Heavy Jet)</button>
+                              <button type="button" class="preset-chip-btn" onclick="setPassengers(30, this)">15+ Pax
+                                (Airliner VIP)</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- CASO B: Carga -->
+                        <div id="fields-carga" style="display:none;">
+                          <div class="cargo-manifest-box">
+                            <div class="cargo-manifest-title">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                                <path
+                                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                                <line x1="12" y1="22.08" x2="12" y2="12" />
+                              </svg> Especificaciones Técnicas del Manifiesto de Carga
+                            </div>
+                            <div class="grid-2">
+                              <div class="terminal-field">
+                                <label class="terminal-label" for="peso_lbs">
+                                  <span>Peso Total Estimado *</span>
+                                </label>
+                                <div class="terminal-input-wrap">
+                                  <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17"
+                                      height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                      stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                      <line x1="12" y1="20" x2="12" y2="10" />
+                                      <line x1="18" y1="20" x2="18" y2="4" />
+                                      <line x1="6" y1="20" x2="6" y2="16" />
+                                    </svg></span>
+                                  <input type="number" step="0.1" min="1" max="330000" name="peso_lbs" id="peso_lbs"
+                                    class="terminal-input req-step-2-c" placeholder="Ej. 3300"
+                                    oninput="validateField('peso_lbs');">
+                                  <span class="terminal-unit-badge">LBS</span>
+                                </div>
+                                <div class="field-feedback" id="feedback-peso_lbs"></div>
+                              </div>
+                              <div class="terminal-field">
+                                <label class="terminal-label" for="volumen_m3">
+                                  <span>Volumen Total *</span>
+                                </label>
+                                <div class="terminal-input-wrap">
+                                  <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17"
+                                      height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                      stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                      <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                      <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                                      <line x1="12" y1="22.08" x2="12" y2="12" />
+                                    </svg></span>
+                                  <input type="number" step="0.01" min="0.01" max="1000" name="volumen_m3"
+                                    id="volumen_m3" class="terminal-input req-step-2-c" placeholder="Ej. 12.5"
+                                    oninput="validateField('volumen_m3');">
+                                  <span class="terminal-unit-badge">M³</span>
+                                </div>
+                                <div class="field-feedback" id="feedback-volumen_m3"></div>
+                              </div>
+                            </div>
+                            <div class="terminal-field" style="margin-bottom: 0;">
+                              <label class="terminal-label" for="tamaño_max_m">
+                                <span>Dimensión de la Pieza Más Grande *</span>
+                              </label>
+                              <div class="terminal-input-wrap">
+                                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="15 3 21 3 21 9" />
+                                    <polyline points="9 21 3 21 3 15" />
+                                    <line x1="21" y1="3" x2="14" y2="10" />
+                                    <line x1="3" y1="21" x2="10" y2="14" />
+                                  </svg></span>
+                                <input type="number" step="0.01" min="0.1" max="70" name="tamaño_max_m"
+                                  id="tamaño_max_m" class="terminal-input req-step-2-c" placeholder="Ej. 2.40"
+                                  oninput="validateField('tamaño_max_m');">
+                                <span class="terminal-unit-badge">METROS</span>
+                              </div>
+                              <div class="field-feedback" id="feedback-tamaño_max_m"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Información Adicional y Servicios a Bordo -->
+                        <div class="terminal-field">
+                          <label class="terminal-label" for="info_adicional">
+                            <span>Requerimientos Especiales y Servicios a Bordo</span>
+                            <span style="color: var(--text-dim); font-size: 0.72rem;">OPCIONAL</span>
+                          </label>
+                          <div class="preset-chips-container" style="margin-top: 0; margin-bottom: 0.75rem;">
+                            <span
+                              style="font-size: 0.75rem; color: var(--text-dim); display: inline-flex; align-items: center; margin-right: 0.4rem;">Añadir
+                              rápido:</span>
+                            <button type="button" class="preset-chip-btn"
+                              onclick="appendRequirement('Catering Gourmet VIP')">+ Catering VIP</button>
+                            <button type="button" class="preset-chip-btn"
+                              onclick="appendRequirement('Transporte de Mascotas en Cabina')">+ Mascotas en
+                              Cabina</button>
+                            <button type="button" class="preset-chip-btn"
+                              onclick="appendRequirement('Asistencia VIP en Rampa / FBO')">+ Asistencia en
+                              Rampa</button>
+                            <button type="button" class="preset-chip-btn"
+                              onclick="appendRequirement('WiFi Satelital de Alta Velocidad')">+ WiFi Satelital</button>
+                            <button type="button" class="preset-chip-btn"
+                              onclick="appendRequirement('Manejo Confidencial Estricto (NDA)')">+ Protocolo
+                              Discreto</button>
+                          </div>
+                          <div class="terminal-input-wrap">
+                            <textarea name="info_adicional" id="info_adicional" class="terminal-input" rows="3"
+                              maxlength="800" style="padding-left: 1rem; resize: vertical;"
+                              placeholder="Indique requerimientos específicos, catering preferido, escalas técnicas, transporte terrestre o especificaciones de la carga..."
+                              oninput="updateCharCounter(this);"></textarea>
+                          </div>
+                          <div class="char-counter" id="counter-info_adicional">0 / 800 caracteres</div>
+                          <div class="field-feedback" id="feedback-info_adicional"></div>
+                        </div>
+
+                        <div class="terminal-buttons-bar">
+                          <button type="button" class="btn-terminal-outline" onclick="prevStep(2)">
+                            <span>&larr;</span>
+                            <span>Atrás: Itinerario</span>
+                          </button>
+                          <button type="button" class="btn-terminal-primary" onclick="nextStep(2)">
+                            <span>Continuar a Contacto</span>
+                            <span>&rarr;</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- PASO 3: DATOS DE CONTACTO Y AUTORIZACIÓN -->
+                      <div class="step-container" id="step-3">
+                        <div class="grid-2">
+                          <div class="terminal-field">
+                            <label class="terminal-label" for="nombre">
+                              <span>Nombre y Apellido *</span>
+                              <span style="color: var(--text-warning-aa); font-size: 0.72rem;">TITULAR</span>
+                            </label>
+                            <div class="terminal-input-wrap">
+                              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                  <circle cx="12" cy="7" r="4" />
+                                </svg></span>
+                              <input type="text" name="nombre" id="nombre" class="terminal-input req-step-3" required
+                                minlength="3" maxlength="80" placeholder="Ej. Lic. Carlos Mendoza"
+                                oninput="validateField('nombre');">
+                            </div>
+                            <div class="field-feedback" id="feedback-nombre"></div>
+                          </div>
+                          <div class="terminal-field">
+                            <label class="terminal-label" for="compañia">
+                              <span>Compañía / Organización *</span>
+                              <span style="color: var(--text-warning-aa); font-size: 0.72rem;">EMPRESA</span>
+                            </label>
+                            <div class="terminal-input-wrap">
+                              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round">
+                                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                                </svg></span>
+                              <input type="text" name="compañia" id="compañia" class="terminal-input req-step-3"
+                                required minlength="2" maxlength="100" placeholder="Ej. Corporación Andina / Privado"
+                                oninput="validateField('compañia');">
+                            </div>
+                            <div class="field-feedback" id="feedback-compañia"></div>
+                          </div>
+                        </div>
+
+                        <div class="grid-2">
+                          <div class="terminal-field">
+                            <label class="terminal-label" for="pais">
+                              <span>País de Residencia o Base *</span>
+                            </label>
+                            <div class="terminal-input-wrap">
+                              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round">
+                                  <circle cx="12" cy="12" r="10" />
+                                  <line x1="2" y1="12" x2="22" y2="12" />
+                                  <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                </svg></span>
+                              <input type="text" name="pais" id="pais" class="terminal-input req-step-3" required
+                                minlength="3" maxlength="60" placeholder="Ej. México, España, Estados Unidos"
+                                oninput="validateField('pais');">
+                            </div>
+                            <div class="field-feedback" id="feedback-pais"></div>
+                          </div>
+                          <div class="terminal-field">
+                            <label class="terminal-label" for="telefono_num">
+                              <span>Teléfono de Contacto *</span>
+                              <span style="color: var(--text-warning-aa); font-size: 0.72rem;">CÓDIGO
+                                INTERNACIONAL</span>
+                            </label>
+                            <div class="phone-input-group">
+                              <div class="phone-country-picker" id="phoneCountryPicker">
+                                <button type="button" class="country-picker-trigger" id="countryPickerTrigger"
+                                  onclick="toggleCountryDropdown(event)" aria-haspopup="listbox" aria-expanded="false"
+                                  title="Cambiar código de país">
+                                  <span class="picker-flag" id="selectedFlag">🇻🇪</span>
+                                  <span class="picker-code" id="selectedCode">+58</span>
+                                  <span class="picker-arrow" id="selectedArrow">▾</span>
+                                </button>
+
+                                <div class="country-dropdown-menu" id="countryDropdownMenu" role="listbox">
+                                  <div class="country-search-wrap">
+                                    <input type="text" id="countrySearchInput" class="country-search-input"
+                                      placeholder="Buscar país o código..." oninput="filterCountryOptions(this.value)"
+                                      autocomplete="off">
+                                  </div>
+                                  <div class="country-options-list" id="countryOptionsList">
+                                    <div class="country-option-item selected" data-flag="🇻🇪" data-code="+58"
+                                      data-name="Venezuela" data-placeholder="412 1234567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇻🇪</span>
+                                      <span class="opt-name">Venezuela</span>
+                                      <span class="opt-code">+58</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇺🇸" data-code="+1"
+                                      data-name="Estados Unidos" data-placeholder="202 555 0123"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇺🇸</span>
+                                      <span class="opt-name">Estados Unidos</span>
+                                      <span class="opt-code">+1</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇨🇴" data-code="+57"
+                                      data-name="Colombia" data-placeholder="300 123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇨🇴</span>
+                                      <span class="opt-name">Colombia</span>
+                                      <span class="opt-code">+57</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇲🇽" data-code="+52" data-name="México"
+                                      data-placeholder="55 1234 5678" onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇲🇽</span>
+                                      <span class="opt-name">México</span>
+                                      <span class="opt-code">+52</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇪🇸" data-code="+34" data-name="España"
+                                      data-placeholder="612 34 56 78" onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇪🇸</span>
+                                      <span class="opt-name">España</span>
+                                      <span class="opt-code">+34</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇦🇷" data-code="+54"
+                                      data-name="Argentina" data-placeholder="11 1234 5678"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇦🇷</span>
+                                      <span class="opt-name">Argentina</span>
+                                      <span class="opt-code">+54</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇨🇱" data-code="+56" data-name="Chile"
+                                      data-placeholder="9 1234 5678" onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇨🇱</span>
+                                      <span class="opt-name">Chile</span>
+                                      <span class="opt-code">+56</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇵🇪" data-code="+51" data-name="Perú"
+                                      data-placeholder="912 345 678" onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇵🇪</span>
+                                      <span class="opt-name">Perú</span>
+                                      <span class="opt-code">+51</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇵🇦" data-code="+507"
+                                      data-name="Panamá" data-placeholder="6123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇵🇦</span>
+                                      <span class="opt-name">Panamá</span>
+                                      <span class="opt-code">+507</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇩🇴" data-code="+1-809"
+                                      data-name="República Dominicana" data-placeholder="809 123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇩🇴</span>
+                                      <span class="opt-name">República Dominicana</span>
+                                      <span class="opt-code">+1-809</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇨🇦" data-code="+1" data-name="Canadá"
+                                      data-placeholder="416 555 0123" onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇨🇦</span>
+                                      <span class="opt-name">Canadá</span>
+                                      <span class="opt-code">+1</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇨🇷" data-code="+506"
+                                      data-name="Costa Rica" data-placeholder="8123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇨🇷</span>
+                                      <span class="opt-name">Costa Rica</span>
+                                      <span class="opt-code">+506</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇪🇨" data-code="+593"
+                                      data-name="Ecuador" data-placeholder="99 123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇪🇨</span>
+                                      <span class="opt-name">Ecuador</span>
+                                      <span class="opt-code">+593</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇬🇹" data-code="+502"
+                                      data-name="Guatemala" data-placeholder="5123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇬🇹</span>
+                                      <span class="opt-name">Guatemala</span>
+                                      <span class="opt-code">+502</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇭🇳" data-code="+504"
+                                      data-name="Honduras" data-placeholder="9123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇭🇳</span>
+                                      <span class="opt-name">Honduras</span>
+                                      <span class="opt-code">+504</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇸🇻" data-code="+503"
+                                      data-name="El Salvador" data-placeholder="7123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇸🇻</span>
+                                      <span class="opt-name">El Salvador</span>
+                                      <span class="opt-code">+503</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇳🇮" data-code="+505"
+                                      data-name="Nicaragua" data-placeholder="8123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇳🇮</span>
+                                      <span class="opt-name">Nicaragua</span>
+                                      <span class="opt-code">+505</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇵🇾" data-code="+595"
+                                      data-name="Paraguay" data-placeholder="981 123456"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇵🇾</span>
+                                      <span class="opt-name">Paraguay</span>
+                                      <span class="opt-code">+595</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇺🇾" data-code="+598"
+                                      data-name="Uruguay" data-placeholder="99 123 456"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇺🇾</span>
+                                      <span class="opt-name">Uruguay</span>
+                                      <span class="opt-code">+598</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇧🇴" data-code="+591"
+                                      data-name="Bolivia" data-placeholder="71234567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇧🇴</span>
+                                      <span class="opt-name">Bolivia</span>
+                                      <span class="opt-code">+591</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇧🇷" data-code="+55" data-name="Brasil"
+                                      data-placeholder="11 91234 5678" onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇧🇷</span>
+                                      <span class="opt-name">Brasil</span>
+                                      <span class="opt-code">+55</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇨🇺" data-code="+53" data-name="Cuba"
+                                      data-placeholder="5 1234567" onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇨🇺</span>
+                                      <span class="opt-name">Cuba</span>
+                                      <span class="opt-code">+53</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇵🇷" data-code="+1-787"
+                                      data-name="Puerto Rico" data-placeholder="787 123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇵🇷</span>
+                                      <span class="opt-name">Puerto Rico</span>
+                                      <span class="opt-code">+1-787</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇬🇧" data-code="+44"
+                                      data-name="Reino Unido" data-placeholder="7911 123456"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇬🇧</span>
+                                      <span class="opt-name">Reino Unido</span>
+                                      <span class="opt-code">+44</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇫🇷" data-code="+33"
+                                      data-name="Francia" data-placeholder="6 12 34 56 78"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇫🇷</span>
+                                      <span class="opt-name">Francia</span>
+                                      <span class="opt-code">+33</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇩🇪" data-code="+49"
+                                      data-name="Alemania" data-placeholder="151 12345678"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇩🇪</span>
+                                      <span class="opt-name">Alemania</span>
+                                      <span class="opt-code">+49</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇮🇹" data-code="+39" data-name="Italia"
+                                      data-placeholder="312 345 6789" onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇮🇹</span>
+                                      <span class="opt-name">Italia</span>
+                                      <span class="opt-code">+39</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇵🇹" data-code="+351"
+                                      data-name="Portugal" data-placeholder="912 345 678"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇵🇹</span>
+                                      <span class="opt-name">Portugal</span>
+                                      <span class="opt-code">+351</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇨🇭" data-code="+41" data-name="Suiza"
+                                      data-placeholder="78 123 45 67" onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇨🇭</span>
+                                      <span class="opt-name">Suiza</span>
+                                      <span class="opt-code">+41</span>
+                                    </div>
+                                    <div class="country-option-item" data-flag="🇦🇪" data-code="+971"
+                                      data-name="Emiratos Árabes" data-placeholder="50 123 4567"
+                                      onclick="selectCountryOption(this)">
+                                      <span class="opt-flag">🇦🇪</span>
+                                      <span class="opt-name">Emiratos Árabes</span>
+                                      <span class="opt-code">+971</span>
+                                    </div>
+                                  </div>
+                                </div>
+                                <input type="hidden" id="codigo_pais" value="+58">
+                              </div>
+                              <div class="terminal-input-wrap" style="flex: 1;">
+                                <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                  </svg></span>
+                                <input type="tel" id="telefono_num" class="terminal-input req-step-3" required
+                                  minlength="7" maxlength="20" placeholder="412 1234567"
+                                  oninput="sanitizePhoneInput(this); syncPhone(); validateField('telefono_num');">
+                              </div>
+                            </div>
+                            <input type="hidden" name="telefono" id="telefono" value="+58">
+                            <div class="field-feedback" id="feedback-telefono_num"></div>
+                          </div>
+                        </div>
+
+                        <div class="terminal-field">
+                          <label class="terminal-label" for="email">
+                            <span>Correo Electrónico Corporativo / Privado *</span>
+                            <span style="color: var(--text-warning-aa); font-size: 0.72rem;">ENVÍO DE COTIZACIÓN</span>
+                          </label>
+                          <div class="terminal-input-wrap">
+                            <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                              </svg></span>
+                            <input type="email" name="email" id="email" class="terminal-input req-step-3" required
+                              maxlength="100" placeholder="ejemplo@empresa.com" oninput="validateField('email');">
+                          </div>
+                          <div class="field-feedback" id="feedback-email"></div>
+                        </div>
+
+                        <!-- Alerta de Confidencialidad y SLA Aeronáutico -->
+                        <div class="terminal-sla-alert">
+                          <div class="sla-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                              stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg></div>
+                          <div class="sla-text">
+                            <strong>Despacho Aéreo Prioritario y Confidencialidad Blindada</strong>
+                            Sus planes de vuelo e información corporativa están resguardados bajo estrictos protocolos
+                            de privacidad de la aviación ejecutiva. Un <em>Flight Dispatcher</em> asignado se comunicará
+                            en menos de 15 minutos con las alternativas de flota disponibles.
+                          </div>
+                        </div>
+
+                        <div class="terminal-buttons-bar">
+                          <button type="button" class="btn-terminal-outline" onclick="prevStep(3)">
+                            <span>&larr;</span>
+                            <span>Atrás: Configuración</span>
+                          </button>
+                          <button type="button" class="btn-terminal-submit" onclick="submitForm()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                              stroke-linejoin="round"
+                              style="display:inline-block;vertical-align:middle;margin-right:6px">
+                              <path
+                                d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                              <path
+                                d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                            </svg>
+                            <span>Solicitar Cotización de Vuelo Inmediata</span>
+                          </button>
+                        </div>
+                      </div>
+
+                    </form>
+                  </div>
+                </div>
+              </section>
+    </main>
+
+    <!-- Modal Interactivo para Información -->
+    <div id="infoModal" class="charter-modal-backdrop">
+      <div class="charter-modal-dialog" id="modalContent">
+        <button type="button" class="charter-modal-close" onclick="closeModal()" aria-label="Cerrar">&times;</button>
+
+        <div style="padding: 2.5rem;">
+          <h3 id="modalTitle"
+            style="color: var(--text-primary); margin-bottom: 1.25rem; font-size: 1.65rem; font-family: var(--font-display);">
+            Título</h3>
+          <div id="modalBody"
+            style="color: var(--text-primary); font-size: 0.95rem; line-height: 1.65; margin-bottom: 2rem;"></div>
+          <div style="text-align: center;">
+            <button type="button" class="btn btn-primary"
+              onclick="closeModal(); document.getElementById('origen').focus();">Cotizar
+              esta opción</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Lógica del Formulario Progresivo (Terminal de Reserva Ejecutiva)
+      let currentMode = 'pasajero';
+
+      function toggleTypePill(mode) {
+        document.querySelectorAll('.type-pill-btn').forEach(btn => btn.classList.remove('active'));
+        const targetPill = document.getElementById('type-pill-' + mode);
+        if (targetPill) targetPill.classList.add('active');
+        const radio = document.querySelector(`input[name="tipo_solicitud"][value="${mode}"]`);
+        if (radio) radio.checked = true;
+        initForm(mode);
+      }
+
+      function setPassengers(count, btn) {
+        const input = document.getElementById('num_pasajeros');
+        if (input) {
+          input.value = count;
+          input.dispatchEvent(new Event('input'));
+        }
+        document.querySelectorAll('.preset-chips-container .preset-chip-btn').forEach(b => {
+          if (b.parentElement === btn.parentElement) b.classList.remove('selected');
+        });
+        if (btn) btn.classList.add('selected');
+      }
+
+      function appendRequirement(text) {
+        const textarea = document.getElementById('info_adicional');
+        if (textarea) {
+          const currentVal = textarea.value.trim();
+          if (currentVal.length > 0) {
+            if (!currentVal.toLowerCase().includes(text.toLowerCase())) {
+              textarea.value = currentVal + ', ' + text;
+            }
+          } else {
+            textarea.value = text;
+          }
+          textarea.focus();
+        }
+      }
+
+      function getTodayString() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function onDepartureDateChange() {
+        const fSalida = document.getElementById('fecha_salida');
+        const fRegreso = document.getElementById('fecha_regreso');
+        if (fSalida && fRegreso) {
+          fRegreso.min = fSalida.value || getTodayString();
+          if (fRegreso.value && fSalida.value && fRegreso.value < fSalida.value) {
+            fRegreso.value = '';
+          }
+        }
+        validateField('fecha_salida');
+        if (fRegreso && fRegreso.value) {
+          validateField('fecha_regreso');
+        }
+      }
+
+      function updateCharCounter(textarea) {
+        const counter = document.getElementById('counter-info_adicional');
+        if (counter && textarea) {
+          const len = textarea.value.length;
+          counter.textContent = `${len} / 800 caracteres`;
+          if (len > 800) {
+            counter.style.color = 'var(--color-error)';
+          } else {
+            counter.style.color = 'var(--text-secondary)';
+          }
+        }
+        validateField('info_adicional');
+      }
+
+      function sanitizePhoneInput(input) {
+        // Permitir dígitos, espacios, guiones y paréntesis
+        input.value = input.value.replace(/[^0-9\s\-\(\)]/g, '');
+      }
+
+      function setFieldError(fieldId, message) {
+        const el = document.getElementById(fieldId);
+        const fb = document.getElementById('feedback-' + fieldId);
+        if (el) {
+          el.classList.add('is-invalid');
+          el.classList.remove('is-valid');
+        }
+        if (fb) {
+          fb.textContent = message;
+          fb.classList.add('show');
+        }
+        return false;
+      }
+
+      function clearFieldError(fieldId) {
+        const el = document.getElementById(fieldId);
+        const fb = document.getElementById('feedback-' + fieldId);
+        if (el) {
+          el.classList.remove('is-invalid');
+          el.classList.add('is-valid');
+        }
+        if (fb) {
+          fb.textContent = '';
+          fb.classList.remove('show');
+        }
+        return true;
+      }
+
+      function validateField(fieldId) {
+        const el = document.getElementById(fieldId);
+        if (!el) return true;
+
+        const val = el.value.trim();
+
+        // Opcionales vacíos: limpiar feedback y no marcar error
+        if (!el.required && !val && fieldId !== 'fecha_regreso' && fieldId !== 'hora_regreso') {
+          clearFieldError(fieldId);
+          el.classList.remove('is-valid');
+          return true;
+        }
+
+        switch (fieldId) {
+          case 'origen': {
+            if (!val) {
+              return setFieldError(fieldId, 'El aeropuerto o ciudad de salida es obligatorio.');
+            }
+            if (val.length < 3 || val.length > 80) {
+              return setFieldError(fieldId, 'Debe contener entre 3 y 80 caracteres.');
+            }
+            const regex = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s,.\-\/\(\)]{3,80}$/;
+            if (!regex.test(val)) {
+              return setFieldError(fieldId, 'Solo se permiten letras, números, espacios y signos básicos (, . - /).');
+            }
+            const destinoEl = document.getElementById('destino');
+            if (destinoEl && destinoEl.value.trim().toLowerCase() === val.toLowerCase()) {
+              return setFieldError(fieldId, 'El origen no puede ser idéntico al destino.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'destino': {
+            if (!val) {
+              return setFieldError(fieldId, 'El aeropuerto o ciudad de destino es obligatorio.');
+            }
+            if (val.length < 3 || val.length > 80) {
+              return setFieldError(fieldId, 'Debe contener entre 3 y 80 caracteres.');
+            }
+            const regex = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s,.\-\/\(\)]{3,80}$/;
+            if (!regex.test(val)) {
+              return setFieldError(fieldId, 'Solo se permiten letras, números, espacios y signos básicos (, . - /).');
+            }
+            const origenEl = document.getElementById('origen');
+            if (origenEl && origenEl.value.trim().toLowerCase() === val.toLowerCase()) {
+              return setFieldError(fieldId, 'El destino debe ser diferente al aeropuerto de salida.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'fecha_salida': {
+            if (!val) {
+              return setFieldError(fieldId, 'La fecha de salida es obligatoria.');
+            }
+            const todayStr = getTodayString();
+            if (val < todayStr) {
+              return setFieldError(fieldId, 'La fecha de salida no puede ser anterior al día de hoy.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'hora_salida': {
+            if (!val) {
+              return setFieldError(fieldId, 'La hora estimada de salida es obligatoria.');
+            }
+            const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
+            if (!timeRegex.test(val)) {
+              return setFieldError(fieldId, 'Formato de hora inválido (HH:MM).');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'fecha_regreso': {
+            if (!val) {
+              clearFieldError(fieldId);
+              el.classList.remove('is-valid');
+              return true;
+            }
+            const fSalida = document.getElementById('fecha_salida').value;
+            if (fSalida && val < fSalida) {
+              return setFieldError(fieldId, 'La fecha de regreso no puede ser anterior a la de salida.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'hora_regreso': {
+            if (!val) {
+              clearFieldError(fieldId);
+              el.classList.remove('is-valid');
+              return true;
+            }
+            const fSalida = document.getElementById('fecha_salida').value;
+            const fRegreso = document.getElementById('fecha_regreso').value;
+            const hSalida = document.getElementById('hora_salida').value;
+            if (fSalida && fRegreso && fSalida === fRegreso && hSalida && val <= hSalida) {
+              return setFieldError(fieldId, 'La hora de regreso debe ser posterior a la de salida en el mismo día.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'num_pasajeros': {
+            if (currentMode !== 'pasajero') return true;
+            if (!val) {
+              return setFieldError(fieldId, 'El número de pasajeros es obligatorio.');
+            }
+            const num = parseInt(val, 10);
+            if (isNaN(num) || num < 1 || num > 350) {
+              return setFieldError(fieldId, 'Ingresa una cantidad válida de pasajeros (entre 1 y 350).');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'peso_lbs': {
+            if (currentMode !== 'carga') return true;
+            if (!val) {
+              return setFieldError(fieldId, 'El peso total estimado es obligatorio.');
+            }
+            const num = parseFloat(val);
+            if (isNaN(num) || num < 1 || num > 330000) {
+              return setFieldError(fieldId, 'El peso debe estar entre 1 lb y 330,000 lbs.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'volumen_m3': {
+            if (currentMode !== 'carga') return true;
+            if (!val) {
+              return setFieldError(fieldId, 'El volumen total es obligatorio.');
+            }
+            const num = parseFloat(val);
+            if (isNaN(num) || num < 0.01 || num > 1000) {
+              return setFieldError(fieldId, 'El volumen debe estar entre 0.01 m³ y 1,000 m³.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'tamaño_max_m': {
+            if (currentMode !== 'carga') return true;
+            if (!val) {
+              return setFieldError(fieldId, 'La dimensión de la pieza más grande es obligatoria.');
+            }
+            const num = parseFloat(val);
+            if (isNaN(num) || num < 0.1 || num > 70) {
+              return setFieldError(fieldId, 'La dimensión debe estar entre 0.1 m y 70 metros.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'info_adicional': {
+            if (val.length > 800) {
+              return setFieldError(fieldId, 'La información adicional no puede superar los 800 caracteres.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'nombre': {
+            if (!val) {
+              return setFieldError(fieldId, 'El nombre y apellido son obligatorios.');
+            }
+            if (val.length < 3 || val.length > 80) {
+              return setFieldError(fieldId, 'Debe contener entre 3 y 80 caracteres.');
+            }
+            const regex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s.'-]{3,80}$/;
+            if (!regex.test(val)) {
+              return setFieldError(fieldId, 'Solo se permiten letras, acentos y espacios (sin números ni símbolos).');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'compañia': {
+            if (!val) {
+              return setFieldError(fieldId, 'La compañía u organización es obligatoria.');
+            }
+            if (val.length < 2 || val.length > 100) {
+              return setFieldError(fieldId, 'Debe contener entre 2 y 100 caracteres.');
+            }
+            const regex = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s.&,\-\/]{2,100}$/;
+            if (!regex.test(val)) {
+              return setFieldError(fieldId, 'Solo se permiten letras, números y signos comunes (& . , - /).');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'pais': {
+            if (!val) {
+              return setFieldError(fieldId, 'El país de residencia es obligatorio.');
+            }
+            if (val.length < 3 || val.length > 60) {
+              return setFieldError(fieldId, 'Debe contener entre 3 y 60 caracteres.');
+            }
+            const regex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s.-]{3,60}$/;
+            if (!regex.test(val)) {
+              return setFieldError(fieldId, 'Solo se permiten letras y espacios (sin números).');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'telefono_num': {
+            if (!val) {
+              return setFieldError(fieldId, 'El teléfono de contacto es obligatorio.');
+            }
+            const digitsOnly = val.replace(/\D/g, '');
+            if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+              return setFieldError(fieldId, 'El teléfono debe contener entre 7 y 15 dígitos numéricos.');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          case 'email': {
+            if (!val) {
+              return setFieldError(fieldId, 'El correo electrónico es obligatorio.');
+            }
+            if (val.length > 100) {
+              return setFieldError(fieldId, 'El correo no puede superar los 100 caracteres.');
+            }
+            const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!regex.test(val)) {
+              return setFieldError(fieldId, 'Ingresa un correo electrónico válido (ej. usuario@dominio.com).');
+            }
+            return clearFieldError(fieldId);
+          }
+
+          default:
+            return true;
+        }
+      }
+
+      function initForm(mode) {
+        currentMode = mode;
+        const isPasajero = mode === 'pasajero';
+
+        // Sincronizar estado visual de los botones pill
+        document.querySelectorAll('.type-pill-btn').forEach(btn => btn.classList.remove('active'));
+        const targetPill = document.getElementById('type-pill-' + mode);
+        if (targetPill) targetPill.classList.add('active');
+
+        // Mostrar u ocultar sección de regreso
+        const regSec = document.getElementById('seccion_regreso');
+        if (regSec) regSec.style.display = isPasajero ? 'block' : 'none';
+
+        // Mostrar u ocultar Paso 2 y configurar 'required' para Pasajero
+        const fieldsPas = document.getElementById('fields-pasajero');
+        const numPas = document.getElementById('num_pasajeros');
+        if (fieldsPas) fieldsPas.style.display = isPasajero ? 'block' : 'none';
+        if (numPas) numPas.required = isPasajero;
+
+        // Mostrar u ocultar Paso 2 y configurar 'required' para Carga
+        const fieldsCarg = document.getElementById('fields-carga');
+        const pesoLbs = document.getElementById('peso_lbs');
+        const volM3 = document.getElementById('volumen_m3');
+        const tamMax = document.getElementById('tamaño_max_m');
+        if (fieldsCarg) fieldsCarg.style.display = isPasajero ? 'none' : 'block';
+        if (pesoLbs) pesoLbs.required = !isPasajero;
+        if (volM3) volM3.required = !isPasajero;
+        if (tamMax) tamMax.required = !isPasajero;
+
+        // Limpiar errores residuales de los campos no aplicables
+        if (isPasajero) {
+          clearFieldError('peso_lbs');
+          clearFieldError('volumen_m3');
+          clearFieldError('tamaño_max_m');
+        } else {
+          clearFieldError('num_pasajeros');
+          clearFieldError('fecha_regreso');
+          clearFieldError('hora_regreso');
+        }
+
+        // Volver siempre al paso 1 al cambiar de modo
+        showStep(1);
+      }
+
+      function showStep(stepNum) {
+        document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.step-dot').forEach(el => {
+          el.classList.remove('active');
+          el.classList.remove('completed');
+        });
+
+        const activeStep = document.getElementById('step-' + stepNum);
+        if (activeStep) activeStep.classList.add('active');
+
+        for (let i = 1; i < stepNum; i++) {
+          const dot = document.getElementById('dot-' + i);
+          if (dot) dot.classList.add('completed');
+        }
+        const currentDot = document.getElementById('dot-' + stepNum);
+        if (currentDot) currentDot.classList.add('active');
+      }
+
+      function validateStep(stepNum) {
+        let fieldsToValidate = [];
+
+        if (stepNum === 1) {
+          fieldsToValidate = ['origen', 'destino', 'fecha_salida', 'hora_salida'];
+          const fRegreso = document.getElementById('fecha_regreso');
+          if (fRegreso && fRegreso.value.trim()) {
+            fieldsToValidate.push('fecha_regreso');
+          }
+          const hRegreso = document.getElementById('hora_regreso');
+          if (hRegreso && hRegreso.value.trim()) {
+            fieldsToValidate.push('hora_regreso');
+          }
+        } else if (stepNum === 2) {
+          if (currentMode === 'pasajero') {
+            fieldsToValidate = ['num_pasajeros'];
+          } else {
+            fieldsToValidate = ['peso_lbs', 'volumen_m3', 'tamaño_max_m'];
+          }
+          const info = document.getElementById('info_adicional');
+          if (info && info.value.trim()) {
+            fieldsToValidate.push('info_adicional');
+          }
+        } else if (stepNum === 3) {
+          fieldsToValidate = ['nombre', 'compañia', 'pais', 'telefono_num', 'email'];
+        }
+
+        let firstInvalid = null;
+        let allValid = true;
+
+        fieldsToValidate.forEach(fieldId => {
+          const isValid = validateField(fieldId);
+          if (!isValid) {
+            allValid = false;
+            if (!firstInvalid) {
+              firstInvalid = document.getElementById(fieldId);
+            }
+          }
+        });
+
+        if (!allValid && firstInvalid) {
+          firstInvalid.focus();
+        }
+
+        return allValid;
+      }
+
+      function nextStep(current) {
+        if (validateStep(current)) {
+          showStep(current + 1);
+        }
+      }
+
+      function prevStep(current) {
+        showStep(current - 1);
+      }
+
+      // Control del Selector de Países con Menú Desplegable Flotante (Bandera + Código)
+      function toggleCountryDropdown(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        const picker = document.getElementById('phoneCountryPicker');
+        const btn = document.getElementById('countryPickerTrigger');
+        if (!picker) return;
+
+        const isOpen = picker.classList.contains('open');
+        if (isOpen) {
+          picker.classList.remove('open');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        } else {
+          picker.classList.add('open');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+          const searchInput = document.getElementById('countrySearchInput');
+          if (searchInput) {
+            searchInput.value = '';
+            filterCountryOptions('');
+            setTimeout(() => searchInput.focus(), 60);
+          }
+        }
+      }
+
+      function selectCountryOption(item) {
+        if (!item) return;
+        const selFlag = item.getAttribute('data-flag') || '';
+        const selCode = item.getAttribute('data-code') || '';
+        const selPlaceholder = item.getAttribute('data-placeholder') || '412 1234567';
+
+        const triggerFlagSpan = document.getElementById('selectedFlag');
+        const triggerCodeSpan = document.getElementById('selectedCode');
+        const hiddenCodeEl = document.getElementById('codigo_pais');
+        const phoneInputElement = document.getElementById('telefono_num');
+
+        if (triggerFlagSpan) triggerFlagSpan.textContent = selFlag;
+        if (triggerCodeSpan) triggerCodeSpan.textContent = selCode;
+        if (hiddenCodeEl) hiddenCodeEl.value = selCode;
+        if (phoneInputElement) phoneInputElement.placeholder = selPlaceholder;
+
+        document.querySelectorAll('.country-option-item').forEach(el => el.classList.remove('selected'));
+        item.classList.add('selected');
+
+        const picker = document.getElementById('phoneCountryPicker');
+        const btn = document.getElementById('countryPickerTrigger');
+        if (picker) picker.classList.remove('open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+
+        syncPhone();
+        validateField('telefono_num');
+      }
+
+      function filterCountryOptions(query) {
+        const q = (query || '').toLowerCase().trim();
+        const items = document.querySelectorAll('.country-option-item');
+        items.forEach(item => {
+          const filterItemName = (item.getAttribute('data-name') || '').toLowerCase();
+          const filterItemCode = (item.getAttribute('data-code') || '').toLowerCase();
+          if (!q || filterItemName.includes(q) || filterItemCode.includes(q)) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const picker = document.getElementById('phoneCountryPicker');
+        if (picker && picker.classList.contains('open')) {
+          if (!picker.contains(e.target)) {
+            picker.classList.remove('open');
+            const btn = document.getElementById('countryPickerTrigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const picker = document.getElementById('phoneCountryPicker');
+          if (picker && picker.classList.contains('open')) {
+            picker.classList.remove('open');
+            const btn = document.getElementById('countryPickerTrigger');
+            if (btn) {
+              btn.setAttribute('aria-expanded', 'false');
+              btn.focus();
+            }
+          }
+        }
+      });
+
+      function syncPhone() {
+        const phoneCodeTarget = document.getElementById('selectedCode') || document.getElementById('codigo_pais');
+        const phoneInputTarget = document.getElementById('telefono_num');
+        const phoneHiddenTarget = document.getElementById('telefono');
+        if (phoneCodeTarget && phoneInputTarget && phoneHiddenTarget) {
+          const currentPhoneCode = (phoneCodeTarget.textContent || phoneCodeTarget.value || '+58').trim();
+          const currentPhoneDigits = phoneInputTarget.value.trim();
+          if (currentPhoneDigits.startsWith('+')) {
+            phoneHiddenTarget.value = currentPhoneDigits;
+          } else if (currentPhoneDigits) {
+            phoneHiddenTarget.value = `${currentPhoneCode} ${currentPhoneDigits}`;
+          } else {
+            phoneHiddenTarget.value = currentPhoneCode;
+          }
+        }
+      }
+
+      function submitForm() {
+        syncPhone();
+        if (!validateStep(1)) {
+          showStep(1);
+          return;
+        }
+        if (!validateStep(2)) {
+          showStep(2);
+          return;
+        }
+        if (!validateStep(3)) {
+          showStep(3);
+          return;
+        }
+        document.getElementById('charterForm').submit();
+      }
+
+      function cotizarFlota(tipo) {
+        toggleTypePill(tipo);
+        const cotizador = document.getElementById('cotizador');
+        if (cotizador) {
+          cotizador.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => {
+            const origenInput = document.getElementById('origen');
+            if (origenInput) origenInput.focus();
+          }, 600);
+        }
+      }
+
+      // Barra desplegable y filtros de categorías (Privado, Grupos, Carga)
+      function toggleCategoryDropdown(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        const dropdown = document.getElementById('categoryDropdown');
+        const trigger = document.getElementById('categoryDropdownTrigger');
+        if (!dropdown) return;
+        const isOpen = dropdown.classList.toggle('open');
+        if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+
+      function selectCharterCategory(cat, label) {
+        const labelEl = document.getElementById('categoryDropdownLabel');
+        if (labelEl) labelEl.textContent = 'Categorías: ' + label;
+
+        document.querySelectorAll('.category-dropdown-item, .category-tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-cat') === cat);
+        });
+
+        const cards = document.querySelectorAll('.fleet-horizontal-card[data-category]');
+        cards.forEach(card => {
+          const cardCat = card.getAttribute('data-category');
+          if (cat === 'todas' || cardCat === cat) {
+            card.classList.remove('is-hidden-cat');
+            if (cat !== 'todas' && cardCat === cat) {
+              card.classList.add('is-highlighted-cat');
+              setTimeout(() => card.classList.remove('is-highlighted-cat'), 1400);
+            } else {
+              card.classList.remove('is-highlighted-cat');
+            }
+          } else {
+            card.classList.add('is-hidden-cat');
+            card.classList.remove('is-highlighted-cat');
+          }
+        });
+
+        const dropdown = document.getElementById('categoryDropdown');
+        const trigger = document.getElementById('categoryDropdownTrigger');
+        if (dropdown) dropdown.classList.remove('open');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+
+        if (cat !== 'todas') {
+          const targetCard = document.getElementById('card-' + cat);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const catDropdown = document.getElementById('categoryDropdown');
+        if (catDropdown && catDropdown.classList.contains('open') && !catDropdown.contains(e.target)) {
+          catDropdown.classList.remove('open');
+          const trigger = document.getElementById('categoryDropdownTrigger');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const catDropdown = document.getElementById('categoryDropdown');
+          if (catDropdown && catDropdown.classList.contains('open')) {
+            catDropdown.classList.remove('open');
+            const trigger = document.getElementById('categoryDropdownTrigger');
+            if (trigger) {
+              trigger.setAttribute('aria-expanded', 'false');
+              trigger.focus();
+            }
+          }
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Mantener el logo original en el navbar oscuro y usar la versión oscura en el footer claro
+        document.querySelectorAll('.footer-logo-img').forEach(img => {
+          img.src = '/img/LogoSky%201.png';
+        });
+
+        initForm('pasajero');
+        syncPhone();
+
+        // Configurar fechas mínimas dinámicas en el navegador (hoy)
+        const todayStr = getTodayString();
+        const fSalida = document.getElementById('fecha_salida');
+        if (fSalida) {
+          fSalida.min = todayStr;
+        }
+        const fRegreso = document.getElementById('fecha_regreso');
+        if (fRegreso) {
+          fRegreso.min = todayStr;
+        }
+      });
+
+      // Lógica del Modal
+      const modalData = {
+        privado: {
+          title: "Chárter Privado Ejecutivo",
+          body: "<ul style='padding-left:1.5rem; margin-bottom:1rem;'><li><strong>Autonomía y Capacidad:</strong> Desde 4 pasajeros (Light Jets) para vuelos de 2-3 hrs, hasta 16 pasajeros (Ultra-Long Range) capaces de cruzar continentes sin escalas.</li><li><strong>Ventaja Competitiva:</strong> Discreción absoluta, WiFi satelital de alta velocidad, catering VIP y embarque directo sin salas de espera comerciales.</li></ul>"
+        },
+        grupos: {
+          title: "Chárter para Grupos",
+          body: "<ul style='padding-left:1.5rem; margin-bottom:1rem;'><li><strong>Autonomía y Capacidad:</strong> Configuraciones comerciales desde 20 hasta 300+ pasajeros (ej. Airbus A320, Boeing 737).</li><li><strong>Ventaja Competitiva:</strong> Mantiene a todo tu personal, equipo o contingente unido. Personalización de cabeceras, logotipos en check-in y logística centralizada.</li></ul>"
+        },
+        carga: {
+          title: "Carga y Logística Aérea",
+          body: "<ul style='padding-left:1.5rem; margin-bottom:1rem;'><li><strong>Autonomía y Capacidad:</strong> Desde avionetas Cessna para carga local de 500kg, hasta colosos como el Boeing 747-8F para más de 130 toneladas.</li><li><strong>Ventaja Competitiva:</strong> Cadena de frío asegurada, transporte de mercancías peligrosas (DG) e intervención urgente para aeronaves en tierra (AOG) 24/7.</li></ul>"
+        }
+      };
+
+      const modal = document.getElementById('infoModal');
+      const modalContent = document.getElementById('modalContent');
+
+      function openModal(key) {
+        const data = modalData[key];
+        if (data) {
+          document.getElementById('modalTitle').innerHTML = data.title;
+          document.getElementById('modalBody').innerHTML = data.body;
+
+          modal.style.display = 'flex';
+          setTimeout(() => {
+            modal.style.opacity = '1';
+            modalContent.style.transform = 'translateY(0)';
+          }, 10);
+        }
+      }
+
+      function closeModal() {
+        modal.style.opacity = '0';
+        modalContent.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          modal.style.display = 'none';
+        }, 300);
+      }
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+    </script>
+
+    <!-- Inclusión de Footer -->
+    <%- include('partials/footer') %>
+</body>
+
+</html>
