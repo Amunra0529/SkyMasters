@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
-    <%= typeof title !=='undefined' ? title : 'Careers & Talent | SkyMaster Aviation' %>
+    <%= typeof title !=='undefined' ? title : 'Bolsa de Trabajo y Talento Aeronáutico | SkyMaster Group' %>
   </title>
-  <link rel="icon" type="image/png" href="/img/favicon.png?v=1">
-  <link rel="shortcut icon" href="/favicon.ico?v=1">
-  <link rel="apple-touch-icon" href="/img/favicon.png?v=1">
-  <meta name="description"
-    content="Únete a SkyMaster Aviation. Oportunidades para pilotos, técnicos aeronáuticos y tripulación VIP de élite. Postula en línea.">
+  <%- include('partials/seo', {
+    pagePath: '/careers',
+    pageDescription: 'Únete a SkyMaster Group. Oportunidades para pilotos, técnicos aeronáuticos y tripulación VIP de élite. Postula en línea de forma rápida y confidencial.',
+    pageImage: '/img/hero_runway.jpg'
+  }) %>
   <link rel="stylesheet" href="/css/styles.css">
 
   <style>

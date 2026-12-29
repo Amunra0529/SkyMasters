@@ -5,11 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
-    <%= typeof title !=='undefined' ? title : 'Vuelos Charter Privados | SkyMaster' %>
+    <%= typeof title !=='undefined' ? title : 'Vuelos Chárter Privados y Carga Aérea | SkyMaster Group' %>
   </title>
-  <link rel="icon" type="image/png" href="/img/favicon.png?v=1">
-  <link rel="shortcut icon" href="/favicon.ico?v=1">
-  <link rel="apple-touch-icon" href="/img/favicon.png?v=1">
+  <%- include('partials/seo', {
+    pagePath: '/charters',
+    pageDescription: 'Cotiza vuelos chárter privados, transporte corporativo para grupos y logística de carga aérea crítica 24/7 con cobertura en más de 5,000 aeropuertos.',
+    pageImage: '/img/jet_dusk_backdrop.jpg'
+  }) %>
   <link rel="stylesheet" href="/css/styles.css">
   <style id="skymaster-light-theme">
     /* ========================================================

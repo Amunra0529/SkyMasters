@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : 'Sobre Nosotros | SkyMaster Aviation' %></title>
-  <link rel="icon" type="image/png" href="/img/favicon.png?v=1">
-  <link rel="shortcut icon" href="/favicon.ico?v=1">
-  <link rel="apple-touch-icon" href="/img/favicon.png?v=1">
+  <title><%= typeof title !== 'undefined' ? title : 'Sobre Nosotros | SkyMaster Group' %></title>
+  <%- include('partials/seo', {
+    pagePath: '/about',
+    pageDescription: 'Conoce la trayectoria de SkyMaster Group y su liderazgo en aviación ejecutiva internacional, brokeraje de aeronaves y operaciones globales desde 2003.',
+    pageImage: '/img/ranier_garrido_president.jpg'
+  }) %>
   <link rel="stylesheet" href="/css/styles.css?v=4.0">
   <style>
     /* ============================================================

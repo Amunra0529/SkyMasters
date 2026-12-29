@@ -1,0 +1,72 @@
+<%
+  const siteUrl = 'https://skymastertraders.com';
+  const seoPath = typeof pagePath !== 'undefined' ? pagePath : '/';
+  const canonicalUrl = siteUrl + (seoPath === '/' ? '/' : seoPath);
+  const seoTitle = typeof pageTitle !== 'undefined'
+    ? pageTitle
+    : (typeof title !== 'undefined' ? title : 'SkyMaster Group | Aviación Ejecutiva & Vuelos Chárter');
+  const seoDesc = typeof pageDescription !== 'undefined'
+    ? pageDescription
+    : 'SkyMaster Group: soluciones integrales de aviación ejecutiva a nivel mundial. Compra y venta de aeronaves, repuestos certificados, vuelos chárter privados y de carga, tripulación VIP y consultoría aeronáutica 24/7.';
+  const seoImgPath = typeof pageImage !== 'undefined' ? pageImage : '/img/hero_runway.jpg';
+  const seoImage = seoImgPath.startsWith('http') ? seoImgPath : (siteUrl + seoImgPath);
+%>
+  <meta name="description" content="<%= seoDesc %>">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="SkyMaster Group">
+  <meta name="theme-color" content="#070d1e">
+  <link rel="canonical" href="<%= canonicalUrl %>">
+
+  <!-- Favicons optimizados para Google Search y dispositivos -->
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="128x128" href="/img/favicon.png?v=2">
+  <link rel="shortcut icon" href="/favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="/img/favicon.png?v=2">
+
+  <!-- Open Graph (WhatsApp, LinkedIn, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="SkyMaster Group">
+  <meta property="og:title" content="<%= seoTitle %>">
+  <meta property="og:description" content="<%= seoDesc %>">
+  <meta property="og:url" content="<%= canonicalUrl %>">
+  <meta property="og:image" content="<%= seoImage %>">
+  <meta property="og:image:alt" content="SkyMaster Group — Aviación Ejecutiva Internacional">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= seoTitle %>">
+  <meta name="twitter:description" content="<%= seoDesc %>">
+  <meta name="twitter:image" content="<%= seoImage %>">
+
+  <% if (seoPath === '/') { %>
+  <!-- Datos Estructurados JSON-LD (Nombre del Sitio y Organización en Google) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://skymastertraders.com/#website",
+        "url": "https://skymastertraders.com/",
+        "name": "SkyMaster Group",
+        "alternateName": ["SkyMaster Aviation", "SkyMaster Traders"],
+        "description": "Soluciones integrales de aviación ejecutiva a nivel mundial: compra y venta de aeronaves, vuelos chárter privados y de carga, repuestos y consultoría aeronáutica.",
+        "inLanguage": "es"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://skymastertraders.com/#organization",
+        "name": "SkyMaster Group",
+        "url": "https://skymastertraders.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://skymastertraders.com/img/favicon.png"
+        },
+        "email": "contacto@skymaster.com",
+        "description": "Firma internacional de aviación ejecutiva especializada en compra y venta de aeronaves, vuelos chárter privados, logística de carga aérea y reclutamiento de tripulaciones."
+      }
+    ]
+  }
+  </script>
+  <% } %>
