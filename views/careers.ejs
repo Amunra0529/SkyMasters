@@ -827,6 +827,12 @@
       align-items: start;
     }
 
+    .apply-left,
+    .apply-right {
+      min-width: 0;
+      width: 100%;
+    }
+
     /* Panel izquierdo - proceso */
     .apply-left {
       position: sticky;
@@ -944,13 +950,17 @@
       background: var(--c-bg);
       border: 1px solid var(--c-border);
       border-radius: var(--radius-lg);
-      overflow: hidden;
+      overflow-x: clip;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.06);
+      width: 100%;
+      max-width: 100%;
     }
 
     .apply-form-header {
       background: var(--c-bg-soft);
       border-bottom: 1px solid var(--c-border);
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
       padding: 1.75rem 2rem;
       display: flex;
       align-items: center;
@@ -1015,13 +1025,13 @@
     /* Grid interno del formulario */
     .fgrid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 1rem;
     }
 
     .fgrid-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
     }
 
@@ -1059,6 +1069,7 @@
       flex-direction: column;
       gap: 0.45rem;
       margin-bottom: 1rem;
+      min-width: 0;
     }
 
     .fg label {
@@ -1078,8 +1089,17 @@
     .fg .form-input,
     .fg .form-select,
     .fg .form-textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 0.75rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.4;
       background: var(--c-bg);
       border: 1px solid var(--c-border);
+      border-radius: 0.75rem;
       color: var(--c-text);
       transition: all 0.2s ease;
     }
@@ -2034,7 +2054,7 @@
 
     @media (max-width: 900px) {
       .careers-tabs-bar {
-        top: 72px;
+        top: 66px;
       }
 
       .vacancies-cards-grid {
@@ -2048,7 +2068,7 @@
 
       .careers-apply-inner {
         grid-template-columns: 1fr;
-        gap: 3rem;
+        gap: 2.5rem;
       }
 
       .apply-left {
@@ -2057,6 +2077,7 @@
 
       .section-intro-split {
         grid-template-columns: 1fr;
+        gap: 1rem;
       }
 
       .section-counter {
@@ -2093,48 +2114,255 @@
 
     @media (max-width: 640px) {
       .careers-hero-full {
-        min-height: auto;
+        min-height: 360px;
+      }
+
+      .careers-hero-bg {
+        background-position: center center;
       }
 
       .careers-hero-inner {
-        padding: 5rem 1.25rem 4rem;
+        padding: 4rem 1rem 4.25rem;
+      }
+
+      .hero-eyebrow {
+        max-width: 100%;
+        padding: 0.35rem 0.85rem;
+      }
+
+      .hero-eyebrow-text {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+      }
+
+      .careers-hero-title {
+        font-size: 1.65rem;
+      }
+
+      .careers-hero-desc {
+        font-size: 0.88rem;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      .careers-hero-full .btn-primary,
+      .hero-cta-link {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+
+      .careers-tabs-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        padding: 0.65rem 0.85rem;
+        overflow-x: visible;
+      }
+
+      .ctab-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.62rem 0.75rem;
+        font-size: 0.78rem;
+      }
+
+      .careers-vacancies {
+        padding: 2.25rem 0.9rem;
+      }
+
+      .section-intro-split {
+        margin-bottom: 1.75rem;
+      }
+
+      .section-h2 {
+        font-size: 1.5rem;
+      }
+
+      .vac-card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
       }
 
       .vac-card-media {
-        height: 190px;
+        height: 195px;
+      }
+
+      .vac-media-category {
+        max-width: calc(100% - 2rem);
+        font-size: 0.66rem;
       }
 
       .vac-card-body {
-        padding: 1.25rem;
+        padding: 1.15rem 1rem 1.25rem;
+        min-width: 0;
       }
 
       .vac-card-title {
         min-height: auto;
+        font-size: 1.15rem;
       }
 
       .vac-card-desc {
         min-height: auto;
+        font-size: 0.84rem;
+      }
+
+      .vac-card-meta {
+        padding: 0.75rem 0.85rem;
+      }
+
+      .vac-meta-text {
+        min-width: 0;
+      }
+
+      .vac-meta-val {
+        font-size: 0.8rem;
+        word-break: break-word;
+      }
+
+      .btn-vac-apply {
+        padding: 0.8rem 1rem;
+        font-size: 0.82rem;
+      }
+
+      .careers-apply-section {
+        padding: 2.25rem 0.85rem;
+      }
+
+      .careers-apply-inner {
+        gap: 2rem;
+      }
+
+      .apply-left-title {
+        font-size: 1.5rem;
+      }
+
+      .apply-left-desc {
+        margin-bottom: 1.75rem;
+      }
+
+      .pt-right-col {
+        padding-bottom: 1.25rem;
+      }
+
+      .apply-form-header {
+        padding: 1.25rem 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+
+      .apply-form-body {
+        padding: 1.15rem 0.95rem 1.4rem;
       }
 
       .fgrid-2,
       .fgrid-3 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
       }
 
-      .apply-form-body {
-        padding: 1.25rem;
+      .fg label {
+        font-size: 0.72rem;
       }
 
-      .careers-apply-section {
-        padding: 3rem 1.25rem;
+      .fg .form-input,
+      .fg .form-select,
+      .fg .form-textarea {
+        padding: 0.72rem 0.85rem;
+        font-size: 0.88rem;
       }
 
-      .careers-vacancies {
-        padding: 3rem 1.25rem;
+      .phone-row {
+        width: 100%;
+        min-width: 0;
+        gap: 0.45rem;
+      }
+
+      .country-picker {
+        width: 112px;
+      }
+
+      .country-picker-btn {
+        padding: 0 0.55rem;
+        gap: 0.35rem;
+        min-height: 44px;
+      }
+
+      .country-picker-code {
+        font-size: 0.78rem;
+      }
+
+      .country-picker-dropdown {
+        width: min(260px, calc(100vw - 2.5rem));
+      }
+
+      .phone-number-input {
+        padding: 0.72rem 0.8rem;
+        font-size: 0.88rem;
+      }
+
+      .cv-requirements-alert {
+        padding: 0.8rem 0.85rem;
+        gap: 0.6rem;
+      }
+
+      .cv-alert-text {
+        font-size: 0.78rem;
+      }
+
+      .cv-upload-zone {
+        padding: 1.35rem 1rem;
+      }
+
+      .apply-submit-btn {
+        padding: 0.92rem 1rem;
+        font-size: 0.82rem;
+      }
+
+      .careers-final-cta-inner {
+        padding: 3.25rem 1rem;
+        gap: 1.75rem;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cta-final-title {
+        font-size: 1.6rem;
+      }
+
+      .cta-final-right {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .cta-final-right .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .cta-email-link {
+        justify-content: center;
+        word-break: break-all;
+      }
+
+      .toast-notification {
+        left: 0.85rem;
+        right: 0.85rem;
+        bottom: 1rem;
+        padding: 0.95rem 1rem;
+        max-width: none !important;
       }
 
       .careers-benefits {
-        padding: 3rem 1.25rem;
+        padding: 2.25rem 0.9rem;
       }
     }
   </style>
