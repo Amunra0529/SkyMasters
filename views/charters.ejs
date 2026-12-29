@@ -1089,37 +1089,7 @@
       border-bottom: none;
     }
 
-    body.charters-page .skymaster-footer {
-      background: var(--bg-alt);
-      border-top: 1px solid var(--border-color);
-      color: var(--text-secondary);
-    }
-
-    body.charters-page .footer-logo-img {
-      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
-    }
-
-    body.charters-page .footer-col h4 {
-      color: var(--text-primary);
-    }
-
-    body.charters-page .footer-col p,
-    body.charters-page .footer-col ul li a {
-      color: var(--text-secondary);
-    }
-
-    body.charters-page .footer-col ul li a:hover {
-      color: var(--brand-hover);
-    }
-
-    body.charters-page .footer-col a[href^="tel:"] {
-      color: var(--text-warning-aa) !important;
-    }
-
-    body.charters-page .footer-bottom {
-      border-top-color: var(--border-color);
-      color: var(--text-secondary);
-    }
+    /* Footer hereda el tema oscuro oficial (#070d1e) de public/css/styles.css */
 
     /* ========================================================
        HERO FULL-WIDTH CON IMAGEN DE CHARTERS (ESTILO UNIFICADO SALES)
@@ -3684,11 +3654,6 @@
       });
 
       document.addEventListener('DOMContentLoaded', () => {
-        // Mantener el logo original en el navbar oscuro y usar la versión oscura en el footer claro
-        document.querySelectorAll('.footer-logo-img').forEach(img => {
-          img.src = '/img/LogoSky%201.png';
-        });
-
         initForm('pasajero');
         syncPhone();
 

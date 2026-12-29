@@ -160,37 +160,7 @@
       }
     }
 
-    body.operaciones-page .skymaster-footer {
-      background: var(--bg-main);
-      border-top: 1px solid var(--border-color);
-      color: var(--text-secondary);
-    }
-
-    body.operaciones-page .footer-logo-img {
-      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
-    }
-
-    body.operaciones-page .footer-col h4 {
-      color: var(--text-primary);
-    }
-
-    body.operaciones-page .footer-col p,
-    body.operaciones-page .footer-col ul li a {
-      color: var(--text-secondary);
-    }
-
-    body.operaciones-page .footer-col ul li a:hover {
-      color: var(--brand-hover);
-    }
-
-    body.operaciones-page .footer-col a[href^="tel:"] {
-      color: var(--text-warning-aa) !important;
-    }
-
-    body.operaciones-page .footer-bottom {
-      border-top-color: var(--border-color);
-      color: var(--text-secondary);
-    }
+    /* Footer hereda el tema oscuro oficial (#070d1e) de public/css/styles.css */
 
     /* Encabezado de página */
     body.operaciones-page .hero-title {
@@ -1194,11 +1164,7 @@
     });
 
     // Mantener el logo original en el navbar oscuro y usar la versión oscura en el footer claro
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.footer-logo-img').forEach(img => {
-        img.src = '/img/LogoSky%201.png';
-      });
-    });
+    // Footer usa LogoSky.png oficial sobre fondo oscuro (#070d1e)
   </script>
 
   <!-- Inclusión de Footer -->

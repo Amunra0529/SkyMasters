@@ -1190,8 +1190,9 @@ body.about-page-body .main-content {
 }
 
 .skymaster-footer {
-  background: var(--bg-alt);
-  border-top: 1px solid var(--border-color);
+  background: #070d1e;
+  border-top: 1px solid rgba(197, 160, 89, 0.25);
+  color: #94a3b8;
   padding: 4rem 2rem 2rem;
   margin-top: auto;
 }
@@ -1218,7 +1219,7 @@ body.about-page-body .main-content {
 }
 
 .footer-col h4 {
-  color: var(--text-main);
+  color: #f8fafc;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1229,7 +1230,7 @@ body.about-page-body .main-content {
 .footer-col p {
   font-size: 0.82rem;
   line-height: 1.6;
-  color: var(--text-muted);
+  color: #94a3b8;
 }
 
 .footer-col ul {
@@ -1241,21 +1242,22 @@ body.about-page-body .main-content {
 }
 
 .footer-col ul li a {
-  color: var(--text-muted);
+  color: #94a3b8;
   font-size: 0.82rem;
+  transition: color 0.2s ease;
 }
 
 .footer-col ul li a:hover {
-  color: var(--primary-color);
+  color: #c5a059;
 }
 
 .footer-bottom {
   padding-top: 1.75rem;
-  border-top: 1px solid var(--card-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--text-dim);
+  color: #64748b;
   font-size: 0.78rem;
   flex-wrap: wrap;
   gap: 1rem;
