@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>
     <%= typeof title !=='undefined' ? title : 'Login Administración | SkyMaster' %>
   </title>
@@ -331,6 +332,11 @@
     }
 
     /* Adaptabilidad responsiva */
+    main.main-content {
+      padding: 0 !important;
+      max-width: 100%;
+    }
+
     @media (max-width: 960px) {
       .auth-container {
         flex-direction: column;
@@ -342,12 +348,59 @@
       }
 
       .auth-brand-logo {
-        max-width: 320px;
+        max-width: 300px;
       }
 
       .auth-card {
         max-width: 440px;
         padding: 2rem 1.8rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .auth-wrapper {
+        padding: 1.5rem 1rem 2rem;
+        align-items: center;
+      }
+
+      .auth-container {
+        gap: 1.25rem;
+      }
+
+      .auth-brand-logo-container {
+        padding: 0.35rem;
+      }
+
+      .auth-brand-logo {
+        max-width: 225px;
+      }
+
+      .auth-card {
+        padding: 1.55rem 1.2rem;
+        border-radius: 16px;
+      }
+
+      .auth-header {
+        margin-bottom: 1.35rem;
+      }
+
+      .auth-title {
+        font-size: 1.32rem;
+      }
+
+      .auth-subtitle {
+        font-size: 0.72rem;
+      }
+
+      .auth-input-group input {
+        padding: 0.78rem 0.95rem;
+        font-size: 0.92rem;
+      }
+
+      .auth-btn-submit,
+      .auth-btn-back {
+        padding: 0.85rem 1rem;
+        font-size: 0.84rem;
       }
     }
   </style>

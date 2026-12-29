@@ -2644,3 +2644,23 @@ body.index-white-bg {
     line-height: 1.35;
   }
 }
+
+@media (max-width: 480px) {
+  .skymaster-navbar {
+    padding: 0.4rem 0.75rem;
+  }
+
+  .navbar-logo-img {
+    height: 46px;
+    max-height: 48px;
+  }
+
+  .nav-actions {
+    gap: 0.45rem;
+  }
+
+  .nav-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
