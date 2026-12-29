@@ -1495,8 +1495,8 @@ body.about-page-body .main-content {
     border-radius: var(--radius-sm) !important;
   }
 
-  .main-content {
-    padding: 1.5rem 0.85rem !important;
+  .main-content:not(.sales-main) {
+    padding: 1.5rem 0.85rem;
   }
 
   p {

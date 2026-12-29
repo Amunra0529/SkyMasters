@@ -41,8 +41,8 @@
       'Leaders in executive aviation, aircraft brokerage, private charter operations, and elite crew development.',
     'SkyMaster Aviation Corporation. Todos los derechos reservados.':
       'SkyMaster Aviation Corporation. All rights reserved.',
-    'Desarrollado bajo arquitectura MVC por ZamurosRangers.':
-      'Developed under MVC architecture by ZamurosRangers.',
+    'Desarrollado por Amunra Studios y Asociados.':
+      'Developed by Amunra Studios & Associates.',
 
     // =========================================================================
     // INDEX (HOME)

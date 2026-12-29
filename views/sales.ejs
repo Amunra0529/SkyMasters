@@ -83,12 +83,12 @@
   <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>
 
-    <main style="padding: 0; max-width: none;" class="main-content flex-grow font-['Montserrat'] text-[#0F172A] bg-[#FFFFFF] w-full overflow-x-hidden">
+    <main class="sales-main flex-grow font-['Montserrat'] text-[#0F172A] bg-[#FFFFFF] w-full overflow-x-clip">
 
       <!-- Banner Hero Principal -->
       <section
         style="background-image: url('/img/contact_tarmac.jpg'); background-size: cover; background-position: center;"
-        class="relative w-full pt-24 pb-24 md:pt-32 md:pb-32 px-6 text-center overflow-hidden">
+        class="relative w-full pt-20 pb-20 md:pt-32 md:pb-32 px-5 sm:px-6 text-center overflow-hidden">
         <div aria-hidden="true" class="hero-tarmac-overlay absolute inset-0 pointer-events-none"></div>
         <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-20 pointer-events-none z-10"
           style="background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 58%, #FFFFFF 100%);"></div>
@@ -198,18 +198,18 @@
           class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center mb-6 gap-4 border-b border-[#E2E8F0] pb-6">
 
           <!-- Pestañas (Tabs Interactivas) -->
-          <div class="inline-flex rounded-xl bg-[#F8FAFC] p-1.5 border border-[#E2E8F0] shadow-sm overflow-x-auto"
+          <div class="flex flex-wrap sm:inline-flex gap-1 rounded-xl bg-[#F8FAFC] p-1.5 border border-[#E2E8F0] shadow-sm w-full lg:w-auto"
             id="tab-container">
             <button id="tab-all" onclick="setCategory('all')"
-              class="tab-btn active-tab px-4 py-2 rounded-lg text-xs md:text-sm font-bold bg-[#2563EB] text-[#FFFFFF] shadow-sm transition duration-200 whitespace-nowrap">
+              class="tab-btn active-tab flex-1 sm:flex-none text-center px-3 sm:px-4 py-2 rounded-lg text-xs md:text-sm font-bold bg-[#2563EB] text-[#FFFFFF] shadow-sm transition duration-200">
               Catálogo Completo
             </button>
             <button id="tab-aircraft" onclick="setCategory('aircraft')"
-              class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-[#64748B] hover:bg-[#1D4ED8] hover:text-[#FFFFFF] transition duration-200 whitespace-nowrap">
+              class="tab-btn flex-1 sm:flex-none text-center px-3 sm:px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-[#64748B] hover:bg-[#1D4ED8] hover:text-[#FFFFFF] transition duration-200">
               Flota de Aeronaves
             </button>
             <button id="tab-parts" onclick="setCategory('part')"
-              class="tab-btn px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-[#64748B] hover:bg-[#1D4ED8] hover:text-[#FFFFFF] transition duration-200 whitespace-nowrap">
+              class="tab-btn flex-1 sm:flex-none text-center px-3 sm:px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-[#64748B] hover:bg-[#1D4ED8] hover:text-[#FFFFFF] transition duration-200">
               Repuestos & Turbinas
             </button>
           </div>
@@ -245,7 +245,7 @@
             </span>
 
             <!-- Inputs validados de Rango Mínimo / Máximo -->
-            <div class="flex items-center gap-2">
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 w-full sm:w-auto">
               <div class="relative">
                 <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#64748B] text-xs font-bold pointer-events-none">$</span>
                 <input type="text" id="min-price" inputmode="numeric" autocomplete="off" maxlength="15"
@@ -254,7 +254,7 @@
                   oninput="handleBudgetInput(this)"
                   onfocus="unformatBudgetOnFocus(this)"
                   onblur="formatBudgetOnBlur(this)"
-                  class="w-32 sm:w-36 bg-[#FFFFFF] border border-[#E2E8F0] text-[#0F172A] placeholder-[#64748B] font-bold text-xs rounded-lg pl-6 pr-2.5 py-1.5 focus:outline-none focus:border-[#2563EB] transition-colors">
+                  class="w-full sm:w-36 bg-[#FFFFFF] border border-[#E2E8F0] text-[#0F172A] placeholder-[#64748B] font-bold text-xs rounded-lg pl-6 pr-2.5 py-1.5 focus:outline-none focus:border-[#2563EB] transition-colors">
               </div>
 
               <span class="text-[#64748B] text-xs font-bold">—</span>
@@ -267,7 +267,7 @@
                   oninput="handleBudgetInput(this)"
                   onfocus="unformatBudgetOnFocus(this)"
                   onblur="formatBudgetOnBlur(this)"
-                  class="w-32 sm:w-36 bg-[#FFFFFF] border border-[#E2E8F0] text-[#0F172A] placeholder-[#64748B] font-bold text-xs rounded-lg pl-6 pr-2.5 py-1.5 focus:outline-none focus:border-[#2563EB] transition-colors">
+                  class="w-full sm:w-36 bg-[#FFFFFF] border border-[#E2E8F0] text-[#0F172A] placeholder-[#64748B] font-bold text-xs rounded-lg pl-6 pr-2.5 py-1.5 focus:outline-none focus:border-[#2563EB] transition-colors">
               </div>
             </div>
           </div>
@@ -507,7 +507,7 @@
 
         <!-- Estado Vacío -->
         <div id="empty-state"
-          class="<%= (typeof aircrafts !== 'undefined' && aircrafts.length > 0) ? 'hidden' : '' %> text-center py-16 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl mt-6">
+          class="<%= (typeof aircrafts !== 'undefined' && aircrafts.length > 0) ? 'hidden' : '' %> text-center py-14 px-5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl mt-6">
           <div class="w-10 h-10 mx-auto text-[#F59E0B] mb-3">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
               stroke="currentColor">
