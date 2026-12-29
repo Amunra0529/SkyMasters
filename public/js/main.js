@@ -22,8 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================
-  // 1. Selector dinámico de idioma (ES/EN) con persistencia
-  //    Compatible con [data-es][data-en] y evento skymaster:langchange
+  // 1. Selector dinámico de idioma: España (ES) <-> Inglaterra (EN)
+  //    Compatible con i18n.js global, [data-es][data-en] y skymaster:langchange
   // ========================================================
   const langButtons = document.querySelectorAll('.lang-toggle');
   let currentLang = localStorage.getItem('skymaster_lang') || 'es';
@@ -34,31 +34,35 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('skymaster_lang', currentLang);
     document.documentElement.lang = currentLang;
 
-    // Actualizar todos los elementos traducibles declarativos ([data-es][data-en])
-    const translatableEls = document.querySelectorAll('[data-es][data-en]');
-    translatableEls.forEach(el => {
-      const targetText = el.getAttribute(`data-${currentLang}`);
-      if (targetText) {
-        if (targetText.includes('<') && targetText.includes('>')) {
-          el.innerHTML = targetText;
-        } else {
-          el.textContent = targetText;
+    // Traducir toda la página de forma reversible (España -> ES, Inglaterra -> EN)
+    if (window.SkyMasterI18n && typeof window.SkyMasterI18n.apply === 'function') {
+      window.SkyMasterI18n.apply(currentLang);
+    } else {
+      const translatableEls = document.querySelectorAll('[data-es][data-en]');
+      translatableEls.forEach(el => {
+        const targetText = el.getAttribute(`data-${currentLang}`);
+        if (targetText) {
+          if (targetText.includes('<') && targetText.includes('>')) {
+            el.innerHTML = targetText;
+          } else {
+            el.textContent = targetText;
+          }
         }
-      }
-    });
+      });
+    }
 
-    // Sincronizar todos los botones de idioma (navbar pública y administrativa)
+    // Sincronizar banderas (España = ES, Inglaterra = EN) en todos los navbars
     langButtons.forEach(btn => {
-      const flagUs = btn.querySelector('.flag-us');
-      const flagVe = btn.querySelector('.flag-ve');
-      if (flagUs) flagUs.style.display = isEn ? 'block' : 'none';
-      if (flagVe) flagVe.style.display = isEn ? 'none' : 'block';
+      const flagEn = btn.querySelector('.flag-en, .flag-us');
+      const flagEs = btn.querySelector('.flag-es, .flag-ve');
+      if (flagEn) flagEn.style.display = isEn ? 'block' : 'none';
+      if (flagEs) flagEs.style.display = isEn ? 'none' : 'block';
       btn.setAttribute('data-lang', currentLang);
       btn.setAttribute(
         'title',
         isEn
-          ? 'Current language: English (US) - Click to switch to Español (VE)'
-          : 'Idioma actual: Español (VE) - Clic para cambiar a English (US)'
+          ? 'Current language: English (England) - Click to switch to Español (España)'
+          : 'Idioma actual: Español (España) - Clic para cambiar a English (England)'
       );
     });
 
