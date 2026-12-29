@@ -12,7 +12,7 @@
 
 const User = require('../models/User');
 const AuditLog = require('../models/AuditLog');
-const { pool } = require('../config/db');
+const { pool, getDatabaseName } = require('../config/db');
 
 // Validaciones centralizadas en el servidor (nunca confiar solo en el frontend)
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -318,13 +318,13 @@ const showConfiguration = async (req, res, next) => {
     };
 
     try {
-      const dbName = process.env.DB_NAME || 'skymaster_db';
+      const dbName = getDatabaseName();
       const [sizeRows] = await pool.query(`
         SELECT 
           ROUND(SUM(data_length + index_length) / 1024, 1) AS size_kb,
           COUNT(*) as total_tables
         FROM information_schema.TABLES 
-        WHERE table_schema = ?
+        WHERE table_schema = COALESCE(DATABASE(), ?)
       `, [dbName]);
 
       if (sizeRows && sizeRows[0] && sizeRows[0].size_kb) {
@@ -480,7 +480,7 @@ const backupDatabase = async (req, res, next) => {
       return res.redirect('/auth/login');
     }
     const [tables] = await pool.query('SHOW TABLES');
-    const dbName = process.env.DB_NAME || 'skymaster_db';
+    const dbName = getDatabaseName();
 
     let sqlDump = `-- ===================================================\n`;
     sqlDump += `-- SKYMASTER AVIATION SYSTEM - DATABASE BACKUP\n`;
