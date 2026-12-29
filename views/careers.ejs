@@ -102,8 +102,20 @@
       justify-content: center;
       overflow: hidden;
       background-color: #0F172A;
-      border-bottom: 1px solid #E2E8F0;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      border-bottom: none;
+      box-shadow: none;
+    }
+
+    .careers-hero-full::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 58%, #FFFFFF 100%);
+      pointer-events: none;
+      z-index: 3;
     }
 
     .careers-hero-bg {
@@ -263,9 +275,9 @@
       position: sticky;
       top: 86px;
       z-index: 90;
-      background: #FFFFFF;
-      border-bottom: 1px solid #E2E8F0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      background: linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 82%, rgba(255, 255, 255, 0.92) 100%);
+      border-bottom: none;
+      box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.14);
       padding: 0.85rem 1.5rem;
       display: flex;
       align-items: center;
@@ -1882,8 +1894,32 @@
     .careers-final-cta {
       position: relative;
       overflow: hidden;
-      background-color: #0F172A;
-      border-top: 1px solid var(--c-border);
+      background-color: #070d1e;
+      border-top: none;
+    }
+
+    .careers-final-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: linear-gradient(to bottom, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .careers-final-cta::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: linear-gradient(to bottom, rgba(7, 13, 30, 0) 0%, #070d1e 100%);
+      pointer-events: none;
+      z-index: 3;
     }
 
     .careers-final-cta-bg {
@@ -2112,7 +2148,7 @@
         <div class="hero-left-block">
           <div class="hero-eyebrow">
             <div class="hero-eyebrow-line"></div>
-            <div class="hero-eyebrow-text">Human Talent · Aviation Excellence</div>
+            <div class="hero-eyebrow-text">Talento Humano · Excelencia Aeronáutica</div>
           </div>
 
           <h1 class="careers-hero-title">
@@ -2155,7 +2191,7 @@
     <!-- ============================================================
        BARRA DE TABS
        ============================================================ -->
-    <div class="careers-tabs-bar" role="tablist" aria-label="Secciones de Careers">
+    <div class="careers-tabs-bar" role="tablist" aria-label="Secciones de Bolsa de Trabajo">
       <button class="ctab-btn active" role="tab" aria-selected="true" aria-controls="panel-vacantes" id="tab-vacantes">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
           stroke-linecap="round" stroke-linejoin="round">
@@ -2171,14 +2207,6 @@
           <polyline points="14 2 14 8 20 8" />
         </svg>
         Postularme
-      </button>
-      <button class="ctab-btn" role="tab" aria-selected="false" aria-controls="panel-beneficios" id="tab-beneficios">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polygon
-            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-        Beneficios
       </button>
     </div>
 
@@ -2670,506 +2698,7 @@
                     </div>
                     <% } %>
 
-                      <!-- PANEL 3: BENEFICIOS -->
-                      <div class="ctab-panel" id="panel-beneficios" role="tabpanel" aria-labelledby="tab-beneficios">
-                        <section class="careers-benefits" id="beneficios">
-
-                          <!-- Intro de la sección -->
-                          <div class="section-intro-split">
-                            <div class="section-intro-left">
-                              <div class="section-eyebrow">
-                                <span></span>
-                                <em>Propuesta de Valor & Beneficios</em>
-                              </div>
-                              <h2 class="section-h2">
-                                Un Entorno de Trabajo<br>Sin Precedentes en Aviación
-                              </h2>
-                              <p class="section-intro-sub">
-                                En SkyMaster Aviation brindamos a nuestras tripulaciones y especialistas una carrera de
-                                clase mundial: máxima seguridad operacional, flota de última tecnología, rotaciones
-                                predecibles y un paquete de compensación internacional del más alto nivel.
-                              </p>
-                            </div>
-                          </div>
-
-                          <!-- Franja de Indicadores Clave (KPI Strip) -->
-                          <div class="benefits-kpi-strip">
-                            <div class="bkpi-card">
-                              <div class="bkpi-icon">
-                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                  stroke-width="2">
-                                  <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                                </svg>
-                              </div>
-                              <div class="bkpi-info">
-                                <span class="bkpi-val">100% Cubierto</span>
-                                <span class="bkpi-lbl">Simuladores CAE / FlightSafety</span>
-                              </div>
-                            </div>
-
-                            <div class="bkpi-card">
-                              <div class="bkpi-icon cyan">
-                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                  stroke-width="2">
-                                  <circle cx="12" cy="12" r="10" />
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
-                                </svg>
-                              </div>
-                              <div class="bkpi-info">
-                                <span class="bkpi-val">15 ON / 15 OFF</span>
-                                <span class="bkpi-lbl">Roster fijo con 30 días de antelación</span>
-                              </div>
-                            </div>
-
-                            <div class="bkpi-card">
-                              <div class="bkpi-icon green">
-                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                  stroke-width="2">
-                                  <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                              </div>
-                              <div class="bkpi-info">
-                                <span class="bkpi-val">USD + Viáticos</span>
-                                <span class="bkpi-lbl">Salario global en divisa extranjera</span>
-                              </div>
-                            </div>
-
-                            <div class="bkpi-card">
-                              <div class="bkpi-icon">
-                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                  stroke-width="2">
-                                  <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                                </svg>
-                              </div>
-                              <div class="bkpi-info">
-                                <span class="bkpi-val">ARG/US Platinum</span>
-                                <span class="bkpi-lbl">Auditoría y SMS Nivel 4 activo</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          <!-- Bento Grid de Beneficios -->
-                          <div class="benefits-bento-grid">
-
-                            <!-- Card 1: Featured Flota (Span 2) -->
-                            <div class="ben-bento-card span-2 featured-fleet">
-                              <div class="ben-card-top">
-                                <div class="ben-top-left">
-                                  <span class="ben-index-tag">01</span>
-                                  <div class="ben-icon-badge">
-                                    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                      stroke-width="2">
-                                      <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
-                                    </svg>
-                                  </div>
-                                </div>
-                                <span class="ben-category-pill gold">Gulfstream · Bombardier · Citation</span>
-                              </div>
-                              <h3 class="ben-card-title">Flota Ejecutiva de Última Generación y Aviónica de Punta</h3>
-                              <p class="ben-card-desc">
-                                Opera las aeronaves más respetadas de la aviación privada mundial, equipadas con cabinas
-                                de cristal Garmin G5000 y Collins Pro Line Fusion, conectividad satelital Ka-Band y
-                                sistemas avanzados de navegación HUD/EVS para máxima seguridad operativa en rutas
-                                transcontinentales.
-                              </p>
-                              <ul class="ben-checklist">
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Mantenimiento Preventivo Riguroso:</strong> Protocolos computarizados
-                                    que superan los requerimientos FAR Part 135 y EASA.</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Soporte AOG Prioritario:</strong> Red de hangares propios con stock de
-                                    repuestos y técnicos certificados 24/7.</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Aviónica de Vanguardia:</strong> Radar meteorológico Doppler 3D,
-                                    Synthetic Vision y FMS con doble GPS WAAS/SBAS.</span>
-                                </li>
-                              </ul>
-                              <div class="ben-card-footer">
-                                <span class="ben-guarantee-tag">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  Auditoría Técnica y Certificación Permanente FAA/EASA
-                                </span>
-                              </div>
-                            </div>
-
-                            <!-- Card 2: Compensación Premium -->
-                            <div class="ben-bento-card">
-                              <div class="ben-card-top">
-                                <div class="ben-top-left">
-                                  <span class="ben-index-tag">02</span>
-                                  <div class="ben-icon-badge">
-                                    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                      stroke-width="2">
-                                      <line x1="12" y1="1" x2="12" y2="23" />
-                                      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                                    </svg>
-                                  </div>
-                                </div>
-                                <span class="ben-category-pill green">USD + Beneficios</span>
-                              </div>
-                              <h3 class="ben-card-title">Compensación Premium y Bienestar Integral</h3>
-                              <p class="ben-card-desc">
-                                Estructura salarial en divisa extranjera en el primer cuartil del mercado internacional,
-                                con remuneración puntual, bonificaciones por misión y viáticos ejecutivos completos.
-                              </p>
-                              <ul class="ben-checklist">
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Póliza de Salud Internacional:</strong> Cobertura médica global para el
-                                    titular y su grupo familiar.</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Seguro de Pérdida de Licencia:</strong> Protección financiera completa
-                                    ante eventos médicos sobrevenidos.</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Bonos por Desempeño:</strong> Reconocimiento semestral por puntualidad y
-                                    seguridad.</span>
-                                </li>
-                              </ul>
-                              <div class="ben-card-footer">
-                                <span class="ben-guarantee-tag">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  Pago Puntual en Divisa Fuerte
-                                </span>
-                              </div>
-                            </div>
-
-                            <!-- Card 3: Capacitación Élite -->
-                            <div class="ben-bento-card">
-                              <div class="ben-card-top">
-                                <div class="ben-top-left">
-                                  <span class="ben-index-tag">03</span>
-                                  <div class="ben-icon-badge">
-                                    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                      stroke-width="2">
-                                      <path d="M12 20h9" />
-                                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-                                    </svg>
-                                  </div>
-                                </div>
-                                <span class="ben-category-pill">CAE & FlightSafety</span>
-                              </div>
-                              <h3 class="ben-card-title">Capacitación y Recurrencia Financiada al 100%</h3>
-                              <p class="ben-card-desc">
-                                Entrenamientos semestrales de clase mundial en simuladores Level-D de CAE y FlightSafety
-                                International (Dallas, Savannah y Madrid) totalmente cubiertos por SkyMaster.
-                              </p>
-                              <ul class="ben-checklist">
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Type Ratings Patrocinados:</strong> Habilitaciones de tipo para
-                                    tripulantes seleccionados sin costo personal.</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Certificaciones Especiales:</strong> Entrenamientos en ETOPS, RVSM, UPRT
-                                    (Prevención y Recuperación).</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Ruta de Carrera Clara:</strong> Ascenso formal de Primer Oficial a
-                                    Comandante por mérito y horas certificadas.</span>
-                                </li>
-                              </ul>
-                              <div class="ben-card-footer">
-                                <span class="ben-guarantee-tag">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  Inversión Continua en tu Perfil Profesional
-                                </span>
-                              </div>
-                            </div>
-
-                            <!-- Card 4: Calidad de Vida & Roster -->
-                            <div class="ben-bento-card">
-                              <div class="ben-card-top">
-                                <div class="ben-top-left">
-                                  <span class="ben-index-tag">04</span>
-                                  <div class="ben-icon-badge">
-                                    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                      stroke-width="2">
-                                      <circle cx="12" cy="12" r="10" />
-                                      <polyline points="12 6 12 12 16 14" />
-                                    </svg>
-                                  </div>
-                                </div>
-                                <span class="ben-category-pill cyan">15 ON / 15 OFF</span>
-                              </div>
-                              <h3 class="ben-card-title">Calidad de Vida y Roster Predecible</h3>
-                              <p class="ben-card-desc">
-                                Comprendemos que el rendimiento óptimo exige descanso genuino. Implementamos rotaciones
-                                transparentes programadas con 30 días de anticipación y estricto cumplimiento FTL.
-                              </p>
-                              <ul class="ben-checklist">
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Hoteles 5 Estrellas:</strong> Pernoctas internacionales en cadenas de
-                                    primer nivel con servicios ejecutivos incluidos.</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Posicionamiento Cómodo:</strong> Vuelos de traslado comercial
-                                    garantizados en clase preferente/ejecutiva.</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Gestión de Fatiga:</strong> Software científico de monitoreo del
-                                    descanso y límites operacionales.</span>
-                                </li>
-                              </ul>
-                              <div class="ben-card-footer">
-                                <span class="ben-guarantee-tag">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  Días Libres Respetados sin Interrupciones
-                                </span>
-                              </div>
-                            </div>
-
-                            <!-- Card 5: Bases Estratégicas & FBOs -->
-                            <div class="ben-bento-card">
-                              <div class="ben-card-top">
-                                <div class="ben-top-left">
-                                  <span class="ben-index-tag">05</span>
-                                  <div class="ben-icon-badge">
-                                    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                      stroke-width="2">
-                                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                                      <polyline points="9 22 9 12 15 12 15 22" />
-                                    </svg>
-                                  </div>
-                                </div>
-                                <span class="ben-category-pill gold">Miami · Caracas · Madrid</span>
-                              </div>
-                              <h3 class="ben-card-title">Infraestructura FBO VIP en 3 Bases Globales</h3>
-                              <p class="ben-card-desc">
-                                Operamos exclusivamente desde terminales ejecutivas privadas de alto nivel en Opa-locka
-                                (KOPF), Maiquetía (SVMI) y Barajas (LEMD), brindando un entorno libre de congestión
-                                comercial.
-                              </p>
-                              <ul class="ben-checklist">
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Crew Lounges Privados:</strong> Espacios exclusivos con suites de
-                                    descanso, duchas, catering gourmet y wifi satelital.</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Despacho Dedicado:</strong> Conectividad directa con despachadores
-                                    aeronáuticos y meteorología en tiempo real.</span>
-                                </li>
-                                <li class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Transporte VIP en Escala:</strong> Logística terrestre privada puerta a
-                                    puerta para toda la tripulación.</span>
-                                </li>
-                              </ul>
-                              <div class="ben-card-footer">
-                                <span class="ben-guarantee-tag">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  Facilidades de Primer Nivel en Cada Vuelo
-                                </span>
-                              </div>
-                            </div>
-
-                            <!-- Card 6: Seguridad & SMS Nivel 4 (Span 3) -->
-                            <div class="ben-bento-card span-2" style="grid-column: 1 / -1;">
-                              <div class="ben-card-top">
-                                <div class="ben-top-left">
-                                  <span class="ben-index-tag">06</span>
-                                  <div class="ben-icon-badge">
-                                    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                      stroke-width="2">
-                                      <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                                    </svg>
-                                  </div>
-                                </div>
-                                <span class="ben-category-pill green">Seguridad Operacional SMS Nivel 4</span>
-                              </div>
-                              <h3 class="ben-card-title">Cultura de Seguridad Proactiva y Respaldo Total al Mando</h3>
-                              <p class="ben-card-desc">
-                                En SkyMaster la seguridad operacional es un principio rector incondicional. Respaldamos
-                                de forma absoluta la autoridad y juicio de nuestros Comandantes para demorar, cancelar o
-                                desviar cualquier vuelo por criterios de meteorología o estado técnico sin presión
-                                comercial.
-                              </p>
-                              <div
-                                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
-                                <div class="ben-check-item">
-                                  <svg viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                      clip-rule="evenodd" />
-                                  </svg>
-                                  <span><strong>Política de Reporte Just Culture:</strong> Sistema voluntario
-                                    confidencial no punitivo que fomenta la mejora continua sin temor a
-                                    represalias.</span>
-                                  </li>
-                                  <div class="ben-check-item">
-                                    <svg viewBox="0 0 20 20" fill="currentColor">
-                                      <path fill-rule="evenodd"
-                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                        clip-rule="evenodd" />
-                                    </svg>
-                                    <span><strong>Auditorías Externas de Élite:</strong> Procesos certificados por
-                                      ARG/US Platinum, Wyvern Wingman y estándares IS-BAO Etapa 2.</span>
-                                    </li>
-                                    <div class="ben-check-item">
-                                      <svg viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                          clip-rule="evenodd" />
-                                      </svg>
-                                      <span><strong>Monitoreo FOQA Activo:</strong> Análisis proactivo de parámetros de
-                                        vuelo para entrenamiento focalizado y prevención de amenazas.</span>
-                                      </li>
-                                    </div>
-                                    <div class="ben-card-footer">
-                                      <span class="ben-guarantee-tag">
-                                        <svg viewBox="0 0 20 20" fill="currentColor">
-                                          <path fill-rule="evenodd"
-                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                            clip-rule="evenodd" />
-                                        </svg>
-                                        Compromiso Incondicional con la Vida y la Excelencia Técnica
-                                      </span>
-                                    </div>
-                                  </div>
-
-                                </div>
-
-                                <!-- Banner de Acción al pie de beneficios -->
-                                <div class="benefits-cta-banner">
-                                  <div class="bcta-content">
-                                    <div class="bcta-tag">
-                                      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                        stroke-width="2.5">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                          d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                      </svg>
-                                      Tu Próximo Nivel Profesional
-                                    </div>
-                                    <h3 class="bcta-title">¿Listo para elevar tus estándares con SkyMaster?</h3>
-                                    <p class="bcta-sub">
-                                      Explora nuestras vacantes operativas abiertas o postula directamente para que
-                                      nuestro equipo de selección revise tu expediente.
-                                    </p>
-                                  </div>
-                                  <div class="bcta-actions">
-                                    <button type="button" class="btn btn-secondary"
-                                      onclick="document.getElementById('tab-vacantes').click(); window.scrollTo({top: 400, behavior: 'smooth'});">
-                                      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                          d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                                      </svg>
-                                      Ver Vacantes Activas
-                                    </button>
-                                    <button type="button" class="btn btn-primary"
-                                      onclick="document.getElementById('tab-postular').click(); setTimeout(() => document.getElementById('panel-postular').scrollIntoView({behavior:'smooth'}), 80);">
-                                      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                      </svg>
-                                      Postularme Ahora
-                                    </button>
-                                  </div>
-                                </div>
-
-                        </section>
-                      </div><!-- /panel-beneficios -->
+                      
 
 
                       <!-- ============================================================

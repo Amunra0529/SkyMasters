@@ -1101,10 +1101,22 @@
       align-items: center;
       justify-content: center;
       background: #0F172A url('/img/jet_dusk_backdrop.jpg') center 40% / cover no-repeat;
-      border-bottom: 1px solid #E2E8F0;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      border-bottom: none;
+      box-shadow: none;
       overflow: hidden;
-      margin: 0 0 2rem 0;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .charters-hero-full::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 58%, #FFFFFF 100%);
+      pointer-events: none;
+      z-index: 3;
     }
 
     .charters-hero-overlay {

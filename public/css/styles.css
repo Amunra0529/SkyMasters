@@ -1190,11 +1190,23 @@ body.about-page-body .main-content {
 }
 
 .skymaster-footer {
+  position: relative;
   background: #070d1e;
-  border-top: 1px solid rgba(197, 160, 89, 0.25);
+  border-top: none;
   color: #94a3b8;
-  padding: 4rem 2rem 2rem;
+  padding: 5.25rem 2rem 2rem;
   margin-top: auto;
+}
+
+.skymaster-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 0%, rgba(7, 13, 30, 0) 100%);
+  pointer-events: none;
 }
 
 .footer-logo-img {
@@ -1852,9 +1864,10 @@ body.index-white-bg {
 }
 
 .services-detail-section {
-  padding: 5.5rem 2rem;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  position: relative;
+  padding: 6rem 2rem;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 70px, #f8fafc calc(100% - 70px), #eef2f7 100%);
+  border-top: none;
 }
 
 .services-detail-container {
@@ -1999,11 +2012,23 @@ body.index-white-bg {
 }
 
 .why-skymaster-section {
-  padding: 5.5rem 2rem;
+  padding: 6.5rem 2rem;
   background: #070d1e;
   color: #ffffff;
   position: relative;
   overflow: hidden;
+}
+
+.why-skymaster-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: linear-gradient(to bottom, rgba(7, 13, 30, 0) 0%, rgba(255, 255, 255, 0.16) 65%, #ffffff 100%);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .why-skymaster-section::before {
@@ -2076,7 +2101,19 @@ body.index-white-bg {
   overflow: hidden;
   display: flex;
   align-items: center;
-  border-top: 1px solid #e2e8f0;
+  border-top: none;
+}
+
+.banner-contact-ref::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 68px;
+  background: linear-gradient(to bottom, rgba(7, 13, 30, 0) 0%, rgba(7, 13, 30, 0.45) 65%, #070d1e 100%);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .banner-contact-bg {
@@ -2266,24 +2303,36 @@ body.index-white-bg {
   padding: 2.5rem 1.5rem 3.5rem;
 }
 
-/* Hero unificado exacto al estilo Sales (flush con el navbar, sin línea blanca) */
+/* Hero unificado exacto al estilo Sales (flush con navbar + desvanecido suave inferior) */
 .sm-hero {
   position: relative;
   width: 100%;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  padding: 6rem 1.5rem 5rem;
+  padding: 6rem 1.5rem 6rem;
   text-align: center;
-  border-bottom: 1px solid #E2E8F0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  border-bottom: none;
+  box-shadow: none;
   overflow: hidden;
   margin: 0;
 }
 
+.sm-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 58%, #FFFFFF 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
 @media (min-width: 768px) {
   .sm-hero {
-    padding: 8rem 1.5rem 7rem;
+    padding: 8rem 1.5rem 8rem;
   }
 }
 
@@ -2489,8 +2538,8 @@ body.index-white-bg {
 }
 
 .sm-sales-page .about-metrics-strip {
-  background: #F8FAFC;
-  border-bottom: 1px solid #E2E8F0;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #F8FAFC 28%, #F8FAFC 72%, #FFFFFF 100%);
+  border-bottom: none;
 }
 
 .sm-sales-page .about-metrics-strip .metrics-official-grid {
