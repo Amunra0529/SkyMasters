@@ -2628,3 +2628,19 @@ body.index-white-bg {
   font-weight: 700 !important;
   letter-spacing: 0.04em !important;
 }
+
+@media (max-width: 640px) {
+  .sm-sales-page .main-content:not(.sales-main) {
+    padding: 1.25rem 0.85rem 2.5rem;
+  }
+
+  .sm-hero {
+    padding: 4.5rem 1rem 4.75rem;
+  }
+
+  .sm-sales-page .btn,
+  .sm-sales-page .btn-publish-submit {
+    white-space: normal;
+    line-height: 1.35;
+  }
+}
