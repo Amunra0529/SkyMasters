@@ -61,8 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute(
         'title',
         isEn
-          ? 'Current language: English (England) - Click to switch to Español (España)'
-          : 'Idioma actual: Español (España) - Clic para cambiar a English (England)'
+          ? 'Current language: English (UK) - Click to switch to Español (España)'
+          : 'Idioma actual: Español (España) - Clic para cambiar a English (UK)'
       );
     });
 
