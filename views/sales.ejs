@@ -70,9 +70,7 @@
 
     #form-vender-aeronave,
     #form-vender-pieza {
-      background-color: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background-color: #FFFFFF;
     }
   </style>
 </head>
@@ -526,14 +524,14 @@
 
       </section>
 
-      <!-- SECCIÓN FORMULARIO 1: Vender Aeronave -->
-      <section id="form-section"
-        style="background-image: url('/img/card_sales.jpg'); background-size: cover; background-position: center;"
-        class="hidden w-full my-12 py-16 px-4 sm:px-6 border-y border-[#E2E8F0] relative overflow-hidden transition-all duration-500">
+      <!-- MODAL FORMULARIO 1: Vender Aeronave -->
+      <section id="form-section" role="dialog" aria-modal="true" aria-label="Publicar Aeronave para la Venta"
+        onclick="if (event.target === this) toggleForm('form-section')"
+        class="hidden fixed inset-0 z-[1100] bg-slate-900/60 backdrop-blur-sm overflow-y-auto px-4 py-6 sm:py-10 items-start justify-center">
 
-        <!-- Tarjeta Interna -->
+        <!-- Tarjeta Modal -->
         <form id="form-vender-aeronave" action="/sales/vender-aeronave" method="POST" enctype="multipart/form-data"
-          class="relative max-w-5xl mx-auto border border-[#E2E8F0] rounded-2xl p-6 md:p-10 shadow-lg space-y-8">
+          class="relative w-full max-w-5xl my-auto bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-6 md:p-10 shadow-2xl space-y-8">
 
           <!-- Botón de Cerrar Formulario (X) -->
           <button type="button" onclick="toggleForm('form-section')"
@@ -935,14 +933,14 @@
         </form>
       </section>
 
-      <!-- SECCIÓN FORMULARIO 2: Vender Pieza / Repuesto -->
-      <section id="form-section-pieza"
-        style="background-image: url('/img/card_sales.jpg'); background-size: cover; background-position: center;"
-        class="hidden w-full my-12 py-16 px-4 sm:px-6 border-y border-[#E2E8F0] relative overflow-hidden transition-all duration-500">
+      <!-- MODAL FORMULARIO 2: Vender Pieza / Repuesto -->
+      <section id="form-section-pieza" role="dialog" aria-modal="true" aria-label="Publicar Pieza o Repuesto"
+        onclick="if (event.target === this) toggleForm('form-section-pieza')"
+        class="hidden fixed inset-0 z-[1100] bg-slate-900/60 backdrop-blur-sm overflow-y-auto px-4 py-6 sm:py-10 items-start justify-center">
 
-        <!-- Tarjeta Interna -->
+        <!-- Tarjeta Modal -->
         <form id="form-vender-pieza" action="/sales/vender-pieza" method="POST" enctype="multipart/form-data"
-          class="relative max-w-5xl mx-auto border border-[#E2E8F0] rounded-2xl p-6 md:p-10 shadow-lg space-y-8">
+          class="relative w-full max-w-5xl my-auto bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-6 md:p-10 shadow-2xl space-y-8">
 
           <!-- Botón de Cerrar Formulario (X) -->
           <button type="button" onclick="toggleForm('form-section-pieza')"
@@ -1365,7 +1363,7 @@
 
       <!-- Toast ligero de validación de formulario (SkyMaster) -->
       <div id="form-validation-toast" role="alert" aria-live="assertive"
-        class="hidden fixed top-5 right-5 z-[1100] max-w-md w-[calc(100%-2.5rem)] bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl shadow-2xl overflow-hidden transition-all duration-300">
+        class="hidden fixed top-5 right-5 z-[1200] max-w-md w-[calc(100%-2.5rem)] bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl shadow-2xl overflow-hidden transition-all duration-300">
         <div class="h-1 bg-[#F59E0B]"></div>
         <div class="p-4 flex items-start gap-3">
           <div id="form-toast-icon"
@@ -1417,34 +1415,39 @@
 
     <!-- Scripts de Funcionalidad General -->
     <script>
-      // 1. Alternar formularios con visibilidad exclusiva y scroll con compensación
+      // 1. Abrir / cerrar formularios de venta en modalidad Modal centrado
+      function closeAllSellModals() {
+        ['form-section', 'form-section-pieza'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+        document.body.style.overflow = '';
+      }
+
       function toggleForm(sectionId) {
         const formSection = document.getElementById(sectionId);
-        const otherId = sectionId === 'form-section' ? 'form-section-pieza' : 'form-section';
-        const otherSection = document.getElementById(otherId);
+        if (!formSection) return;
 
-        if (otherSection) {
-          otherSection.classList.add('hidden');
-        }
+        const isHidden = formSection.classList.contains('hidden');
+        closeAllSellModals();
 
-        if (formSection) {
-          if (formSection.classList.contains('hidden')) {
-            formSection.classList.remove('hidden');
-
-            setTimeout(() => {
-              const headerOffset = 95;
-              const elementPosition = formSection.getBoundingClientRect().top;
-              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-              window.scrollTo({
-                top: Math.max(0, offsetPosition),
-                behavior: 'smooth'
-              });
-            }, 60);
-          } else {
-            formSection.classList.add('hidden');
-          }
+        if (isHidden) {
+          formSection.classList.remove('hidden');
+          formSection.classList.add('flex');
+          formSection.scrollTop = 0;
+          document.body.style.overflow = 'hidden';
         }
       }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const openModal = document.querySelector('#form-section.flex, #form-section-pieza.flex');
+          if (openModal) closeAllSellModals();
+        }
+      });
 
       // 2. Funciones para control del desplegable de países y prefijo telefónico
       function toggleMenuPais(tipo) {
