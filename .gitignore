@@ -20,6 +20,7 @@ Thumbs.db
 .idea/
 *.swp
 
-# Ignorar imágenes subidas localmente de prueba
+# Ignorar imágenes subidas localmente de prueba y archivos comprimidos
 public/img/ITEM-*
 public/img/*-pieza-*
+*.zip
