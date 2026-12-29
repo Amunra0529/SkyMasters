@@ -86,14 +86,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const hamburgerButtons = document.querySelectorAll('.nav-hamburger');
   hamburgerButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
+      e.preventDefault();
       e.stopPropagation();
       const header = btn.closest('.skymaster-navbar');
       const navEl = header ? header.querySelector('nav') : null;
+      const navLinks = header ? header.querySelector('.nav-links') : null;
       const iconMenu = btn.querySelector('.icon-menu');
       const iconClose = btn.querySelector('.icon-close');
 
-      if (navEl) {
-        const isOpen = navEl.classList.toggle('nav-open');
+      if (navEl || navLinks) {
+        const isOpen = navEl ? navEl.classList.toggle('nav-open') : false;
+        if (navLinks) navLinks.classList.toggle('nav-open', isOpen);
         if (iconMenu && iconClose) {
           iconMenu.style.display = isOpen ? 'none' : 'block';
           iconClose.style.display = isOpen ? 'block' : 'none';
@@ -113,11 +116,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllMobileMenus();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 990) closeAllMobileMenus();
+  });
+
   function closeAllMobileMenus() {
-    document.querySelectorAll('.skymaster-navbar nav.nav-open').forEach(nav => {
-      nav.classList.remove('nav-open');
-      const header = nav.closest('.skymaster-navbar');
-      const btn = header ? header.querySelector('.nav-hamburger') : null;
+    document.querySelectorAll('.skymaster-navbar').forEach(header => {
+      const nav = header.querySelector('nav');
+      const links = header.querySelector('.nav-links');
+      if (nav) nav.classList.remove('nav-open');
+      if (links) links.classList.remove('nav-open');
+      const btn = header.querySelector('.nav-hamburger');
       if (btn) {
         const iconMenu = btn.querySelector('.icon-menu');
         const iconClose = btn.querySelector('.icon-close');
