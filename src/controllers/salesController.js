@@ -97,7 +97,7 @@ const getAircraftDetail = async (req, res, next) => {
     const { id } = req.params;
     const aircraft = await Aircraft.getById(id);
     if (!aircraft) {
-      return res.status(404).render('404', { title: 'Aeronave No Encontrada | SkyMaster' });
+      return res.status(404).json({ success: false, message: 'Aeronave no encontrada.' });
     }
     res.json({ success: true, data: aircraft });
   } catch (error) {

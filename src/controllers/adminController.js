@@ -70,23 +70,58 @@ function normalizeAircraftRow(row) {
   };
 }
 
+function normalizeCharterStatus(raw) {
+  const s = String(raw || '').toLowerCase().trim();
+  if (s === 'pendiente' || s === 'pending') return 'pending';
+  if (s === 'confirmado' || s === 'confirmed') return 'confirmed';
+  if (s === 'en_vuelo' || s === 'in_flight') return 'in_flight';
+  if (s === 'completado' || s === 'completed') return 'completed';
+  if (s === 'cancelado' || s === 'cancelled') return 'cancelled';
+  return 'pending';
+}
+
+function normalizeCharterRow(row) {
+  const isCargo = String(row.tipo_solicitud || '').toLowerCase() === 'carga';
+  return {
+    id: row.id,
+    flight_code: row.flight_code || `SKM-${String(row.id).padStart(3, '0')}`,
+    client_name: row.client_name || row.compañia || row.nombre || 'Cliente Charter',
+    client_email: row.client_email || row.email || '',
+    origin: row.origin || row.origen || 'N/A',
+    destination: row.destination || row.destino || 'N/A',
+    flight_date: row.flight_date || row.fecha_salida || '',
+    passengers: Number(row.passengers ?? row.num_pasajeros ?? 0),
+    aircraft_type: row.aircraft_type || (isCargo ? `Carga (${row.peso_lbs || 0} lbs)` : 'Vuelo Privado'),
+    status: normalizeCharterStatus(row.status || row.estado)
+  };
+}
+
 /**
- * Obtiene datasets desde las tablas de los demás módulos (Morao: aeronaves/aircrafts,
+ * Obtiene datasets desde las tablas de los demás módulos (Morao: aeronaves,
  * Jesus: charters, Osuna: candidates); si no existen o están vacías, usa respaldo ficticio.
  */
 async function loadDashboardDatasets() {
   const loadAircrafts = async () => {
+    try {
+      const [rows] = await pool.query('SELECT * FROM aeronaves ORDER BY creado_el DESC');
+      if (Array.isArray(rows) && rows.length > 0) return rows.map(normalizeAircraftRow);
+    } catch (_) {}
     try {
       if (typeof Aircraft.getAll === 'function') {
         const rows = await Aircraft.getAll();
         if (Array.isArray(rows) && rows.length > 0) return rows.map(normalizeAircraftRow);
       }
     } catch (_) {}
-    try {
-      const [rows] = await pool.query('SELECT * FROM aeronaves ORDER BY creado_el DESC');
-      if (Array.isArray(rows) && rows.length > 0) return rows.map(normalizeAircraftRow);
-    } catch (_) {}
     return MOCK_AIRCRAFTS;
+  };
+
+  const loadCharters = async () => {
+    try {
+      const fn = typeof Charter.getAllCharters === 'function' ? () => Charter.getAllCharters() : () => Charter.getAll();
+      const rows = await fn();
+      if (Array.isArray(rows) && rows.length > 0) return rows.map(normalizeCharterRow);
+    } catch (_) {}
+    return MOCK_CHARTERS;
   };
 
   const safeFetch = async (fn, fallback) => {
@@ -100,7 +135,7 @@ async function loadDashboardDatasets() {
 
   const [aircraftsList, chartersList, candidatesList] = await Promise.all([
     loadAircrafts(),
-    safeFetch(() => Charter.getAll(), MOCK_CHARTERS),
+    loadCharters(),
     safeFetch(() => Candidate.getAll(), MOCK_CANDIDATES)
   ]);
 

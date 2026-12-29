@@ -15,6 +15,9 @@ const careerController = require('../controllers/careerController');
 const authController = require('../controllers/authController');
 const { requireAuth } = require('../middlewares/authMiddleware');
 
+// Proteger todo el panel administrativo con autenticación activa
+router.use(requireAuth);
+
 // Dashboard principal de métricas y analíticas (Dionkel)
 router.get('/', (req, res) => res.redirect('/admin/dashboard'));
 router.get('/dashboard', adminController.showDashboard);

@@ -12,6 +12,7 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 const salesController = require('../controllers/salesController');
+const { requireAuth } = require('../middlewares/authMiddleware');
 
 // Asegurar existencia de directorios de almacenamiento
 const uploadsDir = path.join(__dirname, '../../public/uploads');
@@ -177,17 +178,17 @@ router.get('/detalle/:id', salesController.getAircraftDetail);
 router.post('/vender-aeronave', handleUpload('aircraft', '/sales'), salesController.createAircraft);
 router.post('/vender-pieza', handleUpload('part', '/sales'), salesController.createPart);
 
-// Rutas Administrativas (Gestión de Inventario)
-router.get('/admin/inventario', salesController.showAdminInventory);
-router.get('/admin/inventario/export/pdf', salesController.exportInventoryPDF);
-router.get('/admin/inventario/export/piezas-pdf', salesController.exportPartsCatalogPDF);
-router.get('/admin/inventario/:tipo/:id/ficha-pdf', salesController.exportFichaTecnicaPDF);
-router.post('/admin/inventario', handleUpload('admin', '/admin/inventario'), salesController.createAdminItem);
-router.post('/admin/inventario/guardar', handleUpload('admin', '/admin/inventario'), salesController.createAdminItem);
-router.post('/admin/inventario/:id/edit', handleUpload('admin', '/admin/inventario'), salesController.updateAircraft);
-router.post('/admin/inventario/:id/precio_publico', express.json(), express.urlencoded({ extended: true }), salesController.updatePrecioPublico);
-router.post('/admin/inventario/:id/status', express.json(), express.urlencoded({ extended: true }), salesController.updateStatus);
-router.post('/admin/inventario/:id/delete', express.json(), express.urlencoded({ extended: true }), salesController.deleteAircraft);
+// Rutas Administrativas (Gestión de Inventario — Protegidas con requireAuth)
+router.get('/admin/inventario', requireAuth, salesController.showAdminInventory);
+router.get('/admin/inventario/export/pdf', requireAuth, salesController.exportInventoryPDF);
+router.get('/admin/inventario/export/piezas-pdf', requireAuth, salesController.exportPartsCatalogPDF);
+router.get('/admin/inventario/:tipo/:id/ficha-pdf', requireAuth, salesController.exportFichaTecnicaPDF);
+router.post('/admin/inventario', requireAuth, handleUpload('admin', '/admin/inventario'), salesController.createAdminItem);
+router.post('/admin/inventario/guardar', requireAuth, handleUpload('admin', '/admin/inventario'), salesController.createAdminItem);
+router.post('/admin/inventario/:id/edit', requireAuth, handleUpload('admin', '/admin/inventario'), salesController.updateAircraft);
+router.post('/admin/inventario/:id/precio_publico', requireAuth, express.json(), express.urlencoded({ extended: true }), salesController.updatePrecioPublico);
+router.post('/admin/inventario/:id/status', requireAuth, express.json(), express.urlencoded({ extended: true }), salesController.updateStatus);
+router.post('/admin/inventario/:id/delete', requireAuth, express.json(), express.urlencoded({ extended: true }), salesController.deleteAircraft);
 
 module.exports = router;
 

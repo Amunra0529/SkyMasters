@@ -16,6 +16,9 @@ const path = require('path');
 const fs = require('fs');
 
 const CV_UPLOAD_DIR = path.join(__dirname, '../../public/uploads/cv');
+if (!fs.existsSync(CV_UPLOAD_DIR)) {
+  fs.mkdirSync(CV_UPLOAD_DIR, { recursive: true });
+}
 
 // Configuracion Multer para subida de CVs en PDF (max 5 MB)
 const cvStorage = multer.diskStorage({
@@ -300,6 +303,11 @@ const viewCv = (req, res, next) => {
     const fileName = path.basename(fileParam);
     const filePath = path.join(__dirname, '../../public/uploads/cv', fileName);
 
+    if (!fs.existsSync(filePath)) {
+      return res.status(404).send('Archivo CV no encontrado.');
+    }
+
+    res.set('X-Frame-Options', 'SAMEORIGIN');
     res.sendFile(filePath, {
       headers: {
         'Content-Type': 'application/pdf',
