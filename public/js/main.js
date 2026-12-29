@@ -1,14 +1,17 @@
 /**
  * ===================================================
  * Script Global: SkyMaster Aviation System
- * Manejo de interacciones en el frontend
+ * Selector dinámico de idioma (ES/EN), alertas, menú móvil,
+ * navbar transparente y paralaje corporativo
  * ===================================================
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('✈️ [SkyMaster] Frontend interactivo inicializado.');
 
-  // Auto-cierre de alertas flash o notificaciones
+  // ========================================================
+  // 0. Auto-cierre de alertas flash o notificaciones
+  // ========================================================
   const alertBanners = document.querySelectorAll('.alert-banner');
   alertBanners.forEach(banner => {
     setTimeout(() => {
@@ -18,61 +21,92 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 5000);
   });
 
-  // Selector interactivo de idioma (Alternar Bandera USA <-> Venezuela)
+  // ========================================================
+  // 1. Selector dinámico de idioma: España (ES) <-> Inglaterra (EN)
+  //    Compatible con i18n.js global, [data-es][data-en] y skymaster:langchange
+  // ========================================================
   const langButtons = document.querySelectorAll('.lang-toggle');
+  let currentLang = localStorage.getItem('skymaster_lang') || 'es';
+
+  function applyLanguage(lang) {
+    const isEn = lang === 'en';
+    currentLang = isEn ? 'en' : 'es';
+    localStorage.setItem('skymaster_lang', currentLang);
+    document.documentElement.lang = currentLang;
+
+    // Traducir toda la página de forma reversible (España -> ES, Inglaterra -> EN)
+    if (window.SkyMasterI18n && typeof window.SkyMasterI18n.apply === 'function') {
+      window.SkyMasterI18n.apply(currentLang);
+    } else {
+      const translatableEls = document.querySelectorAll('[data-es][data-en]');
+      translatableEls.forEach(el => {
+        const targetText = el.getAttribute(`data-${currentLang}`);
+        if (targetText) {
+          if (targetText.includes('<') && targetText.includes('>')) {
+            el.innerHTML = targetText;
+          } else {
+            el.textContent = targetText;
+          }
+        }
+      });
+    }
+
+    // Sincronizar banderas (España = ES, Inglaterra = EN) en todos los navbars
+    langButtons.forEach(btn => {
+      const flagEn = btn.querySelector('.flag-en, .flag-us');
+      const flagEs = btn.querySelector('.flag-es, .flag-ve');
+      if (flagEn) flagEn.style.display = isEn ? 'block' : 'none';
+      if (flagEs) flagEs.style.display = isEn ? 'none' : 'block';
+      btn.setAttribute('data-lang', currentLang);
+      btn.setAttribute(
+        'title',
+        isEn
+          ? 'Current language: English (UK) - Click to switch to Español (España)'
+          : 'Idioma actual: Español (España) - Clic para cambiar a English (UK)'
+      );
+    });
+
+    // Notificar a módulos con traducciones dinámicas (ej. Dashboard / Gráficas)
+    window.dispatchEvent(new CustomEvent('skymaster:langchange', { detail: { lang: currentLang } }));
+  }
+
   langButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      const flagUs = btn.querySelector('.flag-us');
-      const flagVe = btn.querySelector('.flag-ve');
-      const currentLang = btn.getAttribute('data-lang') || 'en';
-
-      if (currentLang === 'en') {
-        if (flagUs) flagUs.style.display = 'none';
-        if (flagVe) flagVe.style.display = 'block';
-        btn.setAttribute('data-lang', 'es');
-        btn.setAttribute('title', 'Idioma actual: Español (VE) - Clic para cambiar a English (US)');
-      } else {
-        if (flagUs) flagUs.style.display = 'block';
-        if (flagVe) flagVe.style.display = 'none';
-        btn.setAttribute('data-lang', 'en');
-        btn.setAttribute('title', 'Idioma actual: English (US) - Clic para cambiar a Español (VE)');
-      }
+      const nextLang = currentLang === 'es' ? 'en' : 'es';
+      applyLanguage(nextLang);
     });
   });
 
-  // Control de Menú Hamburguesa Móvil Responsivo
+  // Aplicar idioma guardado al cargar
+  applyLanguage(currentLang);
+
+  // ========================================================
+  // 2. Control del Menú Hamburguesa Móvil Responsivo
+  // ========================================================
   const hamburgerButtons = document.querySelectorAll('.nav-hamburger');
   hamburgerButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const header = btn.closest('.skymaster-navbar');
-      if (!header) return;
-      const navLinks = header.querySelector('.nav-links');
+      const navEl = header ? header.querySelector('nav') : null;
       const iconMenu = btn.querySelector('.icon-menu');
       const iconClose = btn.querySelector('.icon-close');
 
-      if (navLinks) {
-        navLinks.classList.toggle('nav-open');
-        const isOpen = navLinks.classList.contains('nav-open');
-
+      if (navEl) {
+        const isOpen = navEl.classList.toggle('nav-open');
         if (iconMenu && iconClose) {
           iconMenu.style.display = isOpen ? 'none' : 'block';
           iconClose.style.display = isOpen ? 'block' : 'none';
         }
-
         btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       }
     });
   });
 
-  // Cerrar el menú al hacer clic en cualquier enlace
   document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      closeAllMobileMenus();
-    });
+    link.addEventListener('click', () => closeAllMobileMenus());
   });
 
-  // Cerrar el menú al hacer clic fuera de la cabecera
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.skymaster-navbar')) {
       closeAllMobileMenus();
@@ -80,38 +114,45 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function closeAllMobileMenus() {
-    document.querySelectorAll('.nav-links.nav-open').forEach(menu => {
-      menu.classList.remove('nav-open');
-    });
-    document.querySelectorAll('.nav-hamburger').forEach(btn => {
-      const iconMenu = btn.querySelector('.icon-menu');
-      const iconClose = btn.querySelector('.icon-close');
-      if (iconMenu && iconClose) {
-        iconMenu.style.display = 'block';
-        iconClose.style.display = 'none';
+    document.querySelectorAll('.skymaster-navbar nav.nav-open').forEach(nav => {
+      nav.classList.remove('nav-open');
+      const header = nav.closest('.skymaster-navbar');
+      const btn = header ? header.querySelector('.nav-hamburger') : null;
+      if (btn) {
+        const iconMenu = btn.querySelector('.icon-menu');
+        const iconClose = btn.querySelector('.icon-close');
+        if (iconMenu && iconClose) {
+          iconMenu.style.display = 'block';
+          iconClose.style.display = 'none';
+        }
+        btn.setAttribute('aria-expanded', 'false');
       }
-      btn.setAttribute('aria-expanded', 'false');
     });
   }
 
   // ========================================================
-  // Efecto Navbar Transparente exclusivo del Index
-  // Se mantiene transparente arriba y toma color de footer al hacer scroll
+  // 3. Animación suave de paralaje en Hero de Sobre Nosotros
   // ========================================================
-  const isIndex = document.body.classList.contains('index-white-bg') || document.body.classList.contains('is-index-page');
-  const publicNavbar = document.querySelector('.skymaster-navbar');
-
-  if (isIndex && publicNavbar) {
-    const onScrollNavbar = () => {
-      if (window.scrollY > 35) {
-        publicNavbar.classList.add('navbar-scrolled');
-      } else {
-        publicNavbar.classList.remove('navbar-scrolled');
-      }
-    };
-
-    window.addEventListener('scroll', onScrollNavbar, { passive: true });
-    onScrollNavbar(); // Verificación inicial al cargar la página
+  const bossBgLayer =
+    document.getElementById('boss-hero-parallax-layer') ||
+    document.getElementById('president-boss-img');
+  if (bossBgLayer) {
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const scrollY = window.scrollY;
+            if (scrollY < 1400) {
+              bossBgLayer.style.transform = `translate3d(0, ${scrollY * 0.22}px, 0)`;
+            }
+            ticking = false;
+          });
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
   }
 });
-

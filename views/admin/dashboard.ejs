@@ -3,17 +3,864 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : 'Dashboard de Control | SkyMaster Admin' %></title>
-  <link rel="stylesheet" href="/css/styles.css">
-</head>
-<body>
+  <title><%= typeof title !== 'undefined' ? title : 'Panel de Control | SkyMaster Admin' %></title>
+  <link rel="icon" type="image/png" href="/img/favicon.png?v=1">
+  <link rel="shortcut icon" href="/favicon.ico?v=1">
+  <link rel="apple-touch-icon" href="/img/favicon.png?v=1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.0">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <!-- Inclusión de Barra de Navegación Administrativa -->
+  <style>
+    body.admin-modern {
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    }
+
+    .adm-wrap {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      flex: 1;
+    }
+
+    /* Cabecera superior */
+    .adm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .adm-header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    .adm-header h1 span {
+      color: #2563EB;
+    }
+
+    .adm-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+      font-size: 0.85rem;
+      color: #64748B;
+    }
+
+    .adm-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+      border-radius: 9999px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .adm-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+    }
+
+    .adm-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .adm-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      background: #2563EB;
+      color: #FFFFFF;
+      border: 1px solid #2563EB;
+      border-radius: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .adm-btn-primary:hover {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .adm-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.15rem;
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .adm-btn-outline:hover {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      color: #2563EB;
+    }
+
+    /* 4 Tarjetas KPI Reales */
+    .adm-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    .adm-kpi {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .adm-kpi:hover {
+      border-color: #2563EB;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.1);
+    }
+
+    .adm-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .adm-kpi-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #64748B;
+    }
+
+    .adm-kpi-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #EFF6FF;
+      color: #2563EB;
+      flex-shrink: 0;
+    }
+
+    .adm-kpi-val {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .adm-kpi-foot {
+      font-size: 0.78rem;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .adm-chip {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .adm-chip-blue { background: #EFF6FF; color: #2563EB; }
+    .adm-chip-green { background: #F0FDF4; color: #15803D; }
+    .adm-chip-amber { background: #FFFBEB; color: #B45309; }
+
+    /* Grilla principal: Tabla reciente + Resumen visual */
+    .adm-main-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .adm-panel {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .adm-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .adm-panel-head h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0;
+    }
+
+    .adm-panel-head p {
+      font-size: 0.78rem;
+      color: #64748B;
+      margin: 0.2rem 0 0;
+    }
+
+    .adm-table-wrap {
+      overflow-x: auto;
+    }
+
+    .adm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .adm-table th {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      white-space: nowrap;
+    }
+
+    .adm-table td {
+      padding: 0.8rem 0.75rem;
+      border-bottom: 1px solid #F1F5F9;
+      color: #0F172A;
+      vertical-align: middle;
+    }
+
+    .adm-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .adm-code {
+      font-family: monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #2563EB;
+      background: #EFF6FF;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.4rem;
+    }
+
+    .adm-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .pill-pending { background: #FFFBEB; color: #B45309; }
+    .pill-confirmed { background: #EFF6FF; color: #2563EB; }
+    .pill-in_flight { background: #F0FDF4; color: #15803D; }
+    .pill-completed { background: #F1F5F9; color: #475569; }
+    .pill-cancelled { background: #FEF2F2; color: #DC2626; }
+
+    .adm-empty {
+      text-align: center;
+      padding: 2.25rem 1rem;
+      color: #64748B;
+      font-size: 0.86rem;
+    }
+
+    .adm-chart-box {
+      height: 210px;
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .adm-quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .adm-quick-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.9rem;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0F172A;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .adm-quick-link:hover {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      color: #2563EB;
+    }
+
+    /* Sección de Reportes PDF (3 reportes reales) */
+    .adm-reports-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .adm-report-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.9rem;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .adm-report-card:hover {
+      background: #FFFFFF;
+      border-color: #2563EB;
+    }
+
+    .adm-report-card h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0 0 0.3rem;
+    }
+
+    .adm-report-card p {
+      font-size: 0.78rem;
+      color: #64748B;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .adm-report-btns {
+      display: flex;
+      gap: 0.55rem;
+    }
+
+    /* Modal Reporte PDF */
+    .adm-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .adm-modal.open {
+      display: flex;
+    }
+
+    .adm-modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.3);
+    }
+
+    .adm-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 0.65rem;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      color: #64748B;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .adm-modal-close:hover {
+      background: #FEF2F2;
+      color: #DC2626;
+      border-color: #FECACA;
+    }
+
+    .adm-field {
+      margin-bottom: 0.9rem;
+    }
+
+    .adm-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0F172A;
+      margin-bottom: 0.35rem;
+    }
+
+    .adm-input {
+      width: 100%;
+      background: #F8FAFC;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+    }
+
+    .adm-input:focus {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      outline: none;
+    }
+
+    @media (max-width: 1050px) {
+      .adm-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .adm-main-grid { grid-template-columns: 1fr; }
+      .adm-reports-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .adm-kpi-grid { grid-template-columns: 1fr; }
+      .adm-wrap { padding: 1.25rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body class="admin-modern">
+
   <%- include('../partials/navbar_admin') %>
 
-  <!-- Espacio para diseño: Dionkel - Dashboard de Métricas y PDFs -->
-  <main class="main-content">
+  <main class="adm-wrap">
+
+    <!-- 1. Cabecera -->
+    <header class="adm-header">
+      <div>
+        <h1>Panel de Control <span>SkyMaster</span></h1>
+        <div class="adm-sub">
+          <span>Bienvenido, <strong><%= typeof user !== 'undefined' && user.name ? user.name : 'Administrador' %></strong></span>
+          <span class="adm-live-pill"><span class="adm-live-dot"></span> Datos reales de MySQL</span>
+        </div>
+      </div>
+
+      <div class="adm-actions">
+        <button type="button" class="adm-btn-outline" onclick="window.location.reload()">Actualizar</button>
+        <button type="button" class="adm-btn-primary" onclick="openReportModal()">Exportar Reporte PDF</button>
+      </div>
+    </header>
+
+    <!-- 2. 4 KPIs 100% Reales -->
+    <section class="adm-kpi-grid">
+      <a href="/admin/inventario" class="adm-kpi">
+        <div class="adm-kpi-top">
+          <span class="adm-kpi-label">Aeronaves & Piezas</span>
+          <div class="adm-kpi-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          </div>
+        </div>
+        <div class="adm-kpi-val"><%= metrics.totalAircrafts %></div>
+        <div class="adm-kpi-foot">
+          <span class="adm-chip adm-chip-blue"><%= metrics.aircraftsForSale %> en venta</span>
+          <span>· <%= metrics.totalParts %> piezas</span>
+        </div>
+      </a>
+
+      <a href="/admin/operaciones" class="adm-kpi">
+        <div class="adm-kpi-top">
+          <span class="adm-kpi-label">Vuelos Chárter</span>
+          <div class="adm-kpi-icon" style="background:#F0FDF4; color:#15803D;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+        </div>
+        <div class="adm-kpi-val"><%= metrics.totalCharters %></div>
+        <div class="adm-kpi-foot">
+          <span class="adm-chip adm-chip-amber"><%= metrics.pendingQuotes %> pendientes</span>
+          <span>· <%= metrics.activeCharters %> activos</span>
+        </div>
+      </a>
+
+      <a href="/admin/candidatos" class="adm-kpi">
+        <div class="adm-kpi-top">
+          <span class="adm-kpi-label">Postulantes</span>
+          <div class="adm-kpi-icon" style="background:#FFFBEB; color:#B45309;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+        </div>
+        <div class="adm-kpi-val"><%= metrics.totalCandidates %></div>
+        <div class="adm-kpi-foot">
+          <span class="adm-chip adm-chip-blue"><%= metrics.pendingCandidates %> en revisión</span>
+          <span>· <%= metrics.acceptedCandidates %> aceptados</span>
+        </div>
+      </a>
+
+      <a href="/admin/configuracion" class="adm-kpi">
+        <div class="adm-kpi-top">
+          <span class="adm-kpi-label">Administradores</span>
+          <div class="adm-kpi-icon" style="background:#F1F5F9; color:#0F172A;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+        </div>
+        <div class="adm-kpi-val"><%= metrics.totalAdmins %></div>
+        <div class="adm-kpi-foot">
+          <span class="adm-chip adm-chip-green">Cuentas activas</span>
+          <span>· Respaldo SQL</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- 3. Actividad Reciente + Resumen Real por Módulo -->
+    <section class="adm-main-grid">
+      <div class="adm-panel">
+        <div class="adm-panel-head">
+          <div>
+            <h2>Solicitudes Chárter Recientes</h2>
+            <p>Últimos registros guardados en la tabla charters</p>
+          </div>
+          <a href="/admin/operaciones" class="adm-btn-outline" style="padding:0.45rem 0.85rem; font-size:0.74rem;">Ver todas →</a>
+        </div>
+
+        <div class="adm-table-wrap">
+          <% if (recentCharters && recentCharters.length > 0) { %>
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Cliente</th>
+                  <th>Ruta</th>
+                  <th>Fecha</th>
+                  <th>Estatus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentCharters.forEach(flight => { %>
+                  <tr>
+                    <td><span class="adm-code"><%= flight.flight_code %></span></td>
+                    <td>
+                      <strong><%= flight.client_name %></strong>
+                      <div style="font-size:0.72rem; color:#64748B;"><%= flight.client_email %></div>
+                    </td>
+                    <td><%= flight.origin %> → <%= flight.destination %></td>
+                    <td style="white-space:nowrap; color:#64748B;"><%= flight.flight_date ? String(flight.flight_date).slice(0, 10) : '—' %></td>
+                    <td>
+                      <span class="adm-pill pill-<%= flight.status %>">
+                        <%= flight.status === 'in_flight' ? 'En Vuelo' : flight.status === 'confirmed' ? 'Confirmado' : flight.status === 'pending' ? 'Pendiente' : flight.status === 'completed' ? 'Completado' : 'Cancelado' %>
+                      </span>
+                    </td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          <% } else { %>
+            <div class="adm-empty">
+              Aún no hay solicitudes chárter registradas en la base de datos.
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+      <aside class="adm-panel">
+        <div class="adm-panel-head">
+          <div>
+            <h2>Registros por Módulo</h2>
+            <p>Conteo real en base de datos</p>
+          </div>
+        </div>
+
+        <div class="adm-chart-box">
+          <canvas id="modulesSummaryChart"></canvas>
+        </div>
+
+        <div class="adm-quick-grid">
+          <a href="/admin/inventario" class="adm-quick-link"><span>Inventario</span><span>→</span></a>
+          <a href="/admin/operaciones" class="adm-quick-link"><span>Operaciones</span><span>→</span></a>
+          <a href="/admin/candidatos" class="adm-quick-link"><span>Candidatos</span><span>→</span></a>
+          <a href="/admin/configuracion" class="adm-quick-link"><span>Configuración</span><span>→</span></a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 4. Reportes Oficiales PDF (3 módulos reales) -->
+    <section class="adm-panel">
+      <div class="adm-panel-head">
+        <div>
+          <h2>Reportes Oficiales PDF</h2>
+          <p>Generación con cabecera corporativa SkyMaster usando datos reales</p>
+        </div>
+      </div>
+
+      <div class="adm-reports-grid">
+        <article class="adm-report-card">
+          <div>
+            <h3>Operaciones Chárter</h3>
+            <p>Listado real de vuelos privados, rutas, pasajeros y estatus operacional.</p>
+          </div>
+          <div class="adm-report-btns">
+            <a href="/admin/reportes/pdf/operaciones?format=download" class="adm-btn-primary" style="flex:1;">Descargar PDF</a>
+            <button type="button" class="adm-btn-outline" onclick="openReportModalWith('operaciones')">Filtrar</button>
+          </div>
+        </article>
+
+        <article class="adm-report-card">
+          <div>
+            <h3>Inventario de Flota</h3>
+            <p>Aeronaves registradas, horas totales, ubicación, precio y disponibilidad.</p>
+          </div>
+          <div class="adm-report-btns">
+            <a href="/admin/reportes/pdf/inventario?format=download" class="adm-btn-primary" style="flex:1;">Descargar PDF</a>
+            <button type="button" class="adm-btn-outline" onclick="openReportModalWith('inventario')">Filtrar</button>
+          </div>
+        </article>
+
+        <article class="adm-report-card">
+          <div>
+            <h3>Bolsa de Trabajo</h3>
+            <p>Postulantes registrados, cargo solicitado, licencia y estado de selección.</p>
+          </div>
+          <div class="adm-report-btns">
+            <a href="/admin/reportes/pdf/candidatos?format=download" class="adm-btn-primary" style="flex:1;">Descargar PDF</a>
+            <button type="button" class="adm-btn-outline" onclick="openReportModalWith('candidatos')">Filtrar</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Inclusión de Footer -->
+  <!-- Modal de Reporte PDF con Filtros -->
+  <div class="adm-modal" id="reportModal" onclick="if (event.target === this) closeReportModal()">
+    <div class="adm-modal-box">
+      <button type="button" class="adm-modal-close" onclick="closeReportModal()" aria-label="Cerrar">&times;</button>
+      <h3 style="font-size:1.15rem; font-weight:800; color:#0F172A; margin:0 0 0.25rem;">Generar Reporte Oficial</h3>
+      <p style="font-size:0.8rem; color:#64748B; margin:0 0 1.2rem;">Personaliza los filtros y el membrete del reporte.</p>
+
+      <form id="reportForm" onsubmit="handleExportPDF(event)">
+        <div class="adm-field">
+          <label for="reportSelect">Módulo del Reporte</label>
+          <select id="reportSelect" class="adm-input" onchange="updateStatusOptions()">
+            <option value="operaciones">Operaciones Chárter</option>
+            <option value="inventario">Inventario de Flota</option>
+            <option value="candidatos">Bolsa de Trabajo y Postulantes</option>
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:0.75rem;">
+          <div class="adm-field">
+            <label for="reportEntity">Emitido Para (Opcional)</label>
+            <input type="text" id="reportEntity" class="adm-input" placeholder="Ej. Dirección General">
+          </div>
+          <div class="adm-field">
+            <label for="reportTaxId">RIF / ID Fiscal</label>
+            <input type="text" id="reportTaxId" class="adm-input" placeholder="Opcional">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+          <div class="adm-field">
+            <label for="reportStatus">Estatus</label>
+            <select id="reportStatus" class="adm-input">
+              <option value="all">Todos</option>
+            </select>
+          </div>
+          <div class="adm-field">
+            <label for="reportFormat">Formato</label>
+            <select id="reportFormat" class="adm-input">
+              <option value="download">Descargar PDF (.pdf)</option>
+              <option value="inline">Abrir PDF en Pestaña</option>
+              <option value="html">Vista Imprimible HTML</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="adm-field">
+          <label for="reportNotes">Observaciones (Opcional)</label>
+          <input type="text" id="reportNotes" class="adm-input" placeholder="Notas adicionales en el documento...">
+        </div>
+
+        <div style="display:flex; gap:0.75rem; margin-top:1.25rem;">
+          <button type="button" class="adm-btn-outline" style="flex:1;" onclick="closeReportModal()">Cancelar</button>
+          <button type="submit" class="adm-btn-primary" style="flex:1.4;">Generar Reporte</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <%- include('../partials/footer') %>
+
+  <script>
+    const chartData = <%- JSON.stringify(chartData) %>;
+
+    const ctx = document.getElementById('modulesSummaryChart');
+    if (ctx && typeof Chart !== 'undefined') {
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: chartData.labels,
+          datasets: [{
+            label: 'Registros',
+            data: chartData.values,
+            backgroundColor: ['#2563EB', '#0F172A', '#16A34A', '#F59E0B'],
+            borderRadius: 8,
+            maxBarThickness: 38
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { precision: 0, color: '#64748B', font: { family: 'Montserrat', size: 11 } },
+              grid: { color: '#F1F5F9' }
+            },
+            x: {
+              ticks: { color: '#0F172A', font: { family: 'Montserrat', size: 11, weight: '600' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    const STATUS_MAP = {
+      operaciones: [
+        { val: 'all', text: 'Todos' },
+        { val: 'pending', text: 'Pendiente' },
+        { val: 'confirmed', text: 'Confirmado' },
+        { val: 'in_flight', text: 'En Vuelo' },
+        { val: 'completed', text: 'Completado' }
+      ],
+      inventario: [
+        { val: 'all', text: 'Todos' },
+        { val: 'available', text: 'En Venta' },
+        { val: 'reserved', text: 'En Espera' },
+        { val: 'sold', text: 'Vendido' }
+      ],
+      candidatos: [
+        { val: 'all', text: 'Todos' },
+        { val: 'in_review', text: 'En Revisión' },
+        { val: 'interview', text: 'Entrevista' },
+        { val: 'accepted', text: 'Aceptado' },
+        { val: 'rejected', text: 'Rechazado' }
+      ]
+    };
+
+    function updateStatusOptions() {
+      const mod = document.getElementById('reportSelect').value;
+      const sel = document.getElementById('reportStatus');
+      sel.innerHTML = '';
+      (STATUS_MAP[mod] || STATUS_MAP.operaciones).forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt.val;
+        o.textContent = opt.text;
+        sel.appendChild(o);
+      });
+    }
+
+    function openReportModal() {
+      updateStatusOptions();
+      document.getElementById('reportModal').classList.add('open');
+    }
+
+    function openReportModalWith(type) {
+      document.getElementById('reportSelect').value = type;
+      openReportModal();
+    }
+
+    function closeReportModal() {
+      document.getElementById('reportModal').classList.remove('open');
+    }
+
+    function handleExportPDF(e) {
+      e.preventDefault();
+      const type = document.getElementById('reportSelect').value;
+      const params = new URLSearchParams({
+        status: document.getElementById('reportStatus').value,
+        format: document.getElementById('reportFormat').value,
+        entity: document.getElementById('reportEntity').value.trim(),
+        taxId: document.getElementById('reportTaxId').value.trim(),
+        notes: document.getElementById('reportNotes').value.trim()
+      });
+      const url = `/admin/reportes/pdf/${encodeURIComponent(type)}?${params.toString()}`;
+      if (params.get('format') === 'download') {
+        window.location.href = url;
+      } else {
+        window.open(url, '_blank');
+      }
+      closeReportModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReportModal();
+    });
+  </script>
+</body>
+</html>

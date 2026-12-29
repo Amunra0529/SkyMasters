@@ -3,17 +3,917 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : 'Gestión de Operaciones Charters | SkyMaster Admin' %></title>
-  <link rel="stylesheet" href="/css/styles.css">
-</head>
-<body>
+  <title><%= typeof title !== 'undefined' ? title : 'Operaciones Chárter | SkyMaster Admin' %></title>
+  <link rel="icon" type="image/png" href="/img/favicon.png?v=1">
+  <link rel="shortcut icon" href="/favicon.ico?v=1">
+  <link rel="apple-touch-icon" href="/img/favicon.png?v=1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.0">
+  <style>
+    body.admin-ops-modern {
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    }
 
-  <!-- Inclusión de Barra de Navegación Administrativa -->
+    .ops-wrap {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      flex: 1;
+    }
+
+    /* Cabecera unificada con Dashboard y Configuración */
+    .ops-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .ops-header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    .ops-header h1 span {
+      color: #2563EB;
+    }
+
+    .ops-header p {
+      font-size: 0.85rem;
+      color: #64748B;
+      margin: 0.3rem 0 0;
+    }
+
+    .ops-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ops-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      background: #2563EB;
+      color: #FFFFFF;
+      border: 1px solid #2563EB;
+      border-radius: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .ops-btn-primary:hover {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .ops-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.15rem;
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .ops-btn-outline:hover {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      color: #2563EB;
+    }
+
+    /* 4 KPIs reales de Chárters */
+    .ops-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    .ops-kpi {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .ops-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ops-kpi-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+    }
+
+    .ops-kpi-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ops-kpi-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .ops-kpi-sub {
+      font-size: 0.74rem;
+      color: #64748B;
+    }
+
+    /* Panel principal + barra de filtros */
+    .ops-panel {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .ops-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .ops-toolbar-title h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0;
+    }
+
+    .ops-toolbar-title p {
+      font-size: 0.78rem;
+      color: #64748B;
+      margin: 0.2rem 0 0;
+    }
+
+    .ops-filters {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .ops-input,
+    .ops-select {
+      background: #F8FAFC;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.7rem;
+      padding: 0.55rem 0.85rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .ops-input {
+      min-width: 220px;
+    }
+
+    .ops-input:focus,
+    .ops-select:focus {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      outline: none;
+    }
+
+    /* Tabla limpia */
+    .ops-table-wrap {
+      overflow-x: auto;
+    }
+
+    .ops-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .ops-table th {
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      white-space: nowrap;
+    }
+
+    .ops-table td {
+      padding: 0.9rem 0.75rem;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+      color: #0F172A;
+    }
+
+    .ops-table tbody tr:hover td {
+      background: #F8FAFC;
+    }
+
+    .ops-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ops-id {
+      font-family: monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #2563EB;
+      background: #EFF6FF;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.4rem;
+      display: inline-block;
+    }
+
+    .ops-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pill-pax { background: #EFF6FF; color: #2563EB; border: 1px solid #DBEAFE; }
+    .pill-cargo { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+
+    .st-pendiente { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .st-confirmado { background: #EFF6FF; color: #2563EB; border: 1px solid #DBEAFE; }
+    .st-en_vuelo { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+    .st-completado { background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; }
+    .st-cancelado { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+
+    .ops-actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+
+    .ops-btn-detail {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.75rem;
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .ops-btn-detail:hover {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      color: #2563EB;
+    }
+
+    .ops-status-form {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin: 0;
+    }
+
+    .ops-status-select {
+      background: #F8FAFC;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.55rem;
+      padding: 0.4rem 0.55rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ops-status-select:focus {
+      border-color: #2563EB;
+      outline: none;
+    }
+
+    .ops-btn-apply {
+      width: 30px;
+      height: 30px;
+      border-radius: 0.55rem;
+      background: #2563EB;
+      color: #FFFFFF;
+      border: 1px solid #2563EB;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .ops-btn-apply:hover {
+      background: #1D4ED8;
+    }
+
+    .ops-empty {
+      text-align: center;
+      padding: 3.5rem 1rem;
+      color: #64748B;
+      font-size: 0.88rem;
+    }
+
+    /* Modal Detalles Unificado */
+    .ops-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .ops-modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1.25rem;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.3);
+      transform: translateY(10px) scale(0.99);
+      transition: transform 0.2s ease;
+    }
+
+    .ops-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.4rem 1.75rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .ops-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.65rem;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      color: #64748B;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ops-modal-close:hover {
+      background: #FEF2F2;
+      color: #DC2626;
+      border-color: #FECACA;
+    }
+
+    .ops-modal-body {
+      padding: 1.5rem 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .ops-modal-section {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.85rem;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .ops-modal-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .ops-modal-section h4 {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2563EB;
+      margin: 0 0 0.8rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .ops-dl-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.35rem 0;
+      font-size: 0.8rem;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+
+    .ops-dl-row:last-child {
+      border-bottom: none;
+    }
+
+    .ops-dl-label {
+      color: #64748B;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .ops-dl-val {
+      color: #0F172A;
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .ops-notes-box {
+      font-size: 0.8rem;
+      color: #334155;
+      line-height: 1.6;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.6rem;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .ops-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 1.15rem 1.75rem;
+      background: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    @media (max-width: 1024px) {
+      .ops-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .ops-modal-body { grid-template-columns: 1fr; }
+      .ops-input { min-width: 100%; }
+    }
+
+    @media (max-width: 560px) {
+      .ops-kpi-grid { grid-template-columns: 1fr; }
+      .ops-wrap { padding: 1.25rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body class="admin-ops-modern">
+
   <%- include('../partials/navbar_admin') %>
 
-  <!-- Espacio para diseño: Jesus - Gestión de Operaciones Charters -->
-  <main class="main-content">
+  <%
+    const allFlights = Array.isArray(flights) ? flights : [];
+    const totalCount = allFlights.length;
+    const pendingCount = allFlights.filter(f => f.estado === 'pendiente').length;
+    const activeCount = allFlights.filter(f => f.estado === 'confirmado' || f.estado === 'en_vuelo').length;
+    const completedCount = allFlights.filter(f => f.estado === 'completado').length;
+  %>
+
+  <main class="ops-wrap">
+
+    <!-- 1. Cabecera -->
+    <header class="ops-header">
+      <div>
+        <h1>Operaciones <span>Chárter</span></h1>
+        <p>Gestión de solicitudes privadas, vuelos de carga y monitoreo operativo en tiempo real.</p>
+      </div>
+
+      <div class="ops-header-actions">
+        <button type="button" class="ops-btn-outline" onclick="window.location.reload()">Actualizar</button>
+        <a href="/charters/admin/operaciones/pdf" target="_blank" rel="noopener" class="ops-btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Exportar PDF
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. 4 KPIs Reales -->
+    <section class="ops-kpi-grid">
+      <div class="ops-kpi">
+        <div class="ops-kpi-top">
+          <span class="ops-kpi-label">Total Solicitudes</span>
+          <div class="ops-kpi-icon" style="background:#EFF6FF; color:#2563EB;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+        </div>
+        <div class="ops-kpi-val"><%= totalCount %></div>
+        <div class="ops-kpi-sub">Registros en base de datos</div>
+      </div>
+
+      <div class="ops-kpi">
+        <div class="ops-kpi-top">
+          <span class="ops-kpi-label">Pendientes</span>
+          <div class="ops-kpi-icon" style="background:#FFFBEB; color:#B45309;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+        </div>
+        <div class="ops-kpi-val"><%= pendingCount %></div>
+        <div class="ops-kpi-sub">Por cotizar / confirmar</div>
+      </div>
+
+      <div class="ops-kpi">
+        <div class="ops-kpi-top">
+          <span class="ops-kpi-label">Confirmados / En Vuelo</span>
+          <div class="ops-kpi-icon" style="background:#F0FDF4; color:#15803D;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          </div>
+        </div>
+        <div class="ops-kpi-val"><%= activeCount %></div>
+        <div class="ops-kpi-sub">Operaciones activas</div>
+      </div>
+
+      <div class="ops-kpi">
+        <div class="ops-kpi-top">
+          <span class="ops-kpi-label">Completados</span>
+          <div class="ops-kpi-icon" style="background:#F1F5F9; color:#0F172A;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+        <div class="ops-kpi-val"><%= completedCount %></div>
+        <div class="ops-kpi-sub">Vuelos finalizados</div>
+      </div>
+    </section>
+
+    <!-- 3. Listado de Operaciones con Filtros -->
+    <section class="ops-panel">
+      <div class="ops-toolbar">
+        <div class="ops-toolbar-title">
+          <h2>Listado General de Cotizaciones</h2>
+          <p>Consulta detalles, actualiza el estatus y descarga la ficha oficial en PDF</p>
+        </div>
+
+        <div class="ops-filters">
+          <input type="text" id="opsSearch" class="ops-input" placeholder="Buscar cliente, ruta o #ID..." oninput="filterOpsTable()">
+          <select id="opsTypeFilter" class="ops-select" onchange="filterOpsTable()">
+            <option value="all">Todos los tipos</option>
+            <option value="pasajero">Pasajeros</option>
+            <option value="carga">Carga</option>
+          </select>
+          <select id="opsStatusFilter" class="ops-select" onchange="filterOpsTable()">
+            <option value="all">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="en_vuelo">En Vuelo</option>
+            <option value="completado">Completado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ops-table-wrap">
+        <% if (allFlights.length > 0) { %>
+          <table class="ops-table" id="opsTable">
+            <thead>
+              <tr>
+                <th>ID & Registro</th>
+                <th>Cliente</th>
+                <th>Servicio & Ruta</th>
+                <th>Itinerario</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% allFlights.forEach(flight => { %>
+                <%
+                  let createdDate = '—';
+                  if (flight.created_at) {
+                    const cDate = new Date(flight.created_at);
+                    if (!isNaN(cDate.getTime())) {
+                      createdDate = cDate.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                    }
+                  }
+                  const formatD = (d) => {
+                    if (!d) return null;
+                    const dateObj = new Date(d);
+                    if (isNaN(dateObj.getTime())) return null;
+                    dateObj.setMinutes(dateObj.getMinutes() + dateObj.getTimezoneOffset());
+                    return dateObj.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+                  };
+                  const sDate = formatD(flight.fecha_salida) || 'No definida';
+                  const rDate = formatD(flight.fecha_regreso);
+                  const estado = flight.estado || 'pendiente';
+                  const statusLabels = {
+                    pendiente: 'Pendiente',
+                    confirmado: 'Confirmado',
+                    en_vuelo: 'En Vuelo',
+                    completado: 'Completado',
+                    cancelado: 'Cancelado'
+                  };
+                %>
+                <tr
+                  data-search="<%= (`#${flight.id} ${flight.nombre || ''} ${flight.compañia || ''} ${flight.origen || ''} ${flight.destino || ''} ${flight.pais || ''}`).toLowerCase() %>"
+                  data-type="<%= flight.tipo_solicitud === 'carga' ? 'carga' : 'pasajero' %>"
+                  data-status="<%= estado %>">
+                  <td>
+                    <span class="ops-id">#<%= flight.id %></span>
+                    <div style="font-size:0.72rem; color:#64748B; margin-top:0.25rem;"><%= createdDate %></div>
+                  </td>
+                  <td>
+                    <strong style="color:#0F172A;"><%= flight.nombre || 'Desconocido' %></strong>
+                    <div style="font-size:0.74rem; color:#64748B;">
+                      <%= flight.compañia ? flight.compañia + ' · ' : '' %><%= flight.pais || 'Sin país' %>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="margin-bottom:0.3rem;">
+                      <% if (flight.tipo_solicitud === 'carga') { %>
+                        <span class="ops-pill pill-cargo">Carga</span>
+                      <% } else { %>
+                        <span class="ops-pill pill-pax">Pasajeros</span>
+                      <% } %>
+                    </div>
+                    <div style="font-weight:600; color:#0F172A;"><%= flight.origen || 'N/A' %> → <%= flight.destino || 'N/A' %></div>
+                  </td>
+                  <td>
+                    <div style="font-weight:600; color:#0F172A;">
+                      Salida: <%= sDate %> <span style="color:#64748B; font-weight:500;"><%= flight.hora_salida || '' %></span>
+                    </div>
+                    <% if (rDate) { %>
+                      <div style="font-size:0.75rem; color:#64748B;">Regreso: <%= rDate %> <%= flight.hora_regreso || '' %></div>
+                    <% } else { %>
+                      <div style="font-size:0.74rem; color:#94A3B8;">Solo ida</div>
+                    <% } %>
+                  </td>
+                  <td>
+                    <span class="ops-pill st-<%= estado %>"><%= statusLabels[estado] || 'Pendiente' %></span>
+                  </td>
+                  <td>
+                    <div class="ops-actions-cell">
+                      <button type="button" class="ops-btn-detail"
+                        data-flight="<%= encodeURIComponent(JSON.stringify(flight)) %>"
+                        onclick="openDetailsFromButton(this)">
+                        Detalles
+                      </button>
+                      <form action="/charters/admin/operaciones/<%= flight.id %>/status" method="POST" class="ops-status-form">
+                        <select name="status" class="ops-status-select" aria-label="Cambiar estado">
+                          <option value="pendiente" <%= estado === 'pendiente' ? 'selected' : '' %>>Pendiente</option>
+                          <option value="confirmado" <%= estado === 'confirmado' ? 'selected' : '' %>>Confirmado</option>
+                          <option value="en_vuelo" <%= estado === 'en_vuelo' ? 'selected' : '' %>>En Vuelo</option>
+                          <option value="completado" <%= estado === 'completado' ? 'selected' : '' %>>Completado</option>
+                          <option value="cancelado" <%= estado === 'cancelado' ? 'selected' : '' %>>Cancelado</option>
+                        </select>
+                        <button type="submit" class="ops-btn-apply" title="Guardar estado">✓</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } else { %>
+          <div class="ops-empty">
+            No hay solicitudes de vuelos chárter registradas por el momento.
+          </div>
+        <% } %>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Inclusión de Footer -->
+  <!-- Modal Detalles de Solicitud -->
+  <div id="detailsModal" class="ops-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="ops-modal-card" id="detailsContent">
+      <div class="ops-modal-head">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+            <h2 id="modalTitle" style="font-size:1.15rem; font-weight:800; color:#0F172A; margin:0;">Detalles de la Solicitud</h2>
+            <span id="modalId" class="ops-id"></span>
+          </div>
+          <div id="modalDate" style="font-size:0.76rem; color:#64748B; margin-top:0.25rem;"></div>
+        </div>
+        <button type="button" class="ops-modal-close" onclick="closeDetailsModal()" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="ops-modal-body">
+        <div>
+          <section class="ops-modal-section">
+            <h4>Datos del Cliente</h4>
+            <div class="ops-dl-row"><span class="ops-dl-label">Nombre</span><span id="md_nombre" class="ops-dl-val"></span></div>
+            <div class="ops-dl-row"><span class="ops-dl-label">Compañía</span><span id="md_compania" class="ops-dl-val"></span></div>
+            <div class="ops-dl-row"><span class="ops-dl-label">País</span><span id="md_pais" class="ops-dl-val"></span></div>
+            <div class="ops-dl-row"><span class="ops-dl-label">Teléfono</span><span id="md_telefono" class="ops-dl-val"></span></div>
+            <div class="ops-dl-row"><span class="ops-dl-label">Email</span><a href="" id="md_email" class="ops-dl-val" style="color:#2563EB;"></a></div>
+          </section>
+
+          <section class="ops-modal-section">
+            <h4>Itinerario del Vuelo</h4>
+            <div class="ops-dl-row"><span class="ops-dl-label">Tipo</span><span id="md_tipo" class="ops-pill pill-pax"></span></div>
+            <div class="ops-dl-row"><span class="ops-dl-label">Origen</span><span id="md_origen" class="ops-dl-val"></span></div>
+            <div class="ops-dl-row"><span class="ops-dl-label">Destino</span><span id="md_destino" class="ops-dl-val"></span></div>
+            <div class="ops-dl-row"><span class="ops-dl-label">Salida</span><span id="md_salida" class="ops-dl-val"></span></div>
+            <div class="ops-dl-row"><span class="ops-dl-label">Regreso</span><span id="md_regreso" class="ops-dl-val"></span></div>
+          </section>
+        </div>
+
+        <div>
+          <section class="ops-modal-section">
+            <h4>Especificaciones Operativas</h4>
+            <div id="specs_content"></div>
+          </section>
+
+          <section class="ops-modal-section">
+            <h4>Información Adicional</h4>
+            <div id="md_info" class="ops-notes-box"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="ops-modal-footer">
+        <a id="modalPdfLink" href="#" target="_blank" rel="noopener" class="ops-btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          Exportar Ficha PDF
+        </a>
+        <button type="button" class="ops-btn-outline" onclick="closeDetailsModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <%- include('../partials/footer') %>
+
+  <script>
+    const modal = document.getElementById('detailsModal');
+    const modalContent = document.getElementById('detailsContent');
+    let lastModalTrigger = null;
+
+    function filterOpsTable() {
+      const q = (document.getElementById('opsSearch')?.value || '').trim().toLowerCase();
+      const type = document.getElementById('opsTypeFilter')?.value || 'all';
+      const status = document.getElementById('opsStatusFilter')?.value || 'all';
+      document.querySelectorAll('#opsTable tbody tr').forEach(tr => {
+        const matchQ = !q || (tr.dataset.search || '').includes(q);
+        const matchT = type === 'all' || tr.dataset.type === type;
+        const matchS = status === 'all' || tr.dataset.status === status;
+        tr.style.display = (matchQ && matchT && matchS) ? '' : 'none';
+      });
+    }
+
+    function formatDateForModal(dateString, timeString) {
+      if (!dateString) return 'Solo ida';
+      const d = new Date(dateString);
+      if (isNaN(d.getTime())) return 'Solo ida';
+      d.setMinutes(d.getMinutes() + d.getTimezoneOffset());
+      const datePart = d.toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
+      return timeString ? `${datePart} (${timeString} hrs)` : datePart;
+    }
+
+    function openDetailsFromButton(button) {
+      try {
+        lastModalTrigger = button;
+        const flight = JSON.parse(decodeURIComponent(button.getAttribute('data-flight')));
+        openFlightDetails(flight);
+      } catch (err) {
+        console.error('Error al decodificar detalles del vuelo:', err);
+      }
+    }
+
+    function openFlightDetails(flight) {
+      document.getElementById('modalId').textContent = '#' + flight.id;
+      const pdfLinkEl = document.getElementById('modalPdfLink');
+      if (pdfLinkEl && flight.id) {
+        pdfLinkEl.href = '/charters/admin/operaciones/' + encodeURIComponent(flight.id) + '/pdf';
+      }
+      if (flight.created_at) {
+        const cD = new Date(flight.created_at);
+        document.getElementById('modalDate').textContent = 'Recibida el ' + cD.toLocaleString('es-ES', { dateStyle: 'full', timeStyle: 'short' });
+      } else {
+        document.getElementById('modalDate').textContent = '';
+      }
+
+      document.getElementById('md_nombre').textContent = flight.nombre || 'No proporcionado';
+      document.getElementById('md_compania').textContent = flight.compañia || 'N/A';
+      document.getElementById('md_pais').textContent = flight.pais || 'N/A';
+      document.getElementById('md_telefono').textContent = flight.telefono || 'N/A';
+
+      const emailEl = document.getElementById('md_email');
+      emailEl.textContent = flight.email || 'N/A';
+      if (flight.email) emailEl.href = 'mailto:' + flight.email;
+      else emailEl.removeAttribute('href');
+
+      const tipoEl = document.getElementById('md_tipo');
+      const isCarga = flight.tipo_solicitud === 'carga';
+      tipoEl.textContent = isCarga ? 'Carga' : 'Pasajeros';
+      tipoEl.className = 'ops-pill ' + (isCarga ? 'pill-cargo' : 'pill-pax');
+
+      document.getElementById('md_origen').textContent = flight.origen || 'No definido';
+      document.getElementById('md_destino').textContent = flight.destino || 'No definido';
+      document.getElementById('md_salida').textContent = formatDateForModal(flight.fecha_salida, flight.hora_salida);
+      document.getElementById('md_regreso').textContent = formatDateForModal(flight.fecha_regreso, flight.hora_regreso);
+
+      const specsContent = document.getElementById('specs_content');
+      if (isCarga) {
+        specsContent.innerHTML = `
+          <div class="ops-dl-row"><span class="ops-dl-label">Peso Total</span><span class="ops-dl-val">${flight.peso_lbs || '0'} lbs</span></div>
+          <div class="ops-dl-row"><span class="ops-dl-label">Volumen</span><span class="ops-dl-val">${flight.volumen_m3 || '0'} m³</span></div>
+          <div class="ops-dl-row"><span class="ops-dl-label">Pieza Máx.</span><span class="ops-dl-val">${flight.tamaño_max_m || '0'} m</span></div>
+        `;
+      } else {
+        specsContent.innerHTML = `
+          <div class="ops-dl-row"><span class="ops-dl-label">Pasajeros</span><span class="ops-dl-val">${flight.num_pasajeros || 'No especificado'} pax</span></div>
+        `;
+      }
+
+      document.getElementById('md_info').textContent = flight.info_adicional || 'Sin observaciones o requerimientos especiales.';
+
+      document.body.style.overflow = 'hidden';
+      modal.style.display = 'flex';
+      setTimeout(() => {
+        modal.style.opacity = '1';
+        modalContent.style.transform = 'translateY(0) scale(1)';
+      }, 10);
+    }
+
+    function closeDetailsModal() {
+      modal.style.opacity = '0';
+      modalContent.style.transform = 'translateY(10px) scale(0.99)';
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        modal.style.display = 'none';
+        if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+          lastModalTrigger.focus();
+          lastModalTrigger = null;
+        }
+      }, 200);
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeDetailsModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.style.display === 'flex') closeDetailsModal();
+    });
+  </script>
+</body>
+</html>

@@ -13,10 +13,15 @@ const session = require('express-session');
 require('dotenv').config();
 
 const { testConnection } = require('./config/db');
+const User = require('./models/User');
+const AuditLog = require('./models/AuditLog');
 
 // Inicialización de la aplicación Express
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Necesario en Hostinger / proxies reversos HTTPS para cookies seguras y req.ip real
+app.set('trust proxy', 1);
 
 // ==============================================================================
 // 1. CONFIGURACIÓN DEL MOTOR DE PLANTILLAS Y ARCHIVOS ESTÁTICOS
@@ -40,7 +45,10 @@ app.use(
     secret: process.env.SESSION_SECRET || 'skymaster_secret_dev_key_2026',
     resave: false,
     saveUninitialized: false,
+    proxy: true,
     cookie: {
+      httpOnly: true,
+      sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
       maxAge: 1000 * 60 * 60 * 24 // 24 horas
     }
@@ -78,15 +86,24 @@ app.get('/', (req, res) => {
 // Cardona - About Us (Nosotros)
 app.get('/about', (req, res) => {
   res.render('about', {
-    title: 'Sobre Nosotros | SkyMaster Aviation'
+    title: 'Sobre Nosotros & Historia | SkyMaster Aviation'
   });
 });
 
 // Cardona - Contact Us (Contacto)
 app.get('/contact', (req, res) => {
+  const success = req.query.success === '1';
   res.render('contact', {
-    title: 'Contacto & Hangares | SkyMaster'
+    title: 'Contacto | SkyMaster Aviation',
+    successMessage: success ? '¡Gracias por contactarnos! Tu mensaje ha sido enviado exitosamente. Un asesor ejecutivo de SkyMaster se pondrá en contacto a la brevedad.' : null
   });
+});
+
+// Cardona - Procesamiento de Formulario de Contacto
+app.post('/contact', (req, res) => {
+  const { name, email, phone, subject, message } = req.body;
+  console.log(`📩 [Contacto - Cardona] Solicitud recibida:`, { name, email, phone, subject, message });
+  res.redirect('/contact?success=1');
 });
 
 // Acceso directo a login
@@ -125,8 +142,10 @@ app.listen(PORT, async () => {
   console.log(`📡 URL Local: http://localhost:${PORT}`);
   console.log(`⚙️  Entorno:   ${process.env.NODE_ENV || 'development'}`);
   console.log(`=======================================================`);
-  // Verificar conexión a base de datos de manera asíncrona
+  // Verificar conexión a base de datos e inicializar tablas de autenticación/auditoría
   await testConnection();
+  await User.initTable();
+  await AuditLog.initTable();
 });
 
 module.exports = app;

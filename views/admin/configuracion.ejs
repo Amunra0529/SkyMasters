@@ -3,17 +3,775 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : 'Configuración del Sistema | SkyMaster Admin' %></title>
-  <link rel="stylesheet" href="/css/styles.css">
-</head>
-<body>
+  <title><%= typeof title !== 'undefined' ? title : 'Configuración & Seguridad | SkyMaster Admin' %></title>
+  <link rel="icon" type="image/png" href="/img/favicon.png?v=1">
+  <link rel="shortcut icon" href="/favicon.ico?v=1">
+  <link rel="apple-touch-icon" href="/img/favicon.png?v=1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.0">
+  <style>
+    body.admin-config-modern {
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    }
 
-  <!-- Inclusión de Barra de Navegación Administrativa -->
+    .cfg-wrap {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      flex: 1;
+    }
+
+    /* Cabecera unificada con Dashboard */
+    .cfg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .cfg-header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    .cfg-header h1 span {
+      color: #2563EB;
+    }
+
+    .cfg-header p {
+      font-size: 0.85rem;
+      color: #64748B;
+      margin: 0.3rem 0 0;
+    }
+
+    .cfg-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .cfg-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.25rem;
+      background: #2563EB;
+      color: #FFFFFF;
+      border: 1px solid #2563EB;
+      border-radius: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .cfg-btn-primary:hover {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .cfg-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.15rem;
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .cfg-btn-outline:hover {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      color: #2563EB;
+    }
+
+    .cfg-btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem 0.75rem;
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      border-radius: 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cfg-btn-danger:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+      border-color: #DC2626;
+    }
+
+    /* Alertas */
+    .cfg-alert {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .cfg-alert-success {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #15803D;
+    }
+
+    .cfg-alert-danger {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #DC2626;
+    }
+
+    /* Tira superior de 3 tarjetas resumen de Respaldo y Seguridad */
+    .cfg-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .cfg-stat-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .cfg-stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cfg-stat-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+    }
+
+    .cfg-stat-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-top: 0.15rem;
+    }
+
+    .cfg-stat-sub {
+      font-size: 0.74rem;
+      color: #64748B;
+      margin-top: 0.1rem;
+    }
+
+    /* Grid principal equilibrado (Tabla de cuentas + Nuevo Admin) */
+    .cfg-main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .cfg-panel {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      padding: 1.65rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .cfg-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .cfg-panel-head h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0;
+    }
+
+    .cfg-panel-head p {
+      font-size: 0.78rem;
+      color: #64748B;
+      margin: 0.2rem 0 0;
+    }
+
+    .cfg-count-pill {
+      background: #EFF6FF;
+      color: #2563EB;
+      border: 1px solid #DBEAFE;
+      border-radius: 9999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Tabla limpia */
+    .cfg-table-wrap {
+      overflow-x: auto;
+    }
+
+    .cfg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    .cfg-table th {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      white-space: nowrap;
+    }
+
+    .cfg-table td {
+      padding: 0.9rem 0.75rem;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+
+    .cfg-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cfg-admin-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cfg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #070d1e;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cfg-role-super {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+      white-space: nowrap;
+    }
+
+    .cfg-role-admin {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #EFF6FF;
+      color: #2563EB;
+      border: 1px solid #DBEAFE;
+      white-space: nowrap;
+    }
+
+    .cfg-tag-muted {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .cfg-tag-active {
+      background: #F0FDF4;
+      color: #15803D;
+      border: 1px solid #BBF7D0;
+    }
+
+    /* Formulario moderno */
+    .cfg-field {
+      margin-bottom: 1rem;
+    }
+
+    .cfg-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0F172A;
+      margin-bottom: 0.4rem;
+    }
+
+    .cfg-input,
+    .cfg-select {
+      width: 100%;
+      background: #F8FAFC;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .cfg-input:focus,
+    .cfg-select:focus {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      outline: none;
+    }
+
+    .cfg-pwd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    /* Modal Cambiar Contraseña */
+    .cfg-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .cfg-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.3);
+    }
+
+    .cfg-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .cfg-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.65rem;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      color: #64748B;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cfg-modal-close:hover {
+      background: #FEF2F2;
+      color: #DC2626;
+      border-color: #FECACA;
+    }
+
+    @media (max-width: 1024px) {
+      .cfg-stats-grid { grid-template-columns: 1fr; }
+      .cfg-main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .cfg-pwd-grid { grid-template-columns: 1fr; gap: 0; }
+      .cfg-wrap { padding: 1.25rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body class="admin-config-modern">
+
   <%- include('../partials/navbar_admin') %>
 
-  <!-- Espacio para diseño: Jhon - Configuración (Respaldo de Base de Datos y Administradores) -->
-  <main class="main-content">
+  <main class="cfg-wrap">
+
+    <!-- 1. Cabecera Unificada con Acciones Directas -->
+    <header class="cfg-header">
+      <div>
+        <h1>Configuración & <span>Seguridad</span></h1>
+        <p>Gestión de cuentas administrativas, credenciales de acceso y respaldo SQL en tiempo real.</p>
+      </div>
+
+      <div class="cfg-header-actions">
+        <button type="button" id="openPasswordModalBtn" class="cfg-btn-outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Cambiar mi Contraseña
+        </button>
+        <a href="/auth/configuracion/backup" class="cfg-btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar Respaldo SQL
+        </a>
+      </div>
+    </header>
+
+    <!-- Notificaciones -->
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="cfg-alert cfg-alert-success" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span><%= success %></span>
+      </div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="cfg-alert cfg-alert-danger" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <!-- 2. Tira Resumen Real de Base de Datos y Accesos -->
+    <section class="cfg-stats-grid">
+      <div class="cfg-stat-card">
+        <div class="cfg-stat-icon" style="background:#EFF6FF; color:#2563EB;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <div>
+          <div class="cfg-stat-label">Base de Datos MySQL</div>
+          <div class="cfg-stat-value"><%= typeof backupInfo !== 'undefined' && backupInfo.tablesCount ? backupInfo.tablesCount + ' tablas' : '8 tablas' %></div>
+          <div class="cfg-stat-sub">Tamaño estimado: <strong><%= typeof backupInfo !== 'undefined' && backupInfo.size ? backupInfo.size : '—' %></strong></div>
+        </div>
+      </div>
+
+      <div class="cfg-stat-card">
+        <div class="cfg-stat-icon" style="background:#F0FDF4; color:#15803D;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+        </div>
+        <div style="min-width:0;">
+          <div class="cfg-stat-label">Respaldo Portable (.SQL)</div>
+          <div class="cfg-stat-value" style="font-size:0.9rem; font-family:monospace; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><%= typeof backupInfo !== 'undefined' && backupInfo.fileName ? backupInfo.fileName : 'skymaster_backup.sql' %></div>
+          <div class="cfg-stat-sub">DDL + Registros listo para phpMyAdmin</div>
+        </div>
+      </div>
+
+      <div class="cfg-stat-card">
+        <div class="cfg-stat-icon" style="background:#FFFBEB; color:#B45309;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <div class="cfg-stat-label">Personal Autorizado</div>
+          <div class="cfg-stat-value"><%= admins.length %> <%= admins.length === 1 ? 'cuenta' : 'cuentas' %></div>
+          <div class="cfg-stat-sub">Sesión actual: <strong><%= currentAdmin ? currentAdmin.role : 'admin' %></strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Gestión de Administradores (Tabla + Formulario en 2 Columnas Limpias) -->
+    <section class="cfg-main-grid">
+
+      <!-- Izquierda: Lista de Cuentas -->
+      <div class="cfg-panel">
+        <div class="cfg-panel-head">
+          <div>
+            <h2>Cuentas Administrativas</h2>
+            <p>Usuarios con acceso al panel operativo de SkyMaster</p>
+          </div>
+          <span class="cfg-count-pill"><%= admins.length %> Registrado(s)</span>
+        </div>
+
+        <div class="cfg-table-wrap">
+          <table class="cfg-table">
+            <thead>
+              <tr>
+                <th>Administrador</th>
+                <th style="text-align:center;">Rol</th>
+                <th style="text-align:center;">Alta</th>
+                <th style="text-align:right;">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (admins && admins.length > 0) { %>
+                <% admins.forEach(admin => { %>
+                  <tr>
+                    <td>
+                      <div class="cfg-admin-cell">
+                        <div class="cfg-avatar"><%= (admin.name || 'A').trim().charAt(0).toUpperCase() %></div>
+                        <div>
+                          <div style="font-weight:700; color:#0F172A;"><%= admin.name %></div>
+                          <div style="font-size:0.75rem; color:#64748B;"><%= admin.email %></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align:center;">
+                      <% if (admin.role === 'superadmin') { %>
+                        <span class="cfg-role-super">★ Superadmin</span>
+                      <% } else { %>
+                        <span class="cfg-role-admin">Admin</span>
+                      <% } %>
+                    </td>
+                    <td style="text-align:center; font-size:0.78rem; color:#64748B; white-space:nowrap;">
+                      <%= admin.created_at ? new Date(admin.created_at).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Sistema' %>
+                    </td>
+                    <td style="text-align:right;">
+                      <% if (currentAdmin && currentAdmin.id === admin.id) { %>
+                        <span class="cfg-tag-muted cfg-tag-active">Tú (Activo)</span>
+                      <% } else if (admin.email === 'admin@skymaster.com') { %>
+                        <span class="cfg-tag-muted" title="Cuenta raíz protegida">Llave Maestra</span>
+                      <% } else if (admin.role === 'superadmin' && currentAdmin && currentAdmin.role !== 'superadmin') { %>
+                        <span class="cfg-tag-muted">Protegido</span>
+                      <% } else { %>
+                        <form action="/auth/configuracion/admin/<%= admin.id %>/delete" method="POST"
+                          onsubmit="return confirm('¿Confirma que desea revocar el acceso a este administrador?');" style="margin:0;">
+                          <button type="submit" class="cfg-btn-danger">Eliminar</button>
+                        </form>
+                      <% } %>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="4" style="text-align:center; color:#64748B; padding:2rem;">No hay administradores registrados.</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Derecha: Registrar Nuevo Administrador -->
+      <div class="cfg-panel">
+        <div class="cfg-panel-head">
+          <div>
+            <h2>Nuevo Administrador</h2>
+            <p>Crear credencial corporativa de acceso</p>
+          </div>
+        </div>
+
+        <form id="createAdminForm" action="/auth/configuracion/admin" method="POST">
+          <div class="cfg-field">
+            <label for="name">Nombre Completo</label>
+            <input type="text" id="name" name="name" class="cfg-input" placeholder="Ej. Capitán Carlos Rojas" required>
+          </div>
+
+          <div class="cfg-field">
+            <label for="new_email">Correo Corporativo</label>
+            <input type="email" id="new_email" name="email" class="cfg-input" placeholder="crojas@skymaster.com" required>
+          </div>
+
+          <div class="cfg-pwd-grid">
+            <div class="cfg-field">
+              <label for="new_password">Contraseña</label>
+              <input type="password" id="new_password" name="password" class="cfg-input" placeholder="Mín. 10 caracteres" minlength="10" maxlength="128" required>
+            </div>
+            <div class="cfg-field">
+              <label for="confirm_password">Confirmar</label>
+              <input type="password" id="confirm_password" name="confirmPassword" class="cfg-input" placeholder="Repetir clave" minlength="10" maxlength="128" required>
+            </div>
+          </div>
+
+          <small style="display:block; margin:-0.5rem 0 1rem; font-size:0.72rem; color:#64748B;">
+            Debe incluir mayúscula, minúscula y al menos un número o símbolo.
+          </small>
+
+          <% if (currentAdmin && currentAdmin.role === 'superadmin') { %>
+            <div class="cfg-field">
+              <label for="role">Nivel de Autorización</label>
+              <select id="role" name="role" class="cfg-select">
+                <option value="admin" selected>Administrador Operativo (admin)</option>
+                <option value="superadmin">Super Administrador (superadmin)</option>
+              </select>
+            </div>
+          <% } else { %>
+            <input type="hidden" name="role" value="admin">
+          <% } %>
+
+          <button type="submit" class="cfg-btn-primary" style="width:100%; padding:0.85rem; margin-top:0.25rem;">
+            Registrar Administrador
+          </button>
+        </form>
+      </div>
+
+    </section>
+
   </main>
 
-  <!-- Inclusión de Footer -->
+  <!-- Modal Cambiar Contraseña -->
+  <div id="passwordModal" class="cfg-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="cfg-modal-card">
+      <div class="cfg-modal-head">
+        <div>
+          <h3 id="modalTitle" style="font-size:1.15rem; font-weight:800; color:#0F172A; margin:0;">Cambiar Contraseña</h3>
+          <span style="font-size:0.78rem; color:#64748B;">Actualizar credenciales de seguridad</span>
+        </div>
+        <button type="button" id="closeModalBtn" class="cfg-modal-close" title="Cerrar">&times;</button>
+      </div>
+
+      <form id="changePasswordModalForm" action="/auth/configuracion/change-password" method="POST">
+        <div class="cfg-field">
+          <label for="modal_user">Correo Corporativo</label>
+          <input type="email" id="modal_user" name="email" class="cfg-input"
+            value="<%= currentAdmin ? currentAdmin.email : '' %>" readonly tabindex="-1"
+            style="background:#F1F5F9; color:#64748B; cursor:not-allowed;">
+        </div>
+
+        <div class="cfg-field">
+          <label for="modal_current_password">Contraseña Actual</label>
+          <input type="password" id="modal_current_password" name="currentPassword" class="cfg-input" placeholder="Tu contraseña actual" required>
+        </div>
+
+        <div class="cfg-field">
+          <label for="modal_new_password">Nueva Contraseña</label>
+          <input type="password" id="modal_new_password" name="newPassword" class="cfg-input" placeholder="Mínimo 10 caracteres (mayúsc., minúsc. y número)" minlength="10" maxlength="128" required>
+        </div>
+
+        <div class="cfg-field">
+          <label for="modal_confirm_password">Repita la Nueva Contraseña</label>
+          <input type="password" id="modal_confirm_password" name="confirmNewPassword" class="cfg-input" placeholder="Repita la nueva contraseña" minlength="10" maxlength="128" required>
+        </div>
+
+        <div style="display:flex; gap:0.75rem; margin-top:1.35rem;">
+          <button type="button" id="cancelModalBtn" class="cfg-btn-outline" style="flex:1;">Cancelar</button>
+          <button type="submit" class="cfg-btn-primary" style="flex:1.4;">Actualizar Contraseña</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <%- include('../partials/footer') %>
+
+  <script>
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted || (window.performance && window.performance.getEntriesByType && window.performance.getEntriesByType('navigation')[0]?.type === 'back_forward')) {
+        window.location.reload();
+      }
+    });
+
+    const passwordModal = document.getElementById('passwordModal');
+    const openModalBtn = document.getElementById('openPasswordModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+
+    function openModal() {
+      if (passwordModal) {
+        passwordModal.style.display = 'flex';
+        document.getElementById('modal_current_password')?.focus();
+      }
+    }
+
+    function closeModal() {
+      if (passwordModal) {
+        passwordModal.style.display = 'none';
+        ['modal_current_password', 'modal_new_password', 'modal_confirm_password'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+      }
+    }
+
+    if (openModalBtn) openModalBtn.addEventListener('click', openModal);
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+
+    if (passwordModal) {
+      passwordModal.addEventListener('click', function (e) {
+        if (e.target === passwordModal) closeModal();
+      });
+    }
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && passwordModal && passwordModal.style.display === 'flex') closeModal();
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') && urlParams.get('error').startsWith('pwd_')) {
+      openModal();
+    }
+
+    document.getElementById('createAdminForm')?.addEventListener('submit', function (e) {
+      const pass = document.getElementById('new_password').value;
+      const confirmPass = document.getElementById('confirm_password').value;
+      if (pass !== confirmPass) {
+        e.preventDefault();
+        alert('Las contraseñas no coinciden. Por favor repita la contraseña correctamente.');
+        document.getElementById('confirm_password').focus();
+      }
+    });
+
+    document.getElementById('changePasswordModalForm')?.addEventListener('submit', function (e) {
+      const newPass = document.getElementById('modal_new_password').value;
+      const confirmNewPass = document.getElementById('modal_confirm_password').value;
+      if (newPass !== confirmNewPass) {
+        e.preventDefault();
+        alert('Las nuevas contraseñas no coinciden. Por favor verifique.');
+        document.getElementById('modal_confirm_password').focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,177 +1,128 @@
-# ✈️ SkyMaster - Sistema Web Corporativo de Aviación & Charters
+# ✈️ SkyMaster — Sistema Web Corporativo de Aviación & Charters
 
-Sistema integral de gestión para aviación ejecutiva, venta de aeronaves, operaciones de vuelos charter y bolsa de talento aeronáutico, estructurado bajo el patrón **Modelo-Vista-Controlador (MVC)** con **Node.js**, **Express**, **EJS** y base de datos **MySQL**, preparado para su posterior despliegue en **Hostinger**.
-
----
-
-## 👥 1. Asignación de Roles y Responsabilidades del Equipo
-
-Para permitir un desarrollo paralelo y colaborativo sin conflictos de fusión (*merge conflicts*), cada integrante del equipo tiene asignados archivos y módulos específicos:
-
-| Integrante | Rol / Módulo | Rutas (`/src/routes`) | Controlador (`/src/controllers`) | Modelo (`/src/models`) | Vistas (`/views`) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Jean** | Líder de Proyecto / Landing | `src/app.js` (`/`) | Integrado en `app.js` | N/A | `views/index.ejs`, `views/partials/navbar.ejs`, `views/partials/footer.ejs` |
-| **Jhon** | Autenticación, Seguridad & Configuración | `src/routes/authRoutes.js` | `src/controllers/authController.js` | `src/models/User.js` | `views/admin/login.ejs`, `views/admin/configuracion.ejs`, `src/middlewares/authMiddleware.js` |
-| **Morao** | Venta de Naves & Inventario | `src/routes/salesRoutes.js` | `src/controllers/salesController.js` | `src/models/Aircraft.js` | `views/sales.ejs`, `views/admin/inventario.ejs` |
-| **Jesus** | Alquiler & Operaciones Charters | `src/routes/charterRoutes.js` | `src/controllers/charterController.js` | `src/models/Charter.js` | `views/charters.ejs`, `views/admin/operaciones.ejs` |
-| **Osuna** | Bolsa de Trabajo & Postulantes | `src/routes/careerRoutes.js` | `src/controllers/careerController.js` | `src/models/Candidate.js` | `views/careers.ejs`, `views/admin/candidatos.ejs` |
-| **Cardona** | Información Institucional & Contacto | `src/app.js` (`/about`, `/contact`) | Integrado en `app.js` | N/A | `views/about.ejs`, `views/contact.ejs` |
-| **Dionkel** | Dashboard de Control, Métricas & PDFs | `src/routes/adminRoutes.js` | `src/controllers/adminController.js` | N/A | `views/admin/dashboard.ejs` |
+Sistema integral de gestión para aviación ejecutiva, venta de aeronaves y repuestos, operaciones de vuelos chárter y bolsa de talento aeronáutico, desarrollado bajo el patrón **Modelo-Vista-Controlador (MVC)** con **Node.js**, **Express**, **EJS**, **PDFKit** y **MySQL / MariaDB**, listo para entorno local y despliegue en **Hostinger**.
 
 ---
 
-## 📂 2. Estructura de Archivos del Proyecto
+## 👥 1. Módulos y Equipo
+
+| Integrante | Módulo | Rutas | Controlador / Modelo |
+| :--- | :--- | :--- | :--- |
+| **Jean** | Líder de Proyecto & Landing | `/` | `src/app.js`, `views/index.ejs`, `views/partials/*` |
+| **Jhon** | Autenticación, Seguridad & Configuración | `/auth/*`, `/admin/configuracion` | `authController.js`, `User.js`, `AuditLog.js`, `authMiddleware.js` |
+| **Morao** | Venta de Aeronaves, Piezas & Inventario | `/sales/*`, `/admin/inventario` | `salesController.js`, `Aircraft.js` |
+| **Jesus** | Alquiler & Operaciones Chárter | `/charters/*`, `/admin/operaciones` | `charterController.js`, `Charter.js` |
+| **Osuna** | Bolsa de Trabajo & Postulantes | `/careers/*`, `/admin/candidatos` | `careerController.js`, `Candidate.js` |
+| **Cardona** | Nosotros & Contacto | `/about`, `/contact` | `src/app.js`, `views/about.ejs`, `views/contact.ejs` |
+| **Dionkel** | Dashboard de Métricas & Reportes PDF | `/admin/*` | `adminController.js`, `src/utils/pdfHeader.js` |
+
+---
+
+## 📂 2. Estructura del Proyecto
 
 ```text
 /SkyMaster
+├── /database
+│   └── skymaster_completo.sql      # Script SQL unificado (8 tablas: MySQL 8+ / MariaDB)
 ├── /src
 │   ├── /config
-│   │   └── db.js                       # Configuración y pool de conexión MySQL
-│   ├── /controllers
-│   │   ├── authController.js           # Jhon: Login y autenticación
-│   │   ├── salesController.js          # Morao: Venta de naves e inventario
-│   │   ├── charterController.js        # Jesus: Alquiler y operaciones charters
-│   │   ├── careerController.js         # Osuna: Bolsa de trabajo y postulantes
-│   │   └── adminController.js          # Dionkel: Dashboard de métricas y PDFs
-│   ├── /models
-│   │   ├── User.js                     # Jhon: Modelo de usuarios y administradores
-│   │   ├── Aircraft.js                 # Morao: Modelo de aeronaves y piezas
-│   │   ├── Charter.js                  # Jesus: Modelo de vuelos charter
-│   │   └── Candidate.js                # Osuna: Modelo de candidatos a vacantes
-│   ├── /routes
-│   │   ├── authRoutes.js               # Jhon: Rutas de autenticación
-│   │   ├── salesRoutes.js              # Morao: Rutas de catálogo e inventario
-│   │   ├── charterRoutes.js            # Jesus: Rutas de charter y operaciones
-│   │   ├── careerRoutes.js             # Osuna: Rutas de bolsa de trabajo
-│   │   └── adminRoutes.js              # Dionkel: Rutas del panel y reportes PDF
+│   │   └── db.js                   # Pool de conexión MySQL/MariaDB
+│   ├── /controllers                # Lógica de negocio por módulo
 │   ├── /middlewares
-│   │   └── authMiddleware.js           # Protección de rutas administrativas
-│   └── app.js                          # Servidor principal Express y montaje de rutas
-│
+│   │   └── authMiddleware.js       # Protección de rutas admin (requireAuth)
+│   ├── /models                     # Modelos SQL (User, AuditLog, Aircraft, Charter, Candidate)
+│   ├── /routes                     # Rutas Express por módulo
+│   ├── /utils
+│   │   └── pdfHeader.js            # Cabecera corporativa reutilizable para PDFs (PDFKit)
+│   └── app.js                      # Servidor principal Express
 ├── /public
-│   ├── /css
-│   │   └── styles.css                  # Hoja de estilos global y responsiva
-│   ├── /js
-│   │   └── main.js                     # Scripts del lado del cliente
-│   ├── /uploads                        # Almacenamiento de archivos (CVs, PDFs)
-│   └── /img                            # Imágenes corporativas y de flota
-│
-├── /views
-│   ├── /partials
-│   │   ├── navbar.ejs                  # Barra de navegación (Jean)
-│   │   └── footer.ejs                  # Pie de página corporativo (Jean)
-│   ├── index.ejs                       # Landing page / Home (Jean)
-│   ├── sales.ejs                       # Catálogo de aeronaves en venta (Morao)
-│   ├── charters.ejs                    # Cotizador de vuelos charter (Jesus)
-│   ├── careers.ejs                     # Bolsa de trabajo y postulación (Osuna)
-│   ├── about.ejs                       # Nosotros y certificaciones (Cardona)
-│   ├── contact.ejs                     # Contacto y bases operativas (Cardona)
-│   └── /admin
-│       ├── login.ejs                   # Portal de login de administradores (Jhon)
-│       ├── dashboard.ejs               # Dashboard con KPIs y reportes PDF (Dionkel)
-│       ├── inventario.ejs              # Gestión de inventario (Morao)
-│       ├── operaciones.ejs             # Gestión de vuelos charters (Jesus)
-│       ├── candidatos.ejs              # Auditoría de postulantes (Osuna)
-│       └── configuracion.ejs           # Respaldos y administradores (Jhon)
-│
-├── .env.example                        # Plantilla de variables de entorno
-├── .gitignore                          # Exclusión de node_modules y .env
-├── package.json                        # Dependencias y scripts de Node.js
-└── README.md                           # Guía de contribución para el equipo
+│   ├── /css/styles.css             # Hoja de estilos global
+│   ├── /js/main.js                 # Traducción ES/EN, menú móvil, navbar y paralaje
+│   ├── /img                        # Imágenes corporativas y logos oficiales
+│   └── /uploads                    # Archivos subidos (CVs en PDF, log books)
+├── /views                          # Plantillas EJS (portal público y panel admin)
+├── .env.example                    # Plantilla de variables de entorno
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
 ---
 
-## 🚀 3. Instrucciones de Instalación y Ejecución Local
+## 🚀 3. Cómo Inicializar el Sistema en Local
 
-### Paso 1: Clonar el repositorio
-```bash
-git clone https://github.com/tu-usuario/SkyMaster.git
-cd SkyMaster
-```
+### Requisitos previos
+- **Node.js v20+**
+- **MySQL 8+** o **MariaDB** (por ejemplo con DBeaver, MySQL Workbench o XAMPP)
 
-### Paso 2: Instalar las dependencias
+### Paso 1: Instalar dependencias
 ```bash
 npm install
 ```
 
-### Paso 3: Configurar variables de entorno
-Crea tu archivo `.env` a partir de `.env.example`:
-```bash
-cp .env.example .env
-```
-Edita `.env` con los datos de tu base de datos local:
+### Paso 2: Crear la base de datos e importar las tablas
+1. Crea una base de datos llamada `skymaster_db` (UTF-8 / `utf8mb4_unicode_ci`).
+2. *(Si usas MariaDB en Windows con usuario `root` por autenticación de Windows/GSSAPI)*, crea un usuario compatible con Node.js:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS `skymaster_db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER IF NOT EXISTS 'skymaster_local'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD('skymaster123');
+   CREATE USER IF NOT EXISTS 'skymaster_local'@'127.0.0.1' IDENTIFIED VIA mysql_native_password USING PASSWORD('skymaster123');
+   GRANT ALL PRIVILEGES ON `skymaster_db`.* TO 'skymaster_local'@'localhost';
+   GRANT ALL PRIVILEGES ON `skymaster_db`.* TO 'skymaster_local'@'127.0.0.1';
+   FLUSH PRIVILEGES;
+   ```
+3. Selecciona `skymaster_db` y ejecuta completo el archivo **`database/skymaster_completo.sql`**.
+
+### Paso 3: Configurar el archivo `.env`
+Copia `.env.example` a `.env` y coloca tus credenciales locales:
 ```env
 PORT=3000
 NODE_ENV=development
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=
+DB_HOST=127.0.0.1
+DB_USER=skymaster_local
+DB_PASSWORD=skymaster123
 DB_NAME=skymaster_db
-DB_PORT=3306
-SESSION_SECRET=mi_clave_secreta_local
+DB_PORT=3307
+SESSION_SECRET=skymaster_secret_dev_key_2026
+INITIAL_ADMIN_PASSWORD=AdminSky2026!
 ```
+*(Ajusta `DB_PORT` a `3306` si tu MySQL/MariaDB corre en el puerto estándar.)*
 
-### Paso 4: Iniciar el servidor
-- En modo desarrollo (con recarga automática):
+### Paso 4: Arrancar el servidor
+- Modo desarrollo (recarga automática):
   ```bash
   npm run dev
   ```
-- En modo estándar:
+- Modo estándar:
   ```bash
   npm start
   ```
 
-Abre en tu navegador: [http://localhost:3000](http://localhost:3000)
+Al arrancar por primera vez, el sistema crea automáticamente el usuario Super Administrador:
+- **Portal público**: `http://localhost:3000`
+- **Panel administrativo**: `http://localhost:3000/auth/login`
+- **Correo inicial**: `admin@skymaster.com`
+- **Contraseña inicial**: la definida en `INITIAL_ADMIN_PASSWORD` (o `admin123` si no se define).
 
 ---
 
-## 🌿 4. Guía de Contribución y Flujo de Git
+## 🌐 4. Despliegue en Hostinger (hPanel)
 
-Para evitar conflictos al trabajar simultáneamente:
-1. **Nunca trabajes directamente sobre la rama `main`**.
-2. Cada desarrollador debe crear una rama con su nombre o módulo:
-   ```bash
-   git checkout -b feature/morao-ventas
-   git checkout -b feature/jesus-charters
-   git checkout -b feature/osuna-postulantes
-   git checkout -b feature/jhon-auth
-   git checkout -b feature/dionkel-dashboard
-   git checkout -b feature/cardona-about-contact
+1. **Base de datos MySQL**:
+   - En hPanel → **Bases de datos MySQL**, crea la BD (ej. `u123456_skymaster`) y su usuario.
+   - Abre **phpMyAdmin**, selecciona esa base de datos en el panel izquierdo e importa **`database/skymaster_completo.sql`**.
+2. **Aplicación Node.js**:
+   - Configura **Node.js v20+**, modo **Production**, archivo de inicio **`src/app.js`**.
+   - Conecta tu repositorio de GitHub (`main`) o sube los archivos (sin `node_modules` ni tu `.env` local).
+3. **Variables de entorno de producción (`.env`)**:
+   ```env
+   NODE_ENV=production
+   DB_HOST=localhost
+   DB_USER=u123456_usuario
+   DB_PASSWORD=tu_clave_mysql
+   DB_NAME=u123456_skymaster
+   DB_PORT=3306
+   SESSION_SECRET=clave_larga_aleatoria_de_produccion
+   INITIAL_ADMIN_PASSWORD=ClaveSeguraAdmin2026!
    ```
-3. Trabaja únicamente en los archivos que te fueron asignados.
-4. Antes de enviar cambios, actualiza tu rama con `main`:
-   ```bash
-   git pull origin main
-   ```
-5. Realiza tus commits con mensajes claros:
-   ```bash
-   git add .
-   git commit -m "feat(ventas): implementa consulta de aeronaves en salesController"
-   git push origin feature/morao-ventas
-   ```
-6. Abre un **Pull Request (PR)** para que el Líder de Proyecto (**Jean**) lo revise e integre a `main`.
-
----
-
-## 🌐 5. Despliegue en Hostinger (Guía Paso a Paso)
-
-El backend de SkyMaster está 100% preparado para servidores de Hostinger (cPanel / hPanel):
-
-1. **Crear la Base de Datos MySQL en Hostinger**:
-   - Entra a tu panel de Hostinger &rarr; **Bases de datos MySQL**.
-   - Crea una base de datos (ej. `u123456_skymaster`) y un usuario con permisos totales.
-2. **Configurar Node.js Selector**:
-   - Ve a **Avanzado** &rarr; **Node.js** (o Administrador de Aplicaciones Node.js).
-   - Versión de Node: Selecciona **v20.x o superior**.
-   - Modo de Aplicación: **Production**.
-   - Raíz de la Aplicación: `/public_html` o la carpeta asignada.
-   - Archivo de Inicio de la Aplicación: `src/app.js`.
-3. **Subir los Archivos**:
-   - Sube todos los archivos del proyecto (excepto la carpeta `node_modules` y tu `.env` local).
-   - En el panel de Hostinger, pulsa el botón **"Instalar dependencias"** (o ejecuta `npm install` vía terminal SSH).
-4. **Configurar el `.env` de Producción**:
-   - Crea un archivo `.env` en la raíz de Hostinger con las credenciales exactas de la base de datos de Hostinger (`DB_HOST=localhost`, `DB_USER=u123456_user`, `DB_PASSWORD=...`, `DB_NAME=u123456_skymaster`).
-5. **Iniciar / Reiniciar la Aplicación**:
-   - Pulsa **"Restart Application"** en el selector de Node.js.
-   - ¡Tu sistema SkyMaster estará en línea!
+4. Ejecuta **NPM Install** y pulsa **Restart Application**.

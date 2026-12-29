@@ -4,16 +4,536 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof title !== 'undefined' ? title : 'Sobre Nosotros | SkyMaster Aviation' %></title>
-  <link rel="stylesheet" href="/css/styles.css">
-</head>
-<body>
+  <link rel="icon" type="image/png" href="/img/favicon.png?v=1">
+  <link rel="shortcut icon" href="/favicon.ico?v=1">
+  <link rel="apple-touch-icon" href="/img/favicon.png?v=1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.0">
+  <style>
+    /* ============================================================
+       ABOUT US — Diseño Moderno Minimalista (Alineado a Sales)
+       ============================================================ */
+    .about-modern-hero {
+      position: relative;
+      width: 100%;
+      min-height: 560px;
+      background-image: url('/img/ranier_garrido_president.jpg');
+      background-size: cover;
+      background-position: 18% 15%;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 13rem 1.5rem 5rem;
+    }
 
-  <!-- Inclusión de Barra de Navegación Pública -->
+    /* Degradado lateral sutil: deja nítida la foto de Ranier a la izquierda y da contraste impecable al texto a la derecha */
+    .about-modern-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        95deg,
+        rgba(15, 23, 42, 0.14) 0%,
+        rgba(15, 23, 42, 0.28) 38%,
+        rgba(7, 13, 30, 0.72) 66%,
+        rgba(7, 13, 30, 0.88) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Desvanecido suave inferior hacia el blanco del contenido */
+    .about-modern-hero::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 84px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.58) 58%, #FFFFFF 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .about-hero-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .about-hero-right {
+      max-width: 480px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .about-hero-right .sm-hero-title {
+      margin-top: 0;
+      font-size: 1.55rem;
+      text-align: right;
+    }
+
+    @media (min-width: 768px) {
+      .about-hero-right .sm-hero-title {
+        font-size: 2.15rem;
+      }
+    }
+
+    .about-hero-right .sm-hero-subtitle {
+      margin: 0.65rem 0 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      text-align: right;
+      max-width: 430px;
+    }
+
+    @media (min-width: 768px) {
+      .about-hero-right .sm-hero-subtitle {
+        font-size: 0.92rem;
+      }
+    }
+
+    .ranier-glass-card {
+      margin-top: 1.15rem;
+      padding: 0.85rem 1.15rem;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: 3px solid #2563EB;
+      border-radius: 0.875rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: right;
+    }
+
+    .ranier-glass-role {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F59E0B;
+      margin-bottom: 0.15rem;
+    }
+
+    .ranier-glass-name {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .ranier-glass-meta {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #CBD5E1;
+      line-height: 1.4;
+    }
+
+    /* Cuerpo limpio y compacto */
+    .about-main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    /* Tira de 4 indicadores compactos */
+    .about-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .about-kpi-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      padding: 1.25rem 1.15rem;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .about-kpi-item:hover {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .about-kpi-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .about-kpi-num span {
+      color: #2563EB;
+    }
+
+    .about-kpi-label {
+      margin-top: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+    }
+
+    /* Bloque principal en 2 columnas: Historia + Liderazgo */
+    .about-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .about-panel {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .about-panel:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.1);
+    }
+
+    .about-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: #EFF6FF;
+      color: #2563EB;
+      border: 1px solid #E2E8F0;
+      border-radius: 9999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .about-panel h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0.45rem 0 0;
+    }
+
+    .about-panel p {
+      font-size: 0.92rem;
+      color: #64748B;
+      line-height: 1.75;
+    }
+
+    .about-pillars-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .about-pillar-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #0F172A;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.65rem;
+      padding: 0.4rem 0.75rem;
+    }
+
+    .about-quote-box {
+      background: #EFF6FF;
+      border-left: 3.5px solid #2563EB;
+      border-radius: 0 0.75rem 0.75rem 0;
+      padding: 1.1rem 1.35rem;
+    }
+
+    .about-quote-box blockquote {
+      font-size: 0.95rem;
+      font-style: italic;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .about-quote-author {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #2563EB;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Certificaciones compactas */
+    .about-certs-section {
+      text-align: center;
+    }
+
+    .about-certs-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-certs-header h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      margin-top: 0.6rem;
+    }
+
+    .about-certs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .about-cert-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      padding: 1.35rem 1.1rem;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .about-cert-card:hover {
+      border-color: #2563EB;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.1);
+    }
+
+    .about-cert-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 0.35rem;
+    }
+
+    .about-cert-desc {
+      font-size: 0.78rem;
+      color: #64748B;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 960px) {
+      .about-modern-hero {
+        min-height: 480px;
+        background-position: 28% 12%;
+        padding: 4.5rem 1.25rem 5.5rem;
+      }
+      .about-modern-hero::before {
+        background: linear-gradient(180deg, rgba(7, 13, 30, 0.35) 0%, rgba(7, 13, 30, 0.78) 60%, rgba(7, 13, 30, 0.9) 100%);
+      }
+      .about-hero-wrap {
+        justify-content: flex-start;
+      }
+      .about-hero-right {
+        max-width: 100%;
+        align-items: flex-start;
+        text-align: left;
+      }
+      .about-hero-right .sm-hero-title,
+      .about-hero-right .sm-hero-subtitle,
+      .ranier-glass-card {
+        text-align: left;
+      }
+      .ranier-glass-card {
+        border-right: 1px solid rgba(255, 255, 255, 0.18);
+        border-left: 3px solid #2563EB;
+      }
+      .about-hero-btns {
+        justify-content: flex-start;
+      }
+      .about-kpi-grid,
+      .about-certs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .about-kpi-grid,
+      .about-certs-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-panel {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body class="about-page-body sm-sales-page">
+
   <%- include('partials/navbar') %>
 
-  <!-- Espacio para diseño: Cardona - About Us (Nosotros) -->
-  <main class="main-content">
+  <!-- HERO MODERNO: Foto original de Ranier Garrido abierta a la izquierda, bloque informativo a la derecha -->
+  <section class="about-modern-hero" id="about-hero-section">
+    <div class="about-hero-wrap">
+      <div class="about-hero-right">
+        <h1 class="sm-hero-title" data-es="Acerca de Nosotros" data-en="About Us">
+          Acerca de Nosotros
+        </h1>
+
+        <p class="sm-hero-subtitle"
+           data-es="Más de veinte años ofreciendo soluciones globales en aviación privada y corporativa con experiencia, integridad y resultados."
+           data-en="Over twenty years delivering global solutions for private and corporate aviation with experience, integrity, and results.">
+          Más de veinte años ofreciendo soluciones globales en aviación privada y corporativa con experiencia, integridad y resultados.
+        </p>
+
+        <!-- Ficha de Ranier Garrido posicionada al lado derecho -->
+        <div class="ranier-glass-card">
+          <span class="ranier-glass-role" data-es="NUESTRO PRESIDENTE" data-en="OUR PRESIDENT">NUESTRO PRESIDENTE</span>
+          <strong class="ranier-glass-name">Ranier Garrido</strong>
+          <span class="ranier-glass-meta"
+                data-es="Más de 35 años en aviación · Piloto de Aerolínea, Piloto Corporativo & Asesor Aeronáutico"
+                data-en="35+ years in aviation · Airline Pilot, Corporate Pilot & Aviation Advisor">
+            Más de 35 años en aviación · Piloto de Aerolínea, Piloto Corporativo & Asesor Aeronáutico
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO ESENCIAL Y COMPACTO -->
+  <main class="about-main-wrap">
+
+    <!-- 1. Indicadores Clave -->
+    <section class="about-kpi-grid" aria-label="Indicadores SkyMaster">
+      <div class="about-kpi-item">
+        <div class="about-kpi-num"><span>+</span>20</div>
+        <div class="about-kpi-label" data-es="Años de Trayectoria" data-en="Years Track Record">Años de Trayectoria</div>
+      </div>
+      <div class="about-kpi-item">
+        <div class="about-kpi-num"><span>+</span>35</div>
+        <div class="about-kpi-label" data-es="Años en Cabina" data-en="Years in Cockpit">Años en Cabina</div>
+      </div>
+      <div class="about-kpi-item">
+        <div class="about-kpi-num"><span>24/7</span></div>
+        <div class="about-kpi-label" data-es="Operaciones Globales" data-en="Global Operations">Operaciones Globales</div>
+      </div>
+      <div class="about-kpi-item">
+        <div class="about-kpi-num"><span>100%</span></div>
+        <div class="about-kpi-label" data-es="Atención Personalizada" data-en="Personalized Care">Atención Personalizada</div>
+      </div>
+    </section>
+
+    <!-- 2. Historia + Liderazgo (Solo lo importante, sin repetición) -->
+    <section class="about-split-grid" id="nuestro-presidente">
+      <!-- Izquierda: Quiénes Somos -->
+      <article class="about-panel">
+        <div>
+          <span class="about-pill" data-es="Nuestra Esencia" data-en="Our Essence">Nuestra Esencia</span>
+          <h2 data-es="Soluciones integrales para aviación privada y corporativa" data-en="Comprehensive solutions for private and corporate aviation">
+            Soluciones integrales para aviación privada y corporativa
+          </h2>
+        </div>
+
+        <p data-es="Fundada en 2003, Skymaster Group Inc combina experiencia operacional y conocimiento comercial para acompañar a cada cliente con integridad, criterio práctico y total confidencialidad en cada etapa de su proyecto."
+           data-en="Founded in 2003, Skymaster Group Inc combines operational expertise and commercial insight to guide every client with integrity, practical judgment, and total confidentiality at every stage.">
+          Fundada en 2003, Skymaster Group Inc combina experiencia operacional y conocimiento comercial para acompañar a cada cliente con integridad, criterio práctico y total confidencialidad en cada etapa de su proyecto.
+        </p>
+
+        <div class="about-pillars-list">
+          <span class="about-pillar-chip" data-es="Compra & Venta" data-en="Aircraft Sales">Compra & Venta</span>
+          <span class="about-pillar-chip" data-es="Intermediación" data-en="Brokerage">Intermediación</span>
+          <span class="about-pillar-chip" data-es="Vuelos Chárter" data-en="Charter Flights">Vuelos Chárter</span>
+          <span class="about-pillar-chip" data-es="Repuestos" data-en="Parts Supply">Repuestos</span>
+          <span class="about-pillar-chip" data-es="Consultoría" data-en="Consulting">Consultoría</span>
+        </div>
+      </article>
+
+      <!-- Derecha: Liderazgo Ranier Garrido + Cita -->
+      <article class="about-panel">
+        <div>
+          <span class="about-pill" data-es="Liderazgo Ejecutivo" data-en="Executive Leadership">Liderazgo Ejecutivo</span>
+          <h2 data-es="Ranier Garrido — Presidente" data-en="Ranier Garrido — President">
+            Ranier Garrido — Presidente
+          </h2>
+        </div>
+
+        <p data-es="Con más de 35 años de carrera como piloto de aerolínea, piloto corporativo y consultor aeronáutico internacional, aporta la perspectiva real de quien domina la aviación tanto desde la cabina como desde el ámbito empresarial."
+           data-en="With over 35 years as an airline pilot, corporate pilot, and international aviation consultant, he brings the firsthand perspective of someone who knows aviation from both the cockpit and the boardroom.">
+          Con más de 35 años de carrera como piloto de aerolínea, piloto corporativo y consultor aeronáutico internacional, aporta la perspectiva real de quien domina la aviación tanto desde la cabina como desde el ámbito empresarial.
+        </p>
+
+        <div class="about-quote-box">
+          <blockquote data-es="“La aviación no es simplemente nuestro negocio. Es nuestra pasión y nuestra profesión de toda la vida.”"
+                      data-en="“Aviation is not simply our business. It is our passion and our lifelong profession.”">
+            “La aviación no es simplemente nuestro negocio. Es nuestra pasión y nuestra profesión de toda la vida.”
+          </blockquote>
+          <span class="about-quote-author">— Ranier Garrido, Skymaster Group Inc</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Homologaciones y Respaldo -->
+    <section class="about-certs-section">
+      <div class="about-certs-header">
+        <span class="about-pill" data-es="Estándares Internacionales" data-en="Global Standards">Estándares Internacionales</span>
+        <h2 data-es="Homologaciones & Respaldo Operativo" data-en="Certifications & Operational Backing">
+          Homologaciones & Respaldo Operativo
+        </h2>
+      </div>
+
+      <div class="about-certs-grid">
+        <div class="about-cert-card">
+          <div class="about-cert-title">FAA Part 135</div>
+          <div class="about-cert-desc" data-es="Aviación comercial certificada bajo la Administración Federal de Aviación." data-en="Commercial aviation certified under the Federal Aviation Administration.">
+            Aviación comercial certificada bajo la Administración Federal de Aviación.
+          </div>
+        </div>
+        <div class="about-cert-card">
+          <div class="about-cert-title">EASA Approved</div>
+          <div class="about-cert-desc" data-es="Normativa europea para operaciones y vuelos transatlánticos." data-en="European regulatory compliance for transatlantic operations.">
+            Normativa europea para operaciones y vuelos transatlánticos.
+          </div>
+        </div>
+        <div class="about-cert-card">
+          <div class="about-cert-title">INAC Certificado</div>
+          <div class="about-cert-desc" data-es="Operaciones autorizadas por el Instituto Nacional de Aeronáutica Civil." data-en="Operations authorized by the National Institute of Civil Aviation.">
+            Operaciones autorizadas por el Instituto Nacional de Aeronáutica Civil.
+          </div>
+        </div>
+        <div class="about-cert-card">
+          <div class="about-cert-title" style="color: #B45309;">ARGUS Platinum</div>
+          <div class="about-cert-desc" data-es="Máxima calificación internacional en auditoría de seguridad aérea." data-en="Highest international safety audit rating for crews and aircraft.">
+            Máxima calificación internacional en auditoría de seguridad aérea.
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Inclusión de Footer -->
   <%- include('partials/footer') %>
+
+</body>
+</html>
