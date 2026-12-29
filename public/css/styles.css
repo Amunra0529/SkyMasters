@@ -238,20 +238,28 @@ nav {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(248, 250, 252, 0.9);
   transition: all 0.25s ease;
   cursor: pointer;
 }
 
+.nav-icon-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  flex-shrink: 0;
+}
+
 .nav-icon-btn:hover {
-  background: rgba(245, 158, 11, 0.2);
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
+  background: rgba(197, 160, 89, 0.18);
+  border-color: #c5a059;
+  color: #f8fafc;
+  transform: translateY(-1px);
 }
 
 .lang-toggle {
@@ -266,8 +274,8 @@ nav {
 }
 
 .lang-toggle svg {
-  width: 22px;
-  height: 16px;
+  width: 20px;
+  height: 14px;
   border-radius: 2px;
 }
 
