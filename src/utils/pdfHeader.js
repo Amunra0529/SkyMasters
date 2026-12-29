@@ -4,29 +4,6 @@
  * Responsable Base: Dionkel (Dashboard de Métricas y PDFs)
  * Uso: Compartido por todos los módulos del sistema (Ventas/Inventario,
  *      Charters/Operaciones, Postulantes, Configuración y Dashboard).
- *
- * Ejemplo rápido de uso en cualquier controlador:
- * ------------------------------------------------------------------------------
- *   const { createSkyMasterPDF } = require('../utils/pdfHeader');
- *
- *   const { doc, contentStartY } = createSkyMasterPDF({
- *     titulo: 'REPORTE DE INVENTARIO DE AERONAVES',
- *     subtitulo: 'Listado actualizado de flota y repuestos disponibles',
- *     modulo: 'Ventas e Inventario',
- *     codigo: 'SM-INV-2026-001',
- *     generadoPor: req.session?.user?.name || 'Administrador',
- *     clasificacion: 'Uso Interno'
- *   });
- *
- *   res.setHeader('Content-Type', 'application/pdf');
- *   res.setHeader('Content-Disposition', 'inline; filename="reporte-inventario.pdf"');
- *   doc.pipe(res);
- *
- *   // A partir de aquí cada módulo agrega su propio contenido (tablas, textos, etc.)
- *   doc.y = contentStartY;
- *   doc.font('Helvetica').fontSize(10).fillColor('#1e293b').text('Contenido del módulo...');
- *
- *   doc.end();
  * ==============================================================================
  */
 
@@ -34,21 +11,28 @@ const path = require('path');
 const fs = require('fs');
 const PDFDocument = require('pdfkit');
 
-// Paleta oficial SkyMaster (sincronizada con public/css/styles.css)
+// Paleta oficial SkyMaster (sincronizada con diseño corporativo y reportes)
 const SKYMASTER_COLORS = {
   primaryNavy: '#070d1e',
   secondaryNavy: '#0f1c3f',
   surfaceNavy: '#15244f',
+  primaryBlue: '#2563EB',
+  primaryBlueDark: '#1D4ED8',
+  softBlue: '#EFF6FF',
   accentGold: '#c5a059',
+  accentGoldBright: '#F59E0B',
   accentGoldLight: '#e5cf9b',
   textWhite: '#ffffff',
   textLight: '#cbd5e1',
   textMutedOnDark: '#94a3b8',
-  textDark: '#0f172a',
+  textDark: '#0F172A',
   textBody: '#1e293b',
-  textMuted: '#64748b',
-  surfaceLight: '#f8fafc',
-  borderLight: '#e2e8f0'
+  textMuted: '#64748B',
+  surfaceLight: '#F8FAFC',
+  borderLight: '#E2E8F0',
+  success: '#16A34A',
+  warning: '#B45309',
+  danger: '#DC2626'
 };
 
 // Rutas absolutas a los logos oficiales del repositorio
@@ -93,18 +77,11 @@ function generateDefaultCode(modulo = 'GEN') {
 }
 
 /**
- * Dibuja únicamente la cabecera corporativa oficial de SkyMaster sobre un
- * documento PDFDocument existente y deja el cursor listo para el contenido del módulo.
+ * Dibuja la cabecera corporativa oficial de SkyMaster sobre un PDFDocument existente
+ * y deja el cursor listo para el contenido del módulo.
  *
- * @param {PDFDocument} doc - Instancia activa de PDFKit.
- * @param {Object} [options] - Metadatos dinámicos del reporte.
- * @param {string} [options.titulo] - Título principal del reporte/documento.
- * @param {string} [options.subtitulo] - Descripción breve debajo del título.
- * @param {string} [options.modulo] - Nombre del módulo (ej. 'Ventas e Inventario', 'Operaciones Charter').
- * @param {string} [options.codigo] - Código único de referencia (ej. 'SM-INV-2026-001').
- * @param {string} [options.generadoPor] - Usuario o responsable que emite el PDF.
- * @param {Date|string} [options.fecha] - Fecha de emisión (por defecto fecha/hora actual).
- * @param {string} [options.clasificacion] - Etiqueta de confidencialidad (ej. 'Uso Interno', 'Confidencial').
+ * @param {PDFDocument} doc
+ * @param {Object} [options]
  * @returns {{ contentStartY: number, margin: number, contentWidth: number }}
  */
 function drawSkyMasterHeader(doc, options = {}) {
@@ -127,14 +104,9 @@ function drawSkyMasterHeader(doc, options = {}) {
 
   doc.save();
 
-  // =========================================================================
   // 1. BANNER SUPERIOR CORPORATIVO (NAVY + ACENTOS DORADOS + LOGO OFICIAL)
-  // =========================================================================
-
-  // Fondo principal Navy
   doc.rect(0, 0, pageWidth, bannerHeight).fill(SKYMASTER_COLORS.primaryNavy);
 
-  // Detalle geométrico sutil en la esquina derecha (estilo ala aeronáutica)
   const wingTopX = pageWidth - 178;
   const wingBottomX = pageWidth - 146;
   doc
@@ -146,7 +118,6 @@ function drawSkyMasterHeader(doc, options = {}) {
     )
     .fill(SKYMASTER_COLORS.secondaryNavy);
 
-  // Línea diagonal dorada sutil separando el acento geométrico
   doc
     .moveTo(wingTopX, 0)
     .lineTo(wingBottomX, bannerHeight)
@@ -161,8 +132,6 @@ function drawSkyMasterHeader(doc, options = {}) {
   doc.rect(0, 0, pageWidth, topAccentHeight).fill(SKYMASTER_COLORS.accentGold);
 
   // Logo Oficial SkyMaster (versión blanca para fondo Navy)
-  // Nota: LogoSky.png es 578x432 con contenido visible en Y=[70..324],
-  // por eso y=1.5 centra visualmente el logo con precisión en el banner.
   if (fs.existsSync(LOGO_WHITE_PATH)) {
     doc.image(LOGO_WHITE_PATH, margin - 8, 1.5, { width: 144 });
   } else {
@@ -173,7 +142,7 @@ function drawSkyMasterHeader(doc, options = {}) {
       .text('SKYMASTER GROUP', margin, 36, { lineBreak: false });
   }
 
-  // Separador vertical dorado entre el logo y los datos corporativos
+  // Separador vertical dorado
   const dividerX = margin + 148;
   doc
     .moveTo(dividerX, 20)
@@ -271,18 +240,14 @@ function drawSkyMasterHeader(doc, options = {}) {
     .rect(0, bannerHeight, pageWidth, bottomAccentHeight)
     .fill(SKYMASTER_COLORS.accentGold);
 
-  // =========================================================================
-  // 2. BLOQUE DE TÍTULO Y METADATOS DEL DOCUMENTO (DINÁMICO POR MÓDULO)
-  // =========================================================================
+  // 2. BLOQUE DE TÍTULO Y METADATOS DEL DOCUMENTO
   const metaBoxY = bannerHeight + bottomAccentHeight + 14; // 115
   const metaBoxHeight = 76;
 
-  // Caja contenedora con fondo claro y borde sutil
   doc
     .roundedRect(margin, metaBoxY, contentWidth, metaBoxHeight, 4)
     .fillAndStroke(SKYMASTER_COLORS.surfaceLight, SKYMASTER_COLORS.borderLight);
 
-  // Franja lateral izquierda Navy recortada a las esquinas redondeadas de la caja
   doc.save();
   doc.roundedRect(margin, metaBoxY, contentWidth, metaBoxHeight, 4).clip();
   doc
@@ -290,7 +255,6 @@ function drawSkyMasterHeader(doc, options = {}) {
     .fill(SKYMASTER_COLORS.primaryNavy);
   doc.restore();
 
-  // Fila superior: Título + Subtítulo (izquierda) y Código del documento (derecha)
   const innerLeftX = margin + 14;
   const codeBoxWidth = 128;
   const titleMaxWidth = contentWidth - codeBoxWidth - 28;
@@ -315,7 +279,6 @@ function drawSkyMasterHeader(doc, options = {}) {
       lineBreak: false
     });
 
-  // Insignia de Código de Documento (esquina superior derecha del bloque)
   const codeBoxX = margin + contentWidth - codeBoxWidth - 10;
   const codeBoxY = metaBoxY + 8;
   doc
@@ -343,7 +306,6 @@ function drawSkyMasterHeader(doc, options = {}) {
       lineBreak: false
     });
 
-  // Línea divisoria horizontal interna
   const metaDividerY = metaBoxY + 42;
   doc
     .moveTo(innerLeftX, metaDividerY)
@@ -352,14 +314,13 @@ function drawSkyMasterHeader(doc, options = {}) {
     .strokeColor(SKYMASTER_COLORS.borderLight)
     .stroke();
 
-  // Fila inferior: 4 columnas de metadatos del reporte
   const metaRowY = metaDividerY + 7;
   const usableMetaWidth = contentWidth - 24;
   const colWidths = [
-    usableMetaWidth * 0.28, // Módulo
-    usableMetaWidth * 0.27, // Fecha de emisión
-    usableMetaWidth * 0.25, // Generado por
-    usableMetaWidth * 0.20  // Clasificación
+    usableMetaWidth * 0.28,
+    usableMetaWidth * 0.27,
+    usableMetaWidth * 0.25,
+    usableMetaWidth * 0.20
   ];
 
   const metaColumns = [
@@ -393,7 +354,6 @@ function drawSkyMasterHeader(doc, options = {}) {
         lineBreak: false
       });
 
-    // Separador vertical ligero entre columnas
     if (index < metaColumns.length - 1) {
       doc
         .moveTo(colX + colW - 4, metaRowY + 1)
@@ -406,7 +366,6 @@ function drawSkyMasterHeader(doc, options = {}) {
     colX += colW;
   });
 
-  // Línea sutil de cierre debajo de la cabecera completa
   const headerBottomLineY = metaBoxY + metaBoxHeight + 10;
   doc
     .moveTo(margin, headerBottomLineY)
@@ -418,7 +377,6 @@ function drawSkyMasterHeader(doc, options = {}) {
 
   doc.restore();
 
-  // Posicionar cursor justo debajo de la cabecera para que cada módulo escriba su contenido
   const contentStartY = headerBottomLineY + 16;
   doc.x = margin;
   doc.y = contentStartY;
@@ -434,22 +392,14 @@ function drawSkyMasterHeader(doc, options = {}) {
  * Crea un PDFDocument preconfigurado con el tamaño, márgenes y cabecera oficial
  * de SkyMaster ya dibujada, listo para que cada módulo agregue su contenido.
  *
- * @param {Object} [options] - Opciones de cabecera y documento.
- * @param {string} [options.size='LETTER'] - Tamaño de hoja ('LETTER' o 'A4').
- * @param {number} [options.margin=45] - Margen lateral e inferior del contenido.
- * @param {string} [options.titulo] - Título del reporte.
- * @param {string} [options.subtitulo] - Subtítulo descriptivo.
- * @param {string} [options.modulo] - Módulo emisor.
- * @param {string} [options.codigo] - Código de documento.
- * @param {string} [options.generadoPor] - Nombre del usuario o responsable.
- * @param {Date|string} [options.fecha] - Fecha de emisión.
- * @param {string} [options.clasificacion] - Clasificación del documento.
+ * @param {Object} [options]
  * @returns {{ doc: PDFDocument, contentStartY: number, margin: number, contentWidth: number }}
  */
 function createSkyMasterPDF(options = {}) {
   const {
     size = 'LETTER',
     margin = 45,
+    bufferPages = false,
     titulo = 'REPORTE OPERATIVO CORPORATIVO',
     modulo = 'Administración General',
     generadoPor = 'Administrador'
@@ -457,6 +407,7 @@ function createSkyMasterPDF(options = {}) {
 
   const doc = new PDFDocument({
     size,
+    bufferPages,
     margins: {
       top: margin,
       bottom: margin,
