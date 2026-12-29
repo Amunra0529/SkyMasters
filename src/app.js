@@ -79,7 +79,7 @@ const adminRoutes = require('./routes/adminRoutes');     // Dionkel: Dashboard d
 // Jean (Líder) - Landing Page / Home
 app.get('/', (req, res) => {
   res.render('index', {
-    title: 'SkyMaster | Aviación Ejecutiva & Vuelos Charter Privados'
+    title: 'SkyMaster Group | Aviación Ejecutiva, Aeronaves y Vuelos Chárter'
   });
 });
 

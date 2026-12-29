@@ -5,11 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
-    <%= typeof title !=='undefined' ? title : 'Venta de Aeronaves y Piezas | SkyMaster' %>
+    <%= typeof title !=='undefined' ? title : 'Aeronaves en Venta y Repuestos | SkyMaster Group' %>
   </title>
-  <link rel="icon" type="image/png" href="/img/favicon.png?v=1">
-  <link rel="shortcut icon" href="/favicon.ico?v=1">
-  <link rel="apple-touch-icon" href="/img/favicon.png?v=1">
+  <%- include('partials/seo', {
+    pagePath: '/sales',
+    pageDescription: 'Explora aeronaves ejecutivas en venta, jets privados, turbohélices y repuestos aeronáuticos certificados con asesoría directa de SkyMaster Group.',
+    pageImage: '/img/card_sales.jpg'
+  }) %>
   <link rel="stylesheet" href="/css/styles.css">
 
   <!-- Tailwind CSS por CDN -->

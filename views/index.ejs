@@ -5,11 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>
-    <%= typeof title !=='undefined' ? title : 'SkyMaster Group | Aviation Solutions Worldwide' %>
+    <%= typeof title !=='undefined' ? title : 'SkyMaster Group | Aviación Ejecutiva, Aeronaves y Vuelos Chárter' %>
   </title>
-  <link rel="icon" type="image/png" href="/img/favicon.png?v=1">
-  <link rel="shortcut icon" href="/favicon.ico?v=1">
-  <link rel="apple-touch-icon" href="/img/favicon.png?v=1">
+  <%- include('partials/seo', {
+    pagePath: '/',
+    pageDescription: 'SkyMaster Group ofrece soluciones integrales de aviación ejecutiva a nivel mundial: compra y venta de aeronaves, repuestos certificados, vuelos chárter privados y de carga, tripulación VIP y consultoría aeronáutica 24/7.',
+    pageImage: '/img/hero_runway.jpg'
+  }) %>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 
