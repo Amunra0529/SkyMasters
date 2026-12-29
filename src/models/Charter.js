@@ -12,12 +12,12 @@ class Charter {
   /**
    * Obtener todas las solicitudes u operaciones de vuelos charter
    */
-  static async getAll() {
+  static async getAllCharters() {
     try {
-      const [rows] = await pool.query('SELECT * FROM charters ORDER BY flight_date DESC, created_at DESC');
+      const [rows] = await pool.query('SELECT * FROM charters ORDER BY created_at DESC, id DESC');
       return rows;
     } catch (error) {
-      console.error('Error en Charter.getAll:', error);
+      console.error('Error en Charter.getAllCharters:', error);
       throw error;
     }
   }
@@ -37,33 +37,60 @@ class Charter {
   }
 
   /**
-   * Crear nueva solicitud de vuelo charter
+   * Crear nueva solicitud de vuelo charter (Formulario Avanzado por pasos)
    * @param {Object} data 
    */
-  static async create(data) {
+  static async createCharter(data) {
     try {
       const {
-        client_name,
-        client_email,
-        client_phone,
-        origin,
-        destination,
-        flight_date,
-        passengers,
-        aircraft_type,
-        notes
+        tipo_solicitud,
+        origen,
+        destino,
+        fecha_salida,
+        hora_salida,
+        fecha_regreso,
+        hora_regreso,
+        num_pasajeros,
+        peso_lbs,
+        volumen_m3,
+        tamaño_max_m,
+        info_adicional,
+        nombre,
+        compañia,
+        pais,
+        telefono,
+        email
       } = data;
 
       const [result] = await pool.query(
         `INSERT INTO charters 
-         (client_name, client_email, client_phone, origin, destination, flight_date, passengers, aircraft_type, notes, status) 
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [client_name, client_email, client_phone, origin, destination, flight_date, passengers, aircraft_type, notes, 'pending']
+         (tipo_solicitud, origen, destino, fecha_salida, hora_salida, fecha_regreso, hora_regreso, num_pasajeros, peso_lbs, volumen_m3, tamaño_max_m, info_adicional, nombre, compañia, pais, telefono, email, estado) 
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          tipo_solicitud,
+          origen,
+          destino,
+          fecha_salida,
+          hora_salida,
+          fecha_regreso || null,
+          hora_regreso || null,
+          num_pasajeros || null,
+          peso_lbs || null,
+          volumen_m3 || null,
+          tamaño_max_m || null,
+          info_adicional || null,
+          nombre,
+          compañia || null,
+          pais,
+          telefono,
+          email,
+          'pendiente'
+        ]
       );
 
-      return { id: result.insertId, ...data, status: 'pending' };
+      return { id: result.insertId, ...data, estado: 'pendiente' };
     } catch (error) {
-      console.error('Error en Charter.create:', error);
+      console.error('Error en Charter.createCharter:', error);
       throw error;
     }
   }
@@ -71,12 +98,12 @@ class Charter {
   /**
    * Actualizar estado o detalles de una operación charter
    * @param {number|string} id 
-   * @param {string} status ('pending', 'confirmed', 'in_flight', 'completed', 'cancelled')
+   * @param {string} estado ('pendiente', 'confirmado', 'en_vuelo', 'completado', 'cancelado')
    */
-  static async updateStatus(id, status) {
+  static async updateStatus(id, estado) {
     try {
-      await pool.query('UPDATE charters SET status = ? WHERE id = ?', [status, id]);
-      return { id, status };
+      await pool.query('UPDATE charters SET estado = ? WHERE id = ?', [estado, id]);
+      return { id, estado };
     } catch (error) {
       console.error('Error en Charter.updateStatus:', error);
       throw error;
