@@ -6,102 +6,76 @@
   <title><%= typeof title !== 'undefined' ? title : 'Sobre Nosotros & Historia | SkyMaster Aviation' %></title>
   <link rel="stylesheet" href="/css/styles.css?v=3.3">
 </head>
-<body class="about-page-body">
+<body class="about-page-body sm-sales-page">
 
   <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>
 
-  <!-- ========================================================
-     HERO PRINCIPAL A PANTALLA COMPLETA - IMAGEN COMPLETA DEL JEFE
-     (Abierta, Completa, Sin Contenedor, Integrada con el Header como en Imagen 1)
-     ======================================================== -->
-  <section class="about-hero-fullwidth" id="about-hero-section">
-    
-    <!-- Capa de Fondo: Foto Completa del Jefe (Ranier Garrido + Jet) con Parallax Suave -->
-    <div class="about-hero-bg-layer" id="boss-hero-parallax-layer">
-      <img src="/img/ranier_garrido_president.jpg" alt="Ranier Garrido - Presidente de Skymaster Group Inc" class="about-hero-full-img" id="president-boss-img">
-      <!-- Máscara de degradado elegante para contraste y legibilidad -->
-      <div class="about-hero-gradient-overlay"></div>
-    </div>
+  <!-- Hero Principal Estilo Unificado Sales con Foto Original de Ranier Garrido -->
+  <section class="sm-hero" id="about-hero-section" style="background-image: url('/img/ranier_garrido_president.jpg'); background-position: center 18%;">
+    <div class="sm-hero-overlay" style="background: rgba(15, 23, 42, 0.52);"></div>
+    <div class="sm-hero-inner">
+      <span class="sm-hero-badge" data-es="MÁS DE VEINTE AÑOS DE TRAYECTORIA EN AVIACIÓN" data-en="MORE THAN TWENTY YEARS OF AVIATION TRACK RECORD">
+        MÁS DE VEINTE AÑOS DE TRAYECTORIA EN AVIACIÓN
+      </span>
 
-    <!-- Contenido Superpuesto Integrado con Header (Ubicado en las Esquinas Inferiores) -->
-    <div class="about-hero-container">
-      
-      <!-- Fila Inferior en las dos esquinas: Ranier en esquina izquierda, Título en esquina derecha -->
-      <div class="about-hero-corners-row">
-        
-        <!-- Esquina Inferior Izquierda: Ficha flotante sobre Ranier (en el saco/tarmac, sin tapar rostro ni cuello) -->
-        <div class="about-hero-corner-left">
-          <div class="president-tag-floating">
-            <span class="president-tag-gold" data-es="NUESTRO PRESIDENTE" data-en="OUR PRESIDENT">NUESTRO PRESIDENTE</span>
-            <h2 class="president-tag-name">Ranier Garrido</h2>
-            <div class="president-tag-sub" data-es="MÁS DE 35 AÑOS DE EXPERIENCIA EN AVIACIÓN" data-en="35+ YEARS OF AVIATION EXPERIENCE">MÁS DE 35 AÑOS DE EXPERIENCIA EN AVIACIÓN</div>
-            <div class="president-tag-creds" data-es="PILOTO DE AEROLÍNEA • PILOTO CORPORATIVO • ASESOR AERONÁUTICO" data-en="AIRLINE PILOT • CORPORATE PILOT • AVIATION ADVISOR">PILOTO DE AEROLÍNEA • PILOTO CORPORATIVO • ASESOR AERONÁUTICO</div>
-          </div>
-        </div>
+      <h1 class="sm-hero-title" data-es="Acerca de Nosotros" data-en="About Us">
+        Acerca de Nosotros
+      </h1>
 
-        <!-- Esquina Inferior Derecha: Título limpio Acerca de Nosotros en la esquina -->
-        <div class="about-hero-corner-right">
-          <div class="about-hero-headline-clean">
-            <h1 class="about-main-title" data-es="ACERCA DE NOSOTROS" data-en="ABOUT US">ACERCA DE NOSOTROS</h1>
-            <div class="about-tagline-bar" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0.4rem;">
-              <span data-es="MÁS DE VEINTE AÑOS DE TRAYECTORIA EN AVIACIÓN" data-en="MORE THAN TWENTY YEARS OF AVIATION TRACK RECORD">MÁS DE VEINTE AÑOS DE TRAYECTORIA EN AVIACIÓN</span>
-            </div>
-            <p style="font-size: 0.92rem; color: #f8fafc; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.85); letter-spacing: 0.05em; margin: 0;"
-               data-es="EXPERIENCIA • INTEGRIDAD • RESULTADOS" data-en="EXPERIENCE • INTEGRITY • RESULTS">
-              EXPERIENCIA • INTEGRIDAD • RESULTADOS
-            </p>
-          </div>
-        </div>
+      <p class="sm-hero-subtitle" data-es="EXPERIENCIA • INTEGRIDAD • RESULTADOS — Soluciones globales para la aviación privada y corporativa desde 2003." data-en="EXPERIENCE • INTEGRITY • RESULTS — Global solutions for private and corporate aviation since 2003.">
+        EXPERIENCIA • INTEGRIDAD • RESULTADOS — Soluciones globales para la aviación privada y corporativa desde 2003.
+      </p>
 
+      <div class="sm-hero-actions">
+        <a href="/contact" class="sm-btn-primary" data-es="Contactar Asesoría" data-en="Contact Advisory">Contactar Asesoría</a>
+        <a href="#nuestro-presidente" class="sm-btn-secondary" data-es="Nuestro Presidente" data-en="Our President">Nuestro Presidente</a>
       </div>
 
-    </div>
-
-    <!-- Barra de Métricas Oficiales en la base del Hero (como en Imagen 1) -->
-    <div class="about-hero-metrics-bar">
-      <div class="metrics-official-grid hero-metrics-embedded">
-        
-        <!-- Métrica 1 -->
-        <div class="metric-official-item">
-          <div class="metric-official-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          </div>
-          <div class="metric-official-val" data-es="MÁS DE 20 AÑOS" data-en="20+ YEARS">MÁS DE 20 AÑOS</div>
-          <div class="metric-official-sub" data-es="TRAYECTORIA (DESDE 2003)" data-en="TRACK RECORD (SINCE 2003)">TRAYECTORIA (DESDE 2003)</div>
-        </div>
-
-        <!-- Métrica 2 -->
-        <div class="metric-official-item">
-          <div class="metric-official-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          </div>
-          <div class="metric-official-val" data-es="MÁS DE 35 AÑOS" data-en="35+ YEARS">MÁS DE 35 AÑOS</div>
-          <div class="metric-official-sub" data-es="DE EXPERIENCIA DE NUESTRO PRESIDENTE" data-en="PRESIDENT AVIATION EXPERIENCE">DE EXPERIENCIA DE NUESTRO PRESIDENTE</div>
-        </div>
-
-        <!-- Métrica 3 -->
-        <div class="metric-official-item">
-          <div class="metric-official-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          </div>
-          <div class="metric-official-val" data-es="ALCANCE GLOBAL" data-en="GLOBAL REACH">ALCANCE GLOBAL</div>
-          <div class="metric-official-sub" data-es="AVIACIÓN PRIVADA & CORPORATIVA" data-en="PRIVATE & CORPORATE AVIATION">AVIACIÓN PRIVADA & CORPORATIVA</div>
-        </div>
-
-        <!-- Métrica 4 -->
-        <div class="metric-official-item">
-          <div class="metric-official-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
-          </div>
-          <div class="metric-official-val" data-es="INTEGRIDAD" data-en="INTEGRITY">INTEGRIDAD</div>
-          <div class="metric-official-sub" data-es="ATENCIÓN Y ASESORÍA PERSONALIZADA" data-en="PERSONALIZED GUIDANCE & CARE">ATENCIÓN Y ASESORÍA PERSONALIZADA</div>
-        </div>
-
+      <div class="about-president-pill">
+        <span style="font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; color: #F59E0B; text-transform: uppercase;" data-es="NUESTRO PRESIDENTE" data-en="OUR PRESIDENT">NUESTRO PRESIDENTE</span>
+        <strong style="font-size: 1.05rem; font-weight: 800; color: #FFFFFF;">Ranier Garrido</strong>
+        <span style="font-size: 0.72rem; font-weight: 600; color: #E2E8F0; letter-spacing: 0.04em;" data-es="MÁS DE 35 AÑOS DE EXPERIENCIA EN AVIACIÓN • PILOTO DE AEROLÍNEA • PILOTO CORPORATIVO • ASESOR AERONÁUTICO" data-en="35+ YEARS OF AVIATION EXPERIENCE • AIRLINE PILOT • CORPORATE PILOT • AVIATION ADVISOR">MÁS DE 35 AÑOS DE EXPERIENCIA EN AVIACIÓN • PILOTO DE AEROLÍNEA • PILOTO CORPORATIVO • ASESOR AERONÁUTICO</span>
       </div>
     </div>
-
   </section>
+
+  <!-- Barra de Métricas Oficiales -->
+  <div class="about-metrics-strip">
+    <div class="metrics-official-grid hero-metrics-embedded">
+      <div class="metric-official-item">
+        <div class="metric-official-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <div class="metric-official-val" data-es="MÁS DE 20 AÑOS" data-en="20+ YEARS">MÁS DE 20 AÑOS</div>
+        <div class="metric-official-sub" data-es="TRAYECTORIA (DESDE 2003)" data-en="TRACK RECORD (SINCE 2003)">TRAYECTORIA (DESDE 2003)</div>
+      </div>
+
+      <div class="metric-official-item">
+        <div class="metric-official-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <div class="metric-official-val" data-es="MÁS DE 35 AÑOS" data-en="35+ YEARS">MÁS DE 35 AÑOS</div>
+        <div class="metric-official-sub" data-es="DE EXPERIENCIA DE NUESTRO PRESIDENTE" data-en="PRESIDENT AVIATION EXPERIENCE">DE EXPERIENCIA DE NUESTRO PRESIDENTE</div>
+      </div>
+
+      <div class="metric-official-item">
+        <div class="metric-official-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        </div>
+        <div class="metric-official-val" data-es="ALCANCE GLOBAL" data-en="GLOBAL REACH">ALCANCE GLOBAL</div>
+        <div class="metric-official-sub" data-es="AVIACIÓN PRIVADA & CORPORATIVA" data-en="PRIVATE & CORPORATE AVIATION">AVIACIÓN PRIVADA & CORPORATIVA</div>
+      </div>
+
+      <div class="metric-official-item">
+        <div class="metric-official-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+        </div>
+        <div class="metric-official-val" data-es="INTEGRIDAD" data-en="INTEGRITY">INTEGRIDAD</div>
+        <div class="metric-official-sub" data-es="ATENCIÓN Y ASESORÍA PERSONALIZADA" data-en="PERSONALIZED GUIDANCE & CARE">ATENCIÓN Y ASESORÍA PERSONALIZADA</div>
+      </div>
+    </div>
+  </div>
 
   <!-- Módulo Cardona - Información Institucional & Sobre Nosotros -->
   <main class="main-content" style="position: relative; z-index: 2;">
@@ -116,9 +90,9 @@
           <h2 style="font-size: 2.2rem; color: var(--text-main); font-weight: 900; margin: 0.2rem 0; line-height: 1.15;" data-es="Más de veinte años de trayectoria en aviación" data-en="More than twenty years of aviation track record">Más de veinte años de trayectoria en aviación</h2>
           <span style="font-size: 0.92rem; color: var(--primary-color); font-weight: 700; letter-spacing: 0.05em;" data-es="SOLUCIONES GLOBALES PARA LA AVIACIÓN PRIVADA Y CORPORATIVA" data-en="GLOBAL SOLUTIONS FOR PRIVATE AND CORPORATE AVIATION">SOLUCIONES GLOBALES PARA LA AVIACIÓN PRIVADA Y CORPORATIVA</span>
         </div>
-        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-          <a href="/contact" class="btn btn-gold" data-es="CONTACTAR ASESORÍA ✩" data-en="CONTACT ADVISORY ✩">CONTACTAR ASESORÍA ✩</a>
-          <a href="#nuestro-presidente" class="btn btn-outline" style="border-radius: var(--radius-pill);" data-es="NUESTRO PRESIDENTE" data-en="OUR PRESIDENT">NUESTRO PRESIDENTE</a>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="/contact" class="sm-btn-primary" data-es="Contactar Asesoría" data-en="Contact Advisory">Contactar Asesoría</a>
+          <a href="#nuestro-presidente" class="sm-btn-secondary" data-es="Nuestro Presidente" data-en="Our President">Nuestro Presidente</a>
         </div>
       </div>
 

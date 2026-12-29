@@ -82,12 +82,12 @@
   <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>
 
-    <main class="main-content flex-grow font-['Montserrat'] text-[#0F172A] bg-[#FFFFFF] w-full overflow-x-hidden">
+    <main style="padding: 0; max-width: none;" class="main-content flex-grow font-['Montserrat'] text-[#0F172A] bg-[#FFFFFF] w-full overflow-x-hidden">
 
       <!-- Banner Hero Principal -->
       <section
         style="background-image: url('/img/contact_tarmac.jpg'); background-size: cover; background-position: center;"
-        class="relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] -mt-10 pt-24 pb-20 md:pt-32 md:pb-28 px-6 text-center border-b border-[#E2E8F0] shadow-sm">
+        class="relative w-full pt-24 pb-20 md:pt-32 md:pb-28 px-6 text-center border-b border-[#E2E8F0] shadow-sm">
         <div aria-hidden="true" class="hero-tarmac-overlay absolute inset-0 pointer-events-none"></div>
         <div class="relative z-10 max-w-5xl mx-auto">
           <span
@@ -529,7 +529,7 @@
       <!-- SECCIÓN FORMULARIO 1: Vender Aeronave -->
       <section id="form-section"
         style="background-image: url('/img/card_sales.jpg'); background-size: cover; background-position: center;"
-        class="hidden w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] my-12 py-16 px-4 sm:px-6 border-y border-[#E2E8F0] relative overflow-hidden transition-all duration-500">
+        class="hidden w-full my-12 py-16 px-4 sm:px-6 border-y border-[#E2E8F0] relative overflow-hidden transition-all duration-500">
 
         <!-- Tarjeta Interna -->
         <form id="form-vender-aeronave" action="/sales/vender-aeronave" method="POST" enctype="multipart/form-data"
@@ -938,7 +938,7 @@
       <!-- SECCIÓN FORMULARIO 2: Vender Pieza / Repuesto -->
       <section id="form-section-pieza"
         style="background-image: url('/img/card_sales.jpg'); background-size: cover; background-position: center;"
-        class="hidden w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] my-12 py-16 px-4 sm:px-6 border-y border-[#E2E8F0] relative overflow-hidden transition-all duration-500">
+        class="hidden w-full my-12 py-16 px-4 sm:px-6 border-y border-[#E2E8F0] relative overflow-hidden transition-all duration-500">
 
         <!-- Tarjeta Interna -->
         <form id="form-vender-pieza" action="/sales/vender-pieza" method="POST" enctype="multipart/form-data"

@@ -6,26 +6,29 @@
   <title>Contacto | SkyMaster Aviation</title>
   <link rel="stylesheet" href="/css/styles.css?v=3.3">
 </head>
-<body class="contact-page-body">
+<body class="contact-page-body sm-sales-page">
 
   <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>
 
+  <!-- Hero Principal Estilo Unificado Sales con Foto Original de Contacto -->
+  <section class="sm-hero" style="background-image: url('/img/skymaster_g700_clouds.jpg'); background-position: center 25%;">
+    <div class="sm-hero-overlay"></div>
+    <div class="sm-hero-inner">
+      <span class="sm-hero-badge" data-es="SKYMASTER FLIGHT OPS" data-en="SKYMASTER FLIGHT OPS">
+        SKYMASTER FLIGHT OPS
+      </span>
+      <h1 class="sm-hero-title" data-es="Atención Ejecutiva & Central de Operaciones 24/7" data-en="Executive Service & Flight Ops 24/7">
+        Atención Ejecutiva & Central de Operaciones 24/7
+      </h1>
+      <p class="sm-hero-subtitle" data-es="Póngase en contacto directo con nuestros asesores de venta de aeronaves, coordinadores de vuelos charter o soporte AOG. Estamos a su servicio los 365 días del año." data-en="Contact our aircraft sales advisors, charter flight dispatchers or AOG support directly. Available 365 days a year.">
+        Póngase en contacto directo con nuestros asesores de venta de aeronaves, coordinadores de vuelos charter o soporte AOG. Estamos a su servicio los 365 días del año.
+      </p>
+    </div>
+  </section>
+
   <!-- Módulo Cardona - Atención Ejecutiva & Contacto Directo -->
   <main class="main-content">
-
-    <!-- Hero Abierto de Contacto sobre el fondo aéreo (sin tarjeta oscura) -->
-    <section class="contact-hero-open">
-      <div class="hero-cockpit-content">
-        <span class="contact-hero-eyebrow" data-es="SKYMASTER FLIGHT OPS" data-en="SKYMASTER FLIGHT OPS">SKYMASTER FLIGHT OPS</span>
-        <h1 class="hero-cockpit-title" data-es="Atención Ejecutiva & Central de Operaciones 24/7" data-en="Executive Service & Flight Ops 24/7">
-          Atención Ejecutiva & Central de Operaciones 24/7
-        </h1>
-        <p class="hero-cockpit-sub" data-es="Póngase en contacto directo con nuestros asesores de venta de aeronaves, coordinadores de vuelos charter o soporte AOG. Estamos a su servicio los 365 días del año." data-en="Contact our aircraft sales advisors, charter flight dispatchers or AOG support directly. Available 365 days a year.">
-          Póngase en contacto directo con nuestros asesores de venta de aeronaves, coordinadores de vuelos charter o soporte AOG. Estamos a su servicio los 365 días del año.
-        </p>
-      </div>
-    </section>
 
     <!-- Alerta de Confirmación de Mensaje Enviado -->
     <% if (typeof successMessage !== 'undefined' && successMessage) { %>
@@ -100,8 +103,8 @@
 
           <div class="contact-submit-row">
             <p style="font-size: 0.78rem; color: var(--text-dim);" data-es="🔒 Sus datos están resguardados bajo política de confidencialidad estricta." data-en="🔒 Your data is protected under strict confidentiality policy.">🔒 Sus datos están resguardados bajo política de confidencialidad estricta.</p>
-            <button type="submit" class="btn btn-primary btn-publish-submit" data-es="ENVIAR MENSAJE EJECUTIVO ✩" data-en="SUBMIT EXECUTIVE INQUIRY ✩">
-              ENVIAR MENSAJE EJECUTIVO ✩
+            <button type="submit" class="sm-btn-primary" data-es="Enviar Mensaje Ejecutivo" data-en="Submit Executive Inquiry">
+              Enviar Mensaje Ejecutivo
             </button>
           </div>
         </form>
@@ -127,7 +130,7 @@
           <p style="font-size: 0.95rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.75rem;">
             <a href="tel:+582125550190">+58 (212) 555-0190</a> (Vzla Operations)
           </p>
-          <a href="https://wa.me/18005550199" target="_blank" class="btn btn-gold btn-sm" style="width: 100%; border-radius: var(--radius-sm);" data-es="💬 CHAT WHATSAPP DIRECTO" data-en="💬 DIRECT WHATSAPP CHAT">💬 CHAT WHATSAPP DIRECTO</a>
+          <a href="https://wa.me/18005550199" target="_blank" class="sm-btn-secondary" style="width: 100%;" data-es="💬 Chat WhatsApp Directo" data-en="💬 Direct WhatsApp Chat">💬 Chat WhatsApp Directo</a>
         </div>
 
         <!-- Canales de Correo Electrónico -->

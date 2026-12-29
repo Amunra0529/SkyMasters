@@ -1226,29 +1226,25 @@
     }
 
     /* ========================================================
-       HERO FULL-WIDTH CON IMAGEN DE CHARTERS (LIGHT TRANSITION)
+       HERO FULL-WIDTH CON IMAGEN DE CHARTERS (ESTILO UNIFICADO SALES)
        ======================================================== */
     .charters-hero-full {
       position: relative;
       width: 100%;
-      min-height: 460px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #0F172A url('/img/jet_dusk_backdrop.jpg') center 40% / cover no-repeat;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid #E2E8F0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
       overflow: hidden;
-      margin-bottom: 2.25rem;
+      margin: 0 0 2rem 0;
     }
 
     .charters-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg,
-          rgba(15, 23, 42, 0.68) 0%,
-          rgba(15, 23, 42, 0.52) 55%,
-          rgba(15, 23, 42, 0.78) 92%,
-          rgba(15, 23, 42, 0.88) 100%);
+      background: rgba(15, 23, 42, 0.45);
       pointer-events: none;
       z-index: 1;
     }
@@ -1256,59 +1252,65 @@
     .charters-hero-content {
       position: relative;
       z-index: 2;
-      max-width: 880px;
-      padding: 5.5rem 1.5rem 4.5rem;
+      max-width: 64rem;
+      padding: 6rem 1.5rem 5rem;
       text-align: center;
       margin: 0 auto;
     }
 
-    .charters-hero-content .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.4rem 1.25rem;
-      background: var(--accent-gold-token);
-      border: 1px solid var(--accent-gold-token);
-      color: var(--text-primary);
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 1.4rem;
-      border-radius: var(--radius-full);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+    @media (min-width: 768px) {
+      .charters-hero-content {
+        padding: 8rem 1.5rem 7rem;
+      }
     }
 
-    /* Enlace para bajar a cotización */
+    .charters-hero-content .hero-badge {
+      display: inline-block;
+      padding: 0.375rem 1rem;
+      background: #EFF6FF;
+      border: 1px solid #E2E8F0;
+      color: #2563EB;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0;
+      border-radius: 9999px;
+      box-shadow: none;
+    }
+
+    /* Botón principal estilo Sales para bajar a cotización */
     .hero-scroll-cue {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      justify-content: center;
+      gap: 0.5rem;
       color: #FFFFFF;
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       text-decoration: none;
-      margin-top: 1.75rem;
-      padding: 0.4rem 0.85rem;
-      background: rgba(15, 23, 42, 0.45) !important;
-      border: 1px solid rgba(255, 255, 255, 0.28) !important;
-      border-radius: var(--radius-full);
-      backdrop-filter: blur(4px);
+      margin-top: 2rem;
+      padding: 0.875rem 1.5rem;
+      background: #2563EB !important;
+      border: 1px solid #2563EB !important;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.15);
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .hero-scroll-cue:hover {
-      background: var(--brand-primary) !important;
-      border-color: var(--brand-primary) !important;
+      background: #1D4ED8 !important;
+      border-color: #1D4ED8 !important;
       color: #FFFFFF;
-      transform: translateY(2px);
+      transform: translateY(-1px);
     }
 
     .hero-scroll-cue .scroll-cue-arrow {
-      color: var(--accent-gold-token);
-      font-size: 1.15rem;
+      color: #FFFFFF;
+      font-size: 0.95rem;
       line-height: 1;
       display: inline-block;
       animation: cueBounce 2s infinite ease-in-out;
@@ -1326,41 +1328,98 @@
       }
 
       50% {
-        transform: translateY(4px);
+        transform: translateY(3px);
       }
     }
 
     .charters-hero-content .hero-title {
-      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.875rem;
       font-weight: 800;
       color: #FFFFFF;
-      margin-bottom: 1.25rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0;
       line-height: 1.15;
-      text-shadow: 0 3px 16px rgba(15, 23, 42, 0.55);
-      letter-spacing: -0.02em;
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.6);
+      letter-spacing: -0.025em;
+    }
+
+    @media (min-width: 768px) {
+      .charters-hero-content .hero-title {
+        font-size: 3rem;
+      }
     }
 
     .charters-hero-content .hero-subtitle {
-      font-size: 1.12rem;
-      color: #F1F5F9;
-      max-width: 780px;
-      margin: 0 auto;
-      line-height: 1.6;
-      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.65);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.875rem;
+      color: #FFFFFF;
+      max-width: 42rem;
+      margin: 1rem auto 0;
+      font-weight: 400;
+      line-height: 1.625;
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.6);
     }
 
-    /* Superficies claras para tarjetas base */
+    @media (min-width: 768px) {
+      .charters-hero-content .hero-subtitle {
+        font-size: 1.125rem;
+      }
+    }
+
+    /* Superficies y formas alineadas a Sales */
+    body.charters-page .booking-terminal {
+      border-radius: 1rem !important;
+      border: 1px solid #E2E8F0 !important;
+      border-top: 3px solid #2563EB !important;
+    }
+
+    body.charters-page .fleet-card,
     body.charters-page .card {
-      background: var(--bg-main) !important;
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-subtle);
-      color: var(--text-primary);
+      background: #FFFFFF !important;
+      border: 1px solid #E2E8F0 !important;
+      border-radius: 1rem !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      color: #0F172A;
     }
 
+    body.charters-page .fleet-card:hover,
     body.charters-page .card:hover {
-      background: var(--bg-main) !important;
-      border-color: #CBD5E1;
-      box-shadow: var(--shadow-elevated);
+      border-color: #2563EB !important;
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    body.charters-page .section-badge,
+    body.charters-page .terminal-badge {
+      background: #EFF6FF !important;
+      color: #2563EB !important;
+      border: 1px solid #E2E8F0 !important;
+      border-radius: 9999px !important;
+      font-size: 0.75rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.1em !important;
+      padding: 0.375rem 1rem !important;
+    }
+
+    body.charters-page .fleet-header h2,
+    body.charters-page .terminal-title {
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 1.875rem !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.025em !important;
+      color: #0F172A !important;
+    }
+
+    body.charters-page .fleet-header p,
+    body.charters-page .terminal-subtitle {
+      font-size: 0.95rem !important;
+      color: #64748B !important;
+    }
+
+    body.charters-page input,
+    body.charters-page select,
+    body.charters-page textarea {
+      border-radius: 0.75rem !important;
     }
 
     body.charters-page #cotizador .card {
@@ -1928,7 +1987,7 @@
   </style>
 </head>
 
-<body class="charters-page">
+<body class="charters-page sm-sales-page">
 
   <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>

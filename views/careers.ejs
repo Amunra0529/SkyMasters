@@ -93,16 +93,17 @@
       transform: translateY(-2px);
     }
 
-    /* ── HERO PRINCIPAL — Foto original + overlay oscuro + header transparente ── */
+    /* ── HERO PRINCIPAL — Foto original (/img/card_crew.jpg) + estilo unificado Sales ── */
     .careers-hero-full {
       position: relative;
       width: 100%;
-      min-height: 640px;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
       background-color: #0F172A;
-      border-bottom: 1px solid var(--c-border);
+      border-bottom: 1px solid #E2E8F0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
     }
 
     .careers-hero-bg {
@@ -111,115 +112,145 @@
       background-image: url('/img/card_crew.jpg');
       background-size: cover;
       background-position: center 30%;
-      transform: scale(1.04);
       transition: transform 8s ease;
     }
 
-    .careers-hero-full:hover .careers-hero-bg {
-      transform: scale(1);
-    }
-
-    /* Overlay original para conservar los colores y contraste de la foto */
     .careers-hero-overlay {
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(to right, rgba(15, 15, 15, 0.4) 0%, rgba(15, 15, 15, 0.3) 52%, rgba(15, 15, 15, 0.1) 100%),
-        linear-gradient(to top, rgba(15, 15, 15, 0.4) 0%, transparent 2%);
-    }
-
-    /* Línea dorada lateral */
-    .careers-hero-full::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: linear-gradient(to bottom, transparent, var(--c-gold) 30%, var(--c-gold) 70%, transparent);
-      z-index: 3;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 1;
     }
 
     .careers-hero-inner {
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 1380px;
+      max-width: 64rem;
       margin: 0 auto;
-      padding: 8.5rem 2.5rem 4rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      align-items: flex-end;
-      gap: 3rem;
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
     }
 
+    @media (min-width: 768px) {
+      .careers-hero-inner {
+        padding: 8rem 1.5rem 7rem;
+      }
+    }
 
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      display: inline-block;
+      background: #EFF6FF;
+      border: 1px solid #E2E8F0;
+      border-radius: 9999px;
+      padding: 0.375rem 1rem;
+      margin-bottom: 0;
     }
 
     .hero-eyebrow-line {
-      width: 36px;
-      height: 2px;
-      background: var(--c-gold);
+      display: none;
     }
 
     .hero-eyebrow-text {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--c-gold);
+      color: #2563EB;
     }
 
     .careers-hero-title {
-      font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+      font-size: 1.875rem;
       font-weight: 800;
-      font-family: var(--font-display);
+      font-family: 'Montserrat', sans-serif;
       color: #FFFFFF;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-top: 1.25rem;
+      margin-bottom: 0;
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.6);
+    }
+
+    @media (min-width: 768px) {
+      .careers-hero-title {
+        font-size: 3rem;
+      }
+    }
+
+    .careers-hero-title br {
+      display: none;
     }
 
     .careers-hero-title em {
       font-style: normal;
-      color: var(--c-gold);
+      color: #FFFFFF;
     }
 
     .careers-hero-desc {
-      font-size: 0.97rem;
-      color: rgba(248, 250, 252, 0.82);
-      line-height: 1.75;
-      max-width: 520px;
-      margin-bottom: 2.5rem;
+      font-size: 0.875rem;
+      color: #FFFFFF;
+      line-height: 1.625;
+      max-width: 42rem;
+      margin: 1rem auto 0;
       font-weight: 400;
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.6);
+    }
+
+    @media (min-width: 768px) {
+      .careers-hero-desc {
+        font-size: 1.125rem;
+      }
     }
 
     .hero-cta-row {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      justify-content: center;
+      gap: 1rem;
       flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .careers-hero-full .btn-primary {
+      padding: 0.875rem 1.5rem !important;
+      background: #2563EB !important;
+      color: #FFFFFF !important;
+      border: 1px solid #2563EB !important;
+      border-radius: 0.75rem !important;
+      font-size: 0.75rem !important;
+      font-weight: 800 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.05em !important;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.15) !important;
+    }
+
+    .careers-hero-full .btn-primary:hover {
+      background: #1D4ED8 !important;
+      border-color: #1D4ED8 !important;
     }
 
     .hero-cta-link {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      padding: 0.875rem 1.5rem;
+      background: #EFF6FF !important;
+      color: #2563EB !important;
+      border: 1px solid #E2E8F0 !important;
+      border-radius: 0.75rem !important;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: rgba(248, 250, 252, 0.82);
-      transition: color 0.25s;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      transition: all 0.25s ease;
     }
 
     .hero-cta-link:hover {
-      color: var(--c-gold);
+      background: #1D4ED8 !important;
+      border-color: #1D4ED8 !important;
+      color: #FFFFFF !important;
     }
 
     .hero-cta-link svg {
@@ -227,19 +258,19 @@
       height: 14px;
     }
 
-    /* ── SISTEMA DE TABS ── */
+    /* ── SISTEMA DE TABS (ESTILO PÍLDORAS DE SALES) ── */
     .careers-tabs-bar {
       position: sticky;
-      top: 92px;
+      top: 86px;
       z-index: 90;
-      background: var(--c-bg);
-      border-bottom: 1px solid var(--c-border);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-      padding: 0 2rem;
+      background: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      padding: 0.85rem 1.5rem;
       display: flex;
-      align-items: stretch;
+      align-items: center;
       justify-content: center;
-      gap: 0;
+      gap: 0.5rem;
       overflow-x: auto;
       -ms-overflow-style: none;
       scrollbar-width: none;
@@ -252,37 +283,55 @@
     .ctab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.95rem 1.75rem;
-      font-size: 0.73rem;
+      gap: 0.5rem;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--c-text-sec);
+      letter-spacing: 0.02em;
+      color: #64748B;
       white-space: nowrap;
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.65rem;
       cursor: pointer;
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
-      font-family: var(--font-sans);
+      transition: all 0.2s ease;
+      font-family: 'Montserrat', sans-serif;
     }
 
     .ctab-btn svg {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
     }
 
     .ctab-btn:hover:not(.active) {
-      color: var(--c-text);
-      background: var(--c-bg-alt);
+      color: #FFFFFF;
+      background: #1D4ED8;
+      border-color: #1D4ED8;
     }
 
     .ctab-btn.active {
-      color: var(--c-primary);
-      border-bottom-color: var(--c-primary);
-      background: var(--c-bg-soft);
+      color: #FFFFFF;
+      border-color: #2563EB;
+      background: #2563EB;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Alinear tarjetas, inputs y botones internos de Careers con Sales */
+    .ctab-panel .vacancy-card,
+    .ctab-panel .benefit-card,
+    .ctab-panel .process-card,
+    .ctab-panel .form-card,
+    .ctab-panel .apply-form-card {
+      border-radius: 1rem !important;
+      border-color: #E2E8F0 !important;
+    }
+
+    .ctab-panel input,
+    .ctab-panel select,
+    .ctab-panel textarea,
+    .ctab-panel .btn-primary,
+    .ctab-panel .btn-secondary {
+      border-radius: 0.75rem !important;
     }
 
     /* Paneles de tab: ocultos por defecto */
@@ -2002,7 +2051,7 @@
       }
 
       .careers-hero-inner {
-        padding: 6.5rem 1.25rem 3rem;
+        padding: 5rem 1.25rem 4rem;
       }
 
       .vac-card-media {
@@ -2045,7 +2094,7 @@
   </style>
 </head>
 
-<body class="is-index-page">
+<body class="careers-page sm-sales-page">
 
   <%- include('partials/navbar') %>
 
@@ -2088,7 +2137,7 @@
               </svg>
               Ver Vacantes
             </button>
-            <button class="hero-cta-link" style="background:none; border:none; cursor:pointer;"
+            <button class="hero-cta-link" style="cursor:pointer;"
               onclick="document.getElementById('tab-postular').click(); document.querySelector('.careers-tabs-bar').scrollIntoView({behavior: 'smooth'})">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">

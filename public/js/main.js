@@ -127,13 +127,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================
-  // 3. Navbar Transparente para Index, About y Contact
+  // 3. Navbar Transparente exclusivo para Index
   // ========================================================
   const needsTransparentNavbar =
     document.body.classList.contains('index-white-bg') ||
-    document.body.classList.contains('is-index-page') ||
-    document.body.classList.contains('about-page-body') ||
-    document.body.classList.contains('contact-page-body');
+    document.body.classList.contains('is-index-page');
   const publicNavbar = document.querySelector('.skymaster-navbar');
 
   if (needsTransparentNavbar && publicNavbar) {
