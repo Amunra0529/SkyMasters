@@ -225,44 +225,7 @@ nav {
   border-color: rgba(245, 158, 11, 0.5);
 }
 
-/* Modo Transparente exclusivo del Index */
-body.is-index-page .skymaster-navbar,
-body.index-white-bg .skymaster-navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-  background-color: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
-  box-shadow: none !important;
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(0px);
-  transition: background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
-              border-color 0.4s ease,
-              box-shadow 0.4s ease,
-              backdrop-filter 0.4s ease;
-}
-
-body.is-index-page .skymaster-navbar.navbar-scrolled,
-body.index-white-bg .skymaster-navbar.navbar-scrolled {
-  background-color: #070d1e !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-body.is-index-page .skymaster-navbar .nav-links a,
-body.index-white-bg .skymaster-navbar .nav-links a {
-  color: rgba(248, 250, 252, 0.92);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-}
-
-body.is-index-page .skymaster-navbar.navbar-scrolled .nav-links a,
-body.index-white-bg .skymaster-navbar.navbar-scrolled .nav-links a {
-  text-shadow: none;
-}
+/* Navbar siempre sólido en color base (#070d1e) en todas las páginas, incluido el Index */
 
 .nav-actions {
   display: flex;
@@ -1675,13 +1638,13 @@ body.index-white-bg {
 .hero-ref-banner {
   position: relative;
   width: 100%;
-  min-height: 480px;
+  min-height: 440px;
   background: url('/img/hero_runway.jpg') center center / cover no-repeat;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8.5rem 1.5rem 2.5rem;
+  padding: 4rem 1.5rem 2.5rem;
   overflow: hidden;
 }
 

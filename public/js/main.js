@@ -127,27 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================
-  // 3. Navbar Transparente exclusivo para Index
-  // ========================================================
-  const needsTransparentNavbar =
-    document.body.classList.contains('index-white-bg') ||
-    document.body.classList.contains('is-index-page');
-  const publicNavbar = document.querySelector('.skymaster-navbar');
-
-  if (needsTransparentNavbar && publicNavbar) {
-    const onScrollNavbar = () => {
-      if (window.scrollY > 35) {
-        publicNavbar.classList.add('navbar-scrolled');
-      } else {
-        publicNavbar.classList.remove('navbar-scrolled');
-      }
-    };
-    window.addEventListener('scroll', onScrollNavbar, { passive: true });
-    onScrollNavbar();
-  }
-
-  // ========================================================
-  // 4. Animación suave de paralaje en Hero de Sobre Nosotros
+  // 3. Animación suave de paralaje en Hero de Sobre Nosotros
   // ========================================================
   const bossBgLayer =
     document.getElementById('boss-hero-parallax-layer') ||
