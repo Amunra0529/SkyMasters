@@ -4,176 +4,508 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contacto | SkyMaster Aviation</title>
-  <link rel="stylesheet" href="/css/styles.css?v=3.3">
+  <link rel="stylesheet" href="/css/styles.css?v=4.0">
+  <style>
+    /* ============================================================
+       CONTACTO — Diseño Moderno Bento (Alineado a Sales)
+       ============================================================ */
+    .contact-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4.5rem;
+    }
+
+    .contact-success-banner {
+      margin-bottom: 2rem;
+      padding: 1.15rem 1.4rem;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      color: #0F172A;
+    }
+
+    .contact-success-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 0.75rem;
+      background: #16A34A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-bento {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* Tarjeta del Formulario */
+    .contact-form-panel {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1.25rem;
+      padding: 2.25rem;
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.07);
+    }
+
+    .contact-panel-head {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .contact-eyebrow {
+      display: inline-block;
+      background: #EFF6FF;
+      color: #2563EB;
+      border: 1px solid #E2E8F0;
+      border-radius: 9999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-panel-head h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-panel-head p {
+      font-size: 0.86rem;
+      color: #64748B;
+      margin-top: 0.35rem;
+    }
+
+    .c-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+
+    .c-field {
+      margin-bottom: 1.1rem;
+    }
+
+    .c-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0F172A;
+      margin-bottom: 0.45rem;
+    }
+
+    .c-input,
+    .c-select,
+    .c-textarea {
+      width: 100%;
+      background: #F8FAFC;
+      color: #0F172A;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      padding: 0.72rem 0.95rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .c-input:focus,
+    .c-select:focus,
+    .c-textarea:focus {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      outline: none;
+    }
+
+    .c-file-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.82rem;
+      color: #64748B;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .c-file-box:hover {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #2563EB;
+    }
+
+    .c-file-trigger {
+      background: #FFFFFF;
+      color: #2563EB;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .c-submit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .c-privacy {
+      font-size: 0.75rem;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Panel Lateral Moderno Unificado (Central de Despacho) */
+    .contact-dispatch-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.07);
+    }
+
+    .dispatch-header {
+      background: #070d1e;
+      padding: 1.65rem 1.75rem;
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .dispatch-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.75rem;
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #86EFAC;
+      margin-bottom: 0.85rem;
+    }
+
+    .dispatch-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px #4ADE80;
+    }
+
+    .dispatch-header h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 0.35rem;
+    }
+
+    .dispatch-header p {
+      font-size: 0.8rem;
+      color: #94A3B8;
+      line-height: 1.55;
+    }
+
+    .dispatch-body {
+      padding: 1.65rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .dispatch-block-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748B;
+      margin-bottom: 0.65rem;
+    }
+
+    .dispatch-phone-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.95rem;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      margin-bottom: 0.55rem;
+      transition: all 0.2s ease;
+    }
+
+    .dispatch-phone-link:hover {
+      border-color: #2563EB;
+      background: #EFF6FF;
+    }
+
+    .dispatch-phone-num {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .dispatch-phone-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #2563EB;
+      text-transform: uppercase;
+    }
+
+    .dispatch-emails {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .dispatch-emails li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .dispatch-emails li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .dispatch-emails strong {
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .dispatch-emails a {
+      color: #2563EB;
+      font-weight: 600;
+    }
+
+    .dispatch-emails a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 960px) {
+      .contact-bento {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .c-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .contact-form-panel {
+        padding: 1.4rem;
+      }
+      .c-submit-bar .sm-btn-primary {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body class="contact-page-body sm-sales-page">
 
-  <!-- Inclusión de Barra de Navegación Pública -->
   <%- include('partials/navbar') %>
 
-  <!-- Hero Principal Estilo Unificado Sales con Foto Original de Contacto -->
+  <!-- HERO MODERNO CON FOTO ORIGINAL DE CONTACTO Y DESVANECIDO SUAVE -->
   <section class="sm-hero" style="background-image: url('/img/skymaster_g700_clouds.jpg'); background-position: center 25%;">
     <div class="sm-hero-overlay"></div>
     <div class="sm-hero-inner">
-      <span class="sm-hero-badge" data-es="SKYMASTER FLIGHT OPS" data-en="SKYMASTER FLIGHT OPS">
-        SKYMASTER FLIGHT OPS
+      <span class="sm-hero-badge" data-es="SKYMASTER FLIGHT OPS • 24/7" data-en="SKYMASTER FLIGHT OPS • 24/7">
+        SKYMASTER FLIGHT OPS • 24/7
       </span>
-      <h1 class="sm-hero-title" data-es="Atención Ejecutiva & Central de Operaciones 24/7" data-en="Executive Service & Flight Ops 24/7">
-        Atención Ejecutiva & Central de Operaciones 24/7
+      <h1 class="sm-hero-title" data-es="Atención Ejecutiva & Contacto Directo" data-en="Executive Service & Direct Contact">
+        Atención Ejecutiva & Contacto Directo
       </h1>
-      <p class="sm-hero-subtitle" data-es="Póngase en contacto directo con nuestros asesores de venta de aeronaves, coordinadores de vuelos charter o soporte AOG. Estamos a su servicio los 365 días del año." data-en="Contact our aircraft sales advisors, charter flight dispatchers or AOG support directly. Available 365 days a year.">
-        Póngase en contacto directo con nuestros asesores de venta de aeronaves, coordinadores de vuelos charter o soporte AOG. Estamos a su servicio los 365 días del año.
+      <p class="sm-hero-subtitle"
+         data-es="Comuníquese directamente con nuestros asesores de aeronaves, coordinadores de vuelos chárter o soporte técnico AOG los 365 días del año."
+         data-en="Connect directly with our aircraft sales advisors, private charter dispatchers, or AOG technical support 365 days a year.">
+        Comuníquese directamente con nuestros asesores de aeronaves, coordinadores de vuelos chárter o soporte técnico AOG los 365 días del año.
       </p>
     </div>
   </section>
 
-  <!-- Módulo Cardona - Atención Ejecutiva & Contacto Directo -->
-  <main class="main-content">
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contact-wrap">
 
-    <!-- Alerta de Confirmación de Mensaje Enviado -->
     <% if (typeof successMessage !== 'undefined' && successMessage) { %>
-      <div style="margin-bottom: 2.5rem; padding: 1.25rem 1.5rem; background: var(--bg-success-soft); border: 1px solid var(--status-success); border-radius: var(--radius-md); display: flex; align-items: center; gap: 1rem; color: var(--text-main);">
-        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--status-success); display: flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0;">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <div class="contact-success-banner">
+        <div class="contact-success-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
         <div>
-          <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--status-success); margin-bottom: 0.2rem;" data-es="¡Mensaje Enviado Exitosamente!" data-en="Message Sent Successfully!">¡Mensaje Enviado Exitosamente!</h4>
-          <p style="font-size: 0.9rem; color: var(--text-main);"><%= successMessage %></p>
+          <strong style="display: block; font-size: 0.92rem; color: #15803D;" data-es="¡Mensaje Enviado Exitosamente!" data-en="Message Sent Successfully!">¡Mensaje Enviado Exitosamente!</strong>
+          <span style="font-size: 0.84rem; color: #334155;"><%= successMessage %></span>
         </div>
       </div>
     <% } %>
 
-    <!-- Secciones Principales: Formulario Alto Contraste + Info Directa -->
-    <div class="contact-main-grid">
+    <div class="contact-bento">
 
-      <!-- Formulario de Contacto -->
-      <div class="card contact-form-card" style="padding: 2.5rem; background: var(--bg-main); border-color: var(--border-color);">
-        <div style="margin-bottom: 1.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
-          <span class="catalog-card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;" data-es="ATENCIÓN DIRECTA" data-en="DIRECT INQUIRY">ATENCIÓN DIRECTA</span>
-          <h2 style="font-size: 1.8rem; color: var(--text-main); font-weight: 800;" data-es="Formulario de Solicitud Ejecutiva" data-en="Executive Request Form">Formulario de Solicitud Ejecutiva</h2>
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;" data-es="Complete sus datos y un asesor de SkyMaster le contactará en menos de 15 minutos." data-en="Fill in your details and a SkyMaster advisor will contact you within 15 minutes.">Complete sus datos y un asesor de SkyMaster le contactará en menos de 15 minutos.</p>
+      <!-- Columna Izquierda: Formulario Moderno -->
+      <section class="contact-form-panel">
+        <div class="contact-panel-head">
+          <span class="contact-eyebrow" data-es="Atención Directa" data-en="Direct Inquiry">Atención Directa</span>
+          <h2 data-es="Envíenos su Solicitud" data-en="Send Us Your Inquiry">Envíenos su Solicitud</h2>
+          <p data-es="Complete sus datos y un asesor ejecutivo de SkyMaster responderá en menos de 15 minutos." data-en="Complete your details and a SkyMaster executive advisor will reply within 15 minutes.">
+            Complete sus datos y un asesor ejecutivo de SkyMaster responderá en menos de 15 minutos.
+          </p>
         </div>
 
         <form action="/contact" method="POST" id="contact-form" enctype="multipart/form-data">
-          <div class="form-row-2col">
-            <div class="form-group">
-              <label for="name" class="form-label" data-es="Nombre y Apellido *" data-en="Full Name *">Nombre y Apellido *</label>
-              <input type="text" id="name" name="name" class="form-input-dark" placeholder="Ej. Carlos Mendoza" required>
+          <div class="c-grid-2">
+            <div class="c-field">
+              <label for="name" class="c-label" data-es="Nombre y Apellido *" data-en="Full Name *">Nombre y Apellido *</label>
+              <input type="text" id="name" name="name" class="c-input" placeholder="Ej. Carlos Mendoza" required>
             </div>
-            <div class="form-group">
-              <label for="email" class="form-label" data-es="Correo Electrónico Corporativo *" data-en="Corporate Email *">Correo Electrónico Corporativo *</label>
-              <input type="email" id="email" name="email" class="form-input-dark" placeholder="carlos@empresa.com" required>
+            <div class="c-field">
+              <label for="email" class="c-label" data-es="Correo Corporativo *" data-en="Corporate Email *">Correo Corporativo *</label>
+              <input type="email" id="email" name="email" class="c-input" placeholder="carlos@empresa.com" required>
             </div>
           </div>
 
-          <div class="form-row-2col">
-            <div class="form-group">
-              <label for="phone" class="form-label" data-es="Teléfono de Contacto *" data-en="Contact Phone *">Teléfono de Contacto *</label>
-              <input type="tel" id="phone" name="phone" class="form-input-dark" placeholder="+1 (800) 555-0199" required>
+          <div class="c-grid-2">
+            <div class="c-field">
+              <label for="phone" class="c-label" data-es="Teléfono *" data-en="Phone *">Teléfono *</label>
+              <input type="tel" id="phone" name="phone" class="c-input" placeholder="+1 (800) 555-0199" required>
             </div>
-            <div class="form-group">
-              <label for="subject" class="form-label" data-es="Área o Tipo de Consulta *" data-en="Inquiry Department *">Área o Tipo de Consulta *</label>
-              <select id="subject" name="subject" class="filter-select" style="width: 100%; padding: 0.7rem 0.9rem;" required>
+            <div class="c-field">
+              <label for="subject" class="c-label" data-es="Departamento *" data-en="Department *">Departamento *</label>
+              <select id="subject" name="subject" class="c-select" required>
                 <option value="" disabled selected data-es="Seleccione departamento..." data-en="Select department...">Seleccione departamento...</option>
                 <option value="Venta de Aeronaves" data-es="Adquisición / Venta de Aeronave" data-en="Aircraft Acquisition / Sale">Adquisición / Venta de Aeronave</option>
-                <option value="Vuelos Charter Privados" data-es="Cotización de Vuelo Charter Privado" data-en="Private Charter Quote">Cotización de Vuelo Charter Privado</option>
+                <option value="Vuelos Charter Privados" data-es="Cotización de Vuelo Chárter" data-en="Private Charter Quote">Cotización de Vuelo Chárter</option>
                 <option value="Partes y Turbinas" data-es="Repuestos, Turbinas & Soporte AOG" data-en="Parts, Turbines & AOG Support">Repuestos, Turbinas & Soporte AOG</option>
-                <option value="Consultoria" data-es="Consultoría & Auditoría Aeronáutica" data-en="Aviation Consulting & Audit">Consultoría & Auditoría Aeronáutica</option>
+                <option value="Consultoria" data-es="Consultoría Aeronáutica" data-en="Aviation Consulting">Consultoría Aeronáutica</option>
                 <option value="Bolsa de Trabajo" data-es="Bolsa de Trabajo & Talento" data-en="Careers & Talent">Bolsa de Trabajo & Talento</option>
-                <option value="Otra Consulta" data-es="Otra Consulta General" data-en="Other General Inquiry">Otra Consulta General</option>
+                <option value="Otra Consulta" data-es="Otra Consulta" data-en="Other Inquiry">Otra Consulta</option>
               </select>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="message" class="form-label" data-es="Detalle de la Solicitud *" data-en="Inquiry Details *">Detalle de la Solicitud *</label>
-            <textarea id="message" name="message" class="form-input-dark" rows="4" placeholder="Escriba los detalles de su requerimiento (itinerarios, modelos de aeronave, matrículas, etc.)..." required></textarea>
+          <div class="c-field">
+            <label for="message" class="c-label" data-es="Detalle de la Solicitud *" data-en="Request Details *">Detalle de la Solicitud *</label>
+            <textarea id="message" name="message" class="c-textarea" rows="4" placeholder="Indique itinerarios, modelo de aeronave, repuesto o consulta..." required></textarea>
           </div>
 
-          <div class="form-group">
-            <label for="attachment" class="form-label" data-es="Adjuntar Documentación o Especificación (Opcional)" data-en="Attach File or Document (Optional)">Adjuntar Documentación o Especificación (Opcional)</label>
-            <div class="file-attach-btn" style="margin-bottom: 0;">
-              <span data-es="📎 Seleccionar archivo (PDF, DOC, JPG)" data-en="📎 Select file (PDF, DOC, JPG)">📎 Seleccionar archivo (PDF, DOC, JPG)</span>
-              <input type="file" id="attachment" name="attachment" style="display: none;" onchange="this.previousElementSibling.textContent = '📎 ' + (this.files[0] ? this.files[0].name : 'Seleccionar archivo');">
-              <span class="file-attach-icon" onclick="document.getElementById('attachment').click();" data-es="📤 Explorar" data-en="📤 Browse">📤 Explorar</span>
+          <div class="c-field" style="margin-bottom: 0;">
+            <label for="attachment" class="c-label" data-es="Adjuntar Documento (Opcional)" data-en="Attach File (Optional)">Adjuntar Documento (Opcional)</label>
+            <div class="c-file-box" onclick="document.getElementById('attachment').click();">
+              <span id="attachment-label" data-es="PDF, DOC o JPG (opcional)" data-en="PDF, DOC or JPG (optional)">PDF, DOC o JPG (opcional)</span>
+              <input type="file" id="attachment" name="attachment" style="display: none;" onchange="document.getElementById('attachment-label').textContent = this.files[0] ? this.files[0].name : 'PDF, DOC o JPG (opcional)';">
+              <span class="c-file-trigger" data-es="Explorar" data-en="Browse">Explorar</span>
             </div>
           </div>
 
-          <div class="contact-submit-row">
-            <p style="font-size: 0.78rem; color: var(--text-dim);" data-es="🔒 Sus datos están resguardados bajo política de confidencialidad estricta." data-en="🔒 Your data is protected under strict confidentiality policy.">🔒 Sus datos están resguardados bajo política de confidencialidad estricta.</p>
+          <div class="c-submit-bar">
+            <span class="c-privacy" data-es="Confidencialidad estricta garantizada." data-en="Strict confidentiality guaranteed.">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#2563EB" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Confidencialidad estricta garantizada.
+            </span>
             <button type="submit" class="sm-btn-primary" data-es="Enviar Mensaje Ejecutivo" data-en="Submit Executive Inquiry">
               Enviar Mensaje Ejecutivo
             </button>
           </div>
         </form>
-      </div>
+      </section>
 
-      <!-- Tarjetas Laterales de Información Directa -->
-      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-
-        <!-- Central Telefónica 24/7 -->
-        <div class="card" style="border-left: 4px solid var(--accent-gold); background: var(--bg-main);">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
-            <div style="width: 38px; height: 38px; border-radius: 50%; background: var(--bg-gold-soft); display: flex; align-items: center; justify-content: center; color: var(--status-warning);">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            </div>
-            <div>
-              <h4 style="color: var(--text-main); font-size: 1.05rem; font-weight: 800;" data-es="Atención Telefónica 24/7" data-en="24/7 Phone Support">Atención Telefónica 24/7</h4>
-              <p style="font-size: 0.78rem; color: var(--text-muted);" data-es="Central directiva sin esperas" data-en="Direct helpline with zero wait time">Central directiva sin esperas</p>
-            </div>
+      <!-- Columna Derecha: Panel Unificado de Despacho Directo -->
+      <aside class="contact-dispatch-card">
+        <div class="dispatch-header">
+          <div class="dispatch-status">
+            <span class="dispatch-dot"></span>
+            <span data-es="En línea 24/7 • Respuesta < 15 min" data-en="Online 24/7 • Reply < 15 min">En línea 24/7 • Respuesta &lt; 15 min</span>
           </div>
-          <p style="font-size: 1.2rem; font-weight: 800; color: var(--primary-color); margin-bottom: 0.25rem;">
-            <a href="tel:+18005550199">+1 (800) 555-0199</a>
-          </p>
-          <p style="font-size: 0.95rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.75rem;">
-            <a href="tel:+582125550190">+58 (212) 555-0190</a> (Vzla Operations)
-          </p>
-          <a href="https://wa.me/18005550199" target="_blank" class="sm-btn-secondary" style="width: 100%;" data-es="💬 Chat WhatsApp Directo" data-en="💬 Direct WhatsApp Chat">💬 Chat WhatsApp Directo</a>
-        </div>
-
-        <!-- Canales de Correo Electrónico -->
-        <div class="card" style="border-left: 4px solid var(--primary-color); background: var(--bg-main);">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
-            <div style="width: 38px; height: 38px; border-radius: 50%; background: var(--bg-soft-blue); display: flex; align-items: center; justify-content: center; color: var(--primary-color);">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            </div>
-            <div>
-              <h4 style="color: var(--text-main); font-size: 1.05rem; font-weight: 800;" data-es="Correos Directos" data-en="Direct Emails">Correos Directos</h4>
-              <p style="font-size: 0.78rem; color: var(--text-muted);" data-es="Respuesta garantizada en 15 min" data-en="Guaranteed response within 15 min">Respuesta garantizada en 15 min</p>
-            </div>
-          </div>
-          <ul style="list-style: none; padding: 0; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-muted);">
-            <li><strong style="color: var(--text-main);">Ventas & Brokerage:</strong> <a href="mailto:sales@skymaster.com" style="color: var(--primary-color);">sales@skymaster.com</a></li>
-            <li><strong style="color: var(--text-main);">Vuelos Charter:</strong> <a href="mailto:charters@skymaster.com" style="color: var(--primary-color);">charters@skymaster.com</a></li>
-            <li><strong style="color: var(--text-main);">Operaciones & AOG:</strong> <a href="mailto:ops@skymaster.com" style="color: var(--primary-color);">ops@skymaster.com</a></li>
-          </ul>
-        </div>
-
-        <!-- Horario & Garantía de Respuesta -->
-        <div class="card" style="border-left: 4px solid var(--status-success); background: var(--bg-main);">
-          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-            <div style="width: 38px; height: 38px; border-radius: 50%; background: var(--bg-success-soft); display: flex; align-items: center; justify-content: center; color: var(--status-success);">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            </div>
-            <div>
-              <h4 style="color: var(--text-main); font-size: 1.05rem; font-weight: 800;" data-es="Tiempo de Respuesta" data-en="Response Time Guarantee">Tiempo de Respuesta</h4>
-              <p style="font-size: 0.78rem; color: var(--status-success); font-weight: 700;" data-es="Garantía Executive Service" data-en="Executive Service Guarantee">Garantía Executive Service</p>
-            </div>
-          </div>
-          <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;" data-es="Todas las cotizaciones de vuelo e inspecciones de inventario son procesadas en menos de <strong>15 minutos</strong> por nuestro centro de dispatch." data-en="All flight quotes and inventory inspections are processed within <strong>15 minutes</strong> by our dispatch center.">
-            Todas las cotizaciones de vuelo e inspecciones de inventario son procesadas en menos de <strong>15 minutos</strong> por nuestro centro de dispatch.
+          <h3 data-es="Central de Operaciones" data-en="Flight Ops Desk">Central de Operaciones</h3>
+          <p data-es="Canales directos sin esperas para cotizaciones urgentes, adquisiciones y soporte AOG." data-en="Direct priority channels for urgent quotes, acquisitions, and AOG support.">
+            Canales directos sin esperas para cotizaciones urgentes, adquisiciones y soporte AOG.
           </p>
         </div>
 
-      </div>
+        <div class="dispatch-body">
+          <!-- Teléfonos -->
+          <div>
+            <div class="dispatch-block-title" data-es="Líneas Telefónicas" data-en="Phone Lines">Líneas Telefónicas</div>
+            <a href="tel:+18005550199" class="dispatch-phone-link">
+              <span class="dispatch-phone-num">+1 (800) 555-0199</span>
+              <span class="dispatch-phone-tag">USA / Intl</span>
+            </a>
+            <a href="tel:+582125550190" class="dispatch-phone-link">
+              <span class="dispatch-phone-num">+58 (212) 555-0190</span>
+              <span class="dispatch-phone-tag">Venezuela</span>
+            </a>
+          </div>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/18005550199" target="_blank" rel="noopener" class="sm-btn-secondary" style="width: 100%;" data-es="Chat WhatsApp Directo" data-en="Direct WhatsApp Chat">
+            Chat WhatsApp Directo
+          </a>
+
+          <!-- Correos Directos -->
+          <div>
+            <div class="dispatch-block-title" data-es="Correos por Área" data-en="Department Emails">Correos por Área</div>
+            <ul class="dispatch-emails">
+              <li>
+                <strong data-es="Ventas" data-en="Sales">Ventas</strong>
+                <a href="mailto:sales@skymaster.com">sales@skymaster.com</a>
+              </li>
+              <li>
+                <strong data-es="Chárter" data-en="Charters">Chárter</strong>
+                <a href="mailto:charters@skymaster.com">charters@skymaster.com</a>
+              </li>
+              <li>
+                <strong data-es="Operaciones / AOG" data-en="Ops / AOG">Operaciones / AOG</strong>
+                <a href="mailto:ops@skymaster.com">ops@skymaster.com</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
 
     </div>
-
   </main>
 
-  <!-- Inclusión de Footer -->
   <%- include('partials/footer') %>
 
 </body>
