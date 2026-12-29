@@ -63,7 +63,7 @@
     }
 
     .about-hero-right {
-      max-width: 560px;
+      max-width: 480px;
       text-align: right;
       display: flex;
       flex-direction: column;
@@ -71,19 +71,34 @@
     }
 
     .about-hero-right .sm-hero-title {
-      margin-top: 1rem;
+      margin-top: 0;
+      font-size: 1.55rem;
       text-align: right;
+    }
+
+    @media (min-width: 768px) {
+      .about-hero-right .sm-hero-title {
+        font-size: 2.15rem;
+      }
     }
 
     .about-hero-right .sm-hero-subtitle {
-      margin: 0.9rem 0 0;
+      margin: 0.65rem 0 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
       text-align: right;
-      max-width: 500px;
+      max-width: 430px;
+    }
+
+    @media (min-width: 768px) {
+      .about-hero-right .sm-hero-subtitle {
+        font-size: 0.92rem;
+      }
     }
 
     .ranier-glass-card {
-      margin-top: 1.5rem;
-      padding: 1rem 1.35rem;
+      margin-top: 1.15rem;
+      padding: 0.85rem 1.15rem;
       background: rgba(15, 23, 42, 0.52);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-right: 3px solid #2563EB;
@@ -95,17 +110,17 @@
 
     .ranier-glass-role {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #F59E0B;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
     }
 
     .ranier-glass-name {
       display: block;
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: #FFFFFF;
       line-height: 1.2;
@@ -113,19 +128,11 @@
 
     .ranier-glass-meta {
       display: block;
-      margin-top: 0.25rem;
-      font-size: 0.74rem;
+      margin-top: 0.2rem;
+      font-size: 0.7rem;
       font-weight: 500;
       color: #CBD5E1;
-      line-height: 1.45;
-    }
-
-    .about-hero-btns {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      margin-top: 1.5rem;
+      line-height: 1.4;
     }
 
     /* Cuerpo limpio y compacto */
@@ -388,10 +395,6 @@
   <section class="about-modern-hero" id="about-hero-section">
     <div class="about-hero-wrap">
       <div class="about-hero-right">
-        <span class="sm-hero-badge" data-es="SKYMASTER GROUP INC • DESDE 2003" data-en="SKYMASTER GROUP INC • SINCE 2003">
-          SKYMASTER GROUP INC • DESDE 2003
-        </span>
-
         <h1 class="sm-hero-title" data-es="Acerca de Nosotros" data-en="About Us">
           Acerca de Nosotros
         </h1>
@@ -411,11 +414,6 @@
                 data-en="35+ years in aviation · Airline Pilot, Corporate Pilot & Aviation Advisor">
             Más de 35 años en aviación · Piloto de Aerolínea, Piloto Corporativo & Asesor Aeronáutico
           </span>
-        </div>
-
-        <div class="about-hero-btns">
-          <a href="/contact" class="sm-btn-primary" data-es="Contactar Asesoría" data-en="Contact Advisory">Contactar Asesoría</a>
-          <a href="/sales" class="sm-btn-secondary" data-es="Explorar Catálogo" data-en="Explore Catalog">Explorar Catálogo</a>
         </div>
       </div>
     </div>
