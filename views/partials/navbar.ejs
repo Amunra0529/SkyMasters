@@ -26,37 +26,38 @@
 
     <!-- Acciones a la Derecha: Selector de Idioma y Acceso Administrativo -->
     <div class="nav-actions">
-      <!-- Selector de Idioma (Alterna entre España ES y Reino Unido EN al dar clic) -->
-      <button id="lang-toggle-btn" class="nav-icon-btn lang-toggle" data-lang="es" title="Idioma actual: Español (España) - Clic para cambiar a English (UK)" aria-label="Cambiar idioma" type="button">
-        <!-- Bandera del Reino Unido (English - Union Jack) -->
-        <span class="flag-icon flag-us flag-en" style="display: none;">
-          <svg viewBox="0 0 640 480" width="21" height="15" style="border-radius: 2px; display: block; box-shadow: 0 0 2px rgba(0,0,0,0.45);">
-            <rect width="640" height="480" fill="#012169"/>
-            <path d="M0 0L640 480M640 0L0 480" stroke="#ffffff" stroke-width="96"/>
-            <path d="M0 0L640 480M640 0L0 480" stroke="#c8102e" stroke-width="36"/>
-            <path d="M320 0V480M0 240H640" stroke="#ffffff" stroke-width="150"/>
-            <path d="M320 0V480M0 240H640" stroke="#c8102e" stroke-width="90"/>
-          </svg>
-        </span>
+      <!-- Botones de Idioma por Separado: España (ES) y Reino Unido (EN) -->
+      <div class="lang-switch-group" role="group" aria-label="Selector de idioma">
+        <button class="nav-icon-btn lang-btn lang-btn-es active" data-set-lang="es" title="Español (España)" aria-label="Cambiar a Español" aria-pressed="true" type="button">
+          <span class="flag-icon flag-es">
+            <svg viewBox="0 0 640 480" width="21" height="15" style="border-radius: 2px; display: block; box-shadow: 0 0 2px rgba(0,0,0,0.45);">
+              <rect width="640" height="480" fill="#aa151b"/>
+              <rect y="120" width="640" height="240" fill="#f1bf00"/>
+              <g transform="translate(155, 178)">
+                <rect x="0" y="18" width="66" height="72" rx="18" fill="#aa151b" stroke="#8a1116" stroke-width="4"/>
+                <rect x="33" y="18" width="33" height="36" fill="#f1bf00"/>
+                <rect x="0" y="54" width="33" height="36" rx="8" fill="#f1bf00"/>
+                <circle cx="33" cy="54" r="10" fill="#1d4ed8"/>
+                <path d="M12 16 Q33 0 54 16 Z" fill="#f1bf00" stroke="#aa151b" stroke-width="3"/>
+                <rect x="-12" y="24" width="8" height="60" rx="2" fill="#e2e8f0"/>
+                <rect x="70" y="24" width="8" height="60" rx="2" fill="#e2e8f0"/>
+              </g>
+            </svg>
+          </span>
+        </button>
 
-        <!-- Bandera de España (Español - Predeterminada) -->
-        <span class="flag-icon flag-ve flag-es">
-          <svg viewBox="0 0 640 480" width="21" height="15" style="border-radius: 2px; display: block; box-shadow: 0 0 2px rgba(0,0,0,0.45);">
-            <rect width="640" height="480" fill="#aa151b"/>
-            <rect y="120" width="640" height="240" fill="#f1bf00"/>
-            <!-- Escudo minimalista de España -->
-            <g transform="translate(155, 178)">
-              <rect x="0" y="18" width="66" height="72" rx="18" fill="#aa151b" stroke="#8a1116" stroke-width="4"/>
-              <rect x="33" y="18" width="33" height="36" fill="#f1bf00"/>
-              <rect x="0" y="54" width="33" height="36" rx="8" fill="#f1bf00"/>
-              <circle cx="33" cy="54" r="10" fill="#1d4ed8"/>
-              <path d="M12 16 Q33 0 54 16 Z" fill="#f1bf00" stroke="#aa151b" stroke-width="3"/>
-              <rect x="-12" y="24" width="8" height="60" rx="2" fill="#e2e8f0"/>
-              <rect x="70" y="24" width="8" height="60" rx="2" fill="#e2e8f0"/>
-            </g>
-          </svg>
-        </span>
-      </button>
+        <button class="nav-icon-btn lang-btn lang-btn-en" data-set-lang="en" title="English (UK)" aria-label="Switch to English" aria-pressed="false" type="button">
+          <span class="flag-icon flag-en">
+            <svg viewBox="0 0 640 480" width="21" height="15" style="border-radius: 2px; display: block; box-shadow: 0 0 2px rgba(0,0,0,0.45);">
+              <rect width="640" height="480" fill="#012169"/>
+              <path d="M0 0L640 480M640 0L0 480" stroke="#ffffff" stroke-width="96"/>
+              <path d="M0 0L640 480M640 0L0 480" stroke="#c8102e" stroke-width="36"/>
+              <path d="M320 0V480M0 240H640" stroke="#ffffff" stroke-width="150"/>
+              <path d="M320 0V480M0 240H640" stroke="#c8102e" stroke-width="90"/>
+            </svg>
+          </span>
+        </button>
+      </div>
 
       <!-- Botón Minimalista de Usuario (Acceso Administrativo / Perfil) -->
       <% if (typeof currentUser !== 'undefined' && currentUser) { %>

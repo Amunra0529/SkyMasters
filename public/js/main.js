@@ -22,10 +22,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================
-  // 1. Selector dinámico de idioma: España (ES) <-> Inglaterra (EN)
-  //    Compatible con i18n.js global, [data-es][data-en] y skymaster:langchange
+  // 1. Selector dinámico de idioma: España (ES) y Reino Unido (EN)
+  //    Botones separados [data-set-lang] + compatibilidad con .lang-toggle
   // ========================================================
-  const langButtons = document.querySelectorAll('.lang-toggle');
+  const langToggleButtons = document.querySelectorAll('.lang-toggle');
+  const langSeparateButtons = document.querySelectorAll('.lang-btn[data-set-lang]');
   let currentLang = localStorage.getItem('skymaster_lang') || 'es';
 
   function applyLanguage(lang) {
@@ -34,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('skymaster_lang', currentLang);
     document.documentElement.lang = currentLang;
 
-    // Traducir toda la página de forma reversible (España -> ES, Inglaterra -> EN)
+    // Traducir toda la página de forma reversible (España -> ES, Reino Unido -> EN)
     if (window.SkyMasterI18n && typeof window.SkyMasterI18n.apply === 'function') {
       window.SkyMasterI18n.apply(currentLang);
     } else {
@@ -51,8 +52,16 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Sincronizar banderas (España = ES, Inglaterra = EN) en todos los navbars
-    langButtons.forEach(btn => {
+    // Marcar botón activo en botones separados (ES / EN)
+    langSeparateButtons.forEach(btn => {
+      const btnLang = btn.getAttribute('data-set-lang');
+      const isActive = btnLang === currentLang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    // Compatibilidad con cualquier botón toggle único heredado
+    langToggleButtons.forEach(btn => {
       const flagEn = btn.querySelector('.flag-en, .flag-us');
       const flagEs = btn.querySelector('.flag-es, .flag-ve');
       if (flagEn) flagEn.style.display = isEn ? 'block' : 'none';
@@ -70,7 +79,16 @@ document.addEventListener('DOMContentLoaded', () => {
     window.dispatchEvent(new CustomEvent('skymaster:langchange', { detail: { lang: currentLang } }));
   }
 
-  langButtons.forEach(btn => {
+  langSeparateButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetLang = btn.getAttribute('data-set-lang');
+      if (targetLang && targetLang !== currentLang) {
+        applyLanguage(targetLang);
+      }
+    });
+  });
+
+  langToggleButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const nextLang = currentLang === 'es' ? 'en' : 'es';
       applyLanguage(nextLang);

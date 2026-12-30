@@ -265,9 +265,31 @@ nav {
   transform: translateY(-1px);
 }
 
-.lang-toggle {
+.lang-toggle,
+.lang-btn {
   overflow: hidden;
   position: relative;
+}
+
+.lang-switch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lang-btn {
+  opacity: 0.6;
+}
+
+.lang-btn:hover {
+  opacity: 1;
+}
+
+.lang-btn.active {
+  opacity: 1;
+  border-color: #c5a059;
+  background: rgba(197, 160, 89, 0.22);
+  box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.22);
 }
 
 .flag-icon {
@@ -276,7 +298,8 @@ nav {
   justify-content: center;
 }
 
-.lang-toggle svg {
+.lang-toggle svg,
+.lang-btn svg {
   width: 20px;
   height: 14px;
   border-radius: 2px;
@@ -2647,20 +2670,29 @@ body.index-white-bg {
 
 @media (max-width: 480px) {
   .skymaster-navbar {
-    padding: 0.4rem 0.75rem;
+    padding: 0.4rem 0.65rem;
   }
 
   .navbar-logo-img {
-    height: 46px;
-    max-height: 48px;
+    height: 44px;
+    max-height: 46px;
   }
 
   .nav-actions {
-    gap: 0.45rem;
+    gap: 0.35rem;
+  }
+
+  .lang-switch-group {
+    gap: 0.3rem;
   }
 
   .nav-icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .lang-btn svg {
+    width: 18px;
+    height: 13px;
   }
 }
